@@ -16,25 +16,46 @@ const DAY = 86400;
 function today() { return new Date().toISOString().slice(0, 10); }
 
 // True the first time this key is claimed today, false after that.
-// If the store isn't set up, it says true (better a repeat email than none).
+//
+// ★ REWRITTEN 29 NOVEMBER 2026, AFTER THIS SENT MICHAEL 12 EMAILS IN 3 MINUTES.
+// It used a conditional SET with its arguments in the path:
+//   /set/<key>/1/EX/86400/NX
+// A store that does not parse that form does a plain SET instead, answers OK
+// every single time, and every failing scan sends another email. That is
+// exactly what 12 emails looks like, and it could not be tested from the
+// build sandbox, which cannot reach the store.
+//
+// So this now uses INCR and EXPIRE, the same two commands _budget.js has been
+// running against the same store since October. INCR is atomic and the first
+// caller of the day is the only one that gets 1, which is all this needs.
+// Do not reintroduce the conditional SET.
 async function firstToday(key) {
   const url = process.env.KV_REST_API_URL;
   const token = process.env.KV_REST_API_TOKEN;
-  if (!url || !token) return true;
+  if (!url || !token) return null;          // null means the lock could not run
   try {
-    const r = await fetch(url + '/set/' + encodeURIComponent('alert:' + key + ':' + today()) + '/1/EX/' + DAY + '/NX', {
-      headers: { Authorization: 'Bearer ' + token },
-    });
+    const h = { Authorization: 'Bearer ' + token };
+    const k = encodeURIComponent('alert:' + key + ':' + today());
+    const r = await fetch(url + '/incr/' + k, { headers: h });
     const d = await r.json();
-    return d && d.result === 'OK';
+    const n = parseInt(d.result || '0', 10) || 0;
+    if (n === 1) await fetch(url + '/expire/' + k + '/' + DAY, { headers: h });
+    return n === 1;
   } catch (e) {
-    return true;
+    return null;
   }
 }
 
 export async function alertOnce(key, subject, text) {
   try {
-    if (!(await firstToday(key))) return;
+    const first = await firstToday(key);
+    if (first === false) return;
+    // first === null means the store could not be reached. Send anyway, because
+    // a missed alert is worse than a repeated one, but say so in the email so
+    // the cause is visible from the inbox instead of needing a code read.
+    const footer = first === null
+      ? '\n\nThis alert could not reach the store that stops it repeating, so you may get this more than once. That is worth fixing.'
+      : '\n\nThis alert is sent at most once a day for this problem.';
     if (!process.env.RESEND_API_KEY) {
       console.error('ALERT (no email key): ' + subject + ' | ' + text);
       return;
@@ -49,7 +70,7 @@ export async function alertOnce(key, subject, text) {
         from: 'leads@presencescanner.ai',
         to: ['PresenceScanner@gmail.com'],
         subject: '[ALERT] ' + subject,
-        text: text + '\n\nThis alert is sent at most once a day for this problem.',
+        text: text + footer,
       }),
     });
     if (!resp.ok) console.error('ALERT EMAIL FAILED status=' + resp.status);
