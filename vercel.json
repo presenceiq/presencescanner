@@ -3,6 +3,7 @@
   "cleanUrls": true,
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "^/venice$", "status": 301, "headers": { "Location": "/venice-fl" } },
     { "src": "/(.*)", "dest": "/public/$1" }
   ]
 }
