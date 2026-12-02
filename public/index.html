@@ -407,7 +407,7 @@ async function callClaude(messages, maxTokens=3000, model=SCAN_MODEL, temperatur
     method:"POST", headers:HEADERS,
     // temperature 0 = least random. Used for the scan so the same business
     // scores more consistently run to run. (Round 3, 6 Oct 2026.)
-    body:JSON.stringify(Object.assign({model:model, max_tokens:maxTokens, messages}, typeof temperature==="number"?{temperature:temperature}:{}))
+    body:JSON.stringify(Object.assign({model:model, max_tokens:maxTokens, messages, subject:CURRENT_SCAN_BIZ}, typeof temperature==="number"?{temperature:temperature}:{}))
   });
   if(!res.ok){
     // Show the server's plain-English reason (daily limit, AI account down,
@@ -463,6 +463,13 @@ async function getSiteData(website) {
 // before each scan so the prompt can personalize the report. Kept module-level
 // to avoid threading a new param through all 7 runScan call sites.
 let CURRENT_HAS_DIR_PAGE = "";
+// 2 Dec 2026: the business being scanned right now, so /api/scan can tell the
+// spending guard which business it is. Every other paid endpoint already sends
+// the name in its body; this one sends only the AI messages, so without this
+// the per-business cap could not see a scan at all. Module level for the same
+// reason CURRENT_HAS_DIR_PAGE is: callClaude sits outside the component and
+// cannot read React state.
+let CURRENT_SCAN_BIZ = "";
 
 // GOOGLE MAPS RANK (6 Oct 2026). Every other section is estimated from
 // website signals. This one is measured: we run the search a customer would
@@ -2089,6 +2096,7 @@ function App(){
   async function handleScan(){
     if(!bizName.trim()||!city.trim())return;
     CURRENT_HAS_DIR_PAGE = hasDirPage || "";
+    CURRENT_SCAN_BIZ = (bizName || "").trim();
     setView("loading");setStepIdx(0);
     // The scan form no longer adds the email to the Mailchimp tips list
     // (6 Oct 2026). The form only promises a copy of the report, so that's all

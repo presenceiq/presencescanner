@@ -22,13 +22,43 @@
 // 11 Oct 2026: scan 40 -> 80 and google 60 -> 200 for the Facebook push, with
 // email alerts at 80% and at the cap (see _alert.js).
 export const LIMITS = {
-  google:  { perIp: 10,  site: 200 },  // business lookups (places, findplace, resolveplace); a real scan uses 1 to 3
-  mapsrank:{ perIp: 6,   site: 30  },  // Google Maps rank check
-  scan:    { perIp: 3,   site: 80  },  // full AI scans (the per-IP 3 matches the old limiter)
-  advisor: { perIp: 25,  site: 200 },  // advisor chat messages (7 per visit) and the short search-phrase call
-  aicheck: { perIp: 3,   site: 30  },  // AI assistant check (1 web search each)
-  sab:     { perIp: 4,   site: 30  },  // second-chance lookup for hidden-address businesses (up to 2 Google searches each)
+  google:  { perIp: 10,  site: 200, perBiz: 10 },  // business lookups (places, findplace, resolveplace); a real scan uses 1 to 3
+  mapsrank:{ perIp: 6,   site: 30  },              // Google Maps rank check
+  scan:    { perIp: 3,   site: 80,  perBiz: 3  },  // full AI scans (the per-IP 3 matches the old limiter)
+  advisor: { perIp: 25,  site: 200 },              // advisor chat messages (7 per visit) and the short search-phrase call
+  aicheck: { perIp: 3,   site: 30,  perBiz: 3  },  // AI assistant check (1 web search each)
+  sab:     { perIp: 4,   site: 30,  perBiz: 3  },  // second-chance lookup for hidden-address businesses (up to 2 Google searches each)
 };
+
+// ---------------------------------------------------------------
+// PER-BUSINESS CAP (added 2 December 2026)
+//
+// The per-IP cap above is the easy one to walk around: a VPN or switching to
+// cell data hands someone a fresh allowance every time. This one counts the
+// BUSINESS being scanned instead, and changing networks does not change the
+// name typed into the box, so it holds where the IP cap does not.
+//
+// It reads the name out of the request body rather than making every endpoint
+// pass it in, because the name is already there under one of a few field
+// names. places.js sends bizName, findplace.js sends name, resolveplace.js
+// sends a placeId which identifies one business just as well, and index.html
+// sends subject on a scan. So four of the five endpoints needed no change.
+//
+// perBiz is OPTIONAL. A bucket without it is not capped this way: mapsrank is
+// cheap, and advisor is a chat about a business already scanned, so capping it
+// per business would cut somebody off mid-conversation.
+//
+// What this does NOT stop: a bot walking through hundreds of DIFFERENT
+// businesses. Each new name gets its own allowance. The site-wide cap is what
+// catches that, and Vercel's Firewall is the thing that would keep a bot off
+// the door rather than rationing it.
+function subjectOf(req) {
+  const b = req.body || {};
+  const raw = b.bizName || b.name || b.subject || b.placeId || '';
+  // Squashed to letters and digits so "Joe's Plumbing", "joes plumbing" and
+  // "Joes  Plumbing!" all count as the same business.
+  return String(raw).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 60);
+}
 
 import { alertOnce } from './_alert.js';
 import { bump } from './_counter.js';
@@ -77,6 +107,21 @@ export async function spend(req, bucket) {
         return { ok: false, message: bucket === 'scan'
           ? "You've reached your daily limit of " + lim.perIp + ' free scans. Please come back tomorrow!'
           : "You've reached today's limit. Please come back tomorrow!" };
+      }
+    }
+    // Per business, after the per-visitor check and before the site-wide one.
+    // Owners skip it for the same reason they skip the per-visitor cap: this is
+    // Michael's own tool and he scans the same business repeatedly on purpose.
+    if (lim.perBiz && !isOwner(ip)) {
+      const subj = subjectOf(req);
+      if (subj) {
+        const biz = await incr('bg:' + bucket + ':biz:' + today() + ':' + subj);
+        if (biz !== null && biz > lim.perBiz) {
+          console.error('Spending guard: per-business cap reached for ' + bucket + ' on ' + subj);
+          return { ok: false, message: bucket === 'scan'
+            ? 'This business has already been checked ' + lim.perBiz + ' times today. Please come back tomorrow!'
+            : "You've reached today's limit for this business. Please come back tomorrow!" };
+        }
       }
     }
     const site = await incr('bg:' + bucket + ':site:' + today());
