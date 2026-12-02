@@ -59,6 +59,14 @@ export default async function handler(req, res) {
     // overall number. Michael still sees the internal number, clearly marked.
     const partial = (b.partial || "").toString().trim().slice(0, 20);
     const basis = (b.basis || "").toString().trim().slice(0, 200);
+    // How the visitor arrived, sent from 2 December 2026. `referrer` is the page
+    // they came from and `landingPage` is the scanner address they hit, which
+    // carries any ?utm_source= from a tagged link. An empty referrer is an
+    // answer rather than a gap: typed, bookmarked, or sent by something that
+    // strips it, and AI assistants strip it. Before this the lead record could
+    // not say which post, group or page produced a scan.
+    const referrer = (b.referrer || "").toString().trim().slice(0, 400);
+    const landingPage = (b.landingPage || "").toString().trim().slice(0, 400);
 
     if (!bizName && !city && !website) {
       return res.status(200).json({ ok: false, skipped: "no identifying info" });
@@ -106,6 +114,12 @@ export default async function handler(req, res) {
     if (builder) lines.push("BUILT WITH " + builder);
     if (websiteScan) lines.push("WEBSITE SCAN  " + (/^page built by code/.test(websiteScan) ? websiteScan : "could not reach site (" + websiteScan + ")"));
     lines.push("DIR MEMBER " + (hasDirPage === "yes" ? "Yes" : hasDirPage === "no" ? "No" : "(not provided)"));
+    // Arrival. The explanation for an empty referrer goes on the line that has
+    // no link on it, so nothing ever sits after a URL. Gmail turns trailing
+    // characters into part of the link, which is what made a 404 once before.
+    if (referrer) lines.push("CAME FROM  " + referrer);
+    else lines.push("CAME FROM  the browser sent nothing, which means typed, bookmarked, or a link that strips it. AI assistants strip it.");
+    if (landingPage) lines.push("LANDED ON  " + landingPage);
     lines.push("");
     if (partial) {
       lines.push("OVERALL    PARTIAL CHECK: only " + partial + " sections scored. No overall score was shown to the customer.");
@@ -167,8 +181,9 @@ export default async function handler(req, res) {
         const CF_DB = "fec49279-0891-4473-ad63-4c5750467121";
         const sql = "INSERT INTO scans (scanned_at, biz_name, phone, city, website, email,"
           + " overall_score, partial, gbp_status, google_listing, matched_address,"
-          + " maps_rank, ai_check, website_scan, builder, is_owner, raw)"
-          + " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+          + " maps_rank, ai_check, website_scan, builder, is_owner, referrer,"
+          + " landing_page, raw)"
+          + " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         const d1 = await fetch(
           "https://api.cloudflare.com/client/v4/accounts/" + CF_ACCOUNT
             + "/d1/database/" + CF_DB + "/query",
@@ -202,6 +217,8 @@ export default async function handler(req, res) {
                 websiteScan || null,
                 builder || null,
                 isMine ? 1 : 0,
+                referrer || null,
+                landingPage || null,
                 JSON.stringify(b).slice(0, 20000)
               ]
             })

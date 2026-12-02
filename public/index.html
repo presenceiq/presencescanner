@@ -471,6 +471,34 @@ let CURRENT_HAS_DIR_PAGE = "";
 // cannot read React state.
 let CURRENT_SCAN_BIZ = "";
 
+// ---------------------------------------------------------------
+// HOW THE VISITOR GOT HERE (added 2 December 2026)
+//
+// Captured ONCE, when the page loads, because document.referrer goes blank the
+// moment anything on the page navigates. The scan can happen minutes later.
+//
+//   ARRIVAL_REFERRER  the page they came from, or "" when the browser sends none
+//   ARRIVAL_LANDING   this page's full address, including ?utm_source=... from a
+//                     tagged Facebook link, and ?mine=1 on Michael's own scans
+//
+// AN EMPTY REFERRER IS AN ANSWER, NOT A GAP. It means typed, bookmarked, or sent
+// by something that strips it. AI assistants strip it. GA4 recorded 154 sessions
+// as "Direct" including scans from Toronto, the UK and Australia, and nobody in
+// Toronto types this address from memory. This is the field that tells the
+// difference the next time that happens. See claude/FACTS.md, 5 November 2026.
+//
+// What this does NOT catch: somebody who lands on /directory first and clicks
+// through to the scanner. Their referrer reads as presencescanner.ai, which says
+// which page fed the scanner and loses the original source. Carrying first touch
+// across pages means adding a snippet to every page, which is a separate job.
+// ---------------------------------------------------------------
+let ARRIVAL_REFERRER = "";
+let ARRIVAL_LANDING = "";
+try {
+  ARRIVAL_REFERRER = String(document.referrer || "").slice(0, 400);
+  ARRIVAL_LANDING = String(window.location.href || "").slice(0, 400);
+} catch (e) {}
+
 // GOOGLE MAPS RANK (6 Oct 2026). Every other section is estimated from
 // website signals. This one is measured: we run the search a customer would
 // type on Google Maps and report where the business actually comes up.
@@ -2044,6 +2072,10 @@ function App(){
             topIssues:issues,
             aiCheck:results.aiCheck?(results.aiCheck.named?"named":("not named; this time named "+(results.aiCheck.names||[]).join(", ")))+" for \""+results.aiCheck.question+"\"":"",
             mapsRank:results.mapsRank?(results.mapsRank.rank?("showed up in first "+results.mapsRank.checked):("not in first "+results.mapsRank.checked))+" for \""+results.mapsRank.query+"\"":"",
+            // 2 Dec 2026: how they arrived. Read off the page at load, see
+            // ARRIVAL_REFERRER above. Answers "which post sent this person".
+            referrer:ARRIVAL_REFERRER,
+            landingPage:ARRIVAL_LANDING,
             mine:isMine
           };
         leadBodyRef.current=leadBody;
