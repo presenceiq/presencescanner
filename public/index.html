@@ -1541,6 +1541,17 @@ function Chat({results,bizName}){
 // words in common with the name on the Google listing we matched. Used
 // to warn the owner before they confirm the wrong listing — common when
 // two businesses share a phone number (entity conflation).
+// "1 reviews" (added 2 December 2026). Michael's handyman listing has exactly
+// one review and every one of the five places that printed a review count said
+// "1 reviews". The scoring text at the top of this file already got the
+// singular right, so only the display spots were wrong. A new business with its
+// first review reads this, which is the worst time to look sloppy.
+function reviewCountText(n){
+  const v = Number(n);
+  if (!isFinite(v)) return "";
+  return v.toLocaleString() + (v === 1 ? " review" : " reviews");
+}
+
 function namesLookDifferent(typed, matched){
   if(!typed||!matched)return false;
   const stop=new Set(["the","of","and","for","llc","inc","co","corp","company","ltd","group","services","service","fl","florida","usa","us"]);
@@ -2666,7 +2677,7 @@ function App(){
               <div style={{fontWeight:700,fontSize:"1.05rem"}}>{phoneMatch.name}</div>
               {phoneMatch.address&&<div style={{opacity:0.7,fontSize:"0.9rem",marginTop:3}}>{phoneMatch.address}</div>}
               {phoneMatch.phone&&<div style={{opacity:0.7,fontSize:"0.9rem",marginTop:1}}>{phoneMatch.phone}</div>}
-              {phoneMatch.rating&&<div style={{opacity:0.7,fontSize:"0.9rem",marginTop:1}}>{phoneMatch.rating}★ · {phoneMatch.reviewCount} reviews</div>}
+              {phoneMatch.rating&&<div style={{opacity:0.7,fontSize:"0.9rem",marginTop:1}}>{phoneMatch.rating}★ · {reviewCountText(phoneMatch.reviewCount)}</div>}
             </div>
             <button className="sbtn" onClick={phoneConfirmYes}>Yes, this is my business</button>
             <button className="rescan" style={{marginTop:10,width:"100%"}} onClick={phoneConfirmNo}>No, that's not my business</button>
@@ -2686,7 +2697,7 @@ function App(){
                   <div style={{fontWeight:700,fontSize:"1.02rem"}}>{c.name}</div>
                   {c.address&&<div style={{opacity:0.7,fontSize:"0.88rem",marginTop:3}}>{c.address}</div>}
                   {c.phone&&<div style={{opacity:0.7,fontSize:"0.88rem",marginTop:1}}>{c.phone}</div>}
-                  {c.rating&&<div style={{opacity:0.7,fontSize:"0.88rem",marginTop:1}}>{c.rating}★ · {c.reviewCount} reviews</div>}
+                  {c.rating&&<div style={{opacity:0.7,fontSize:"0.88rem",marginTop:1}}>{c.rating}★ · {reviewCountText(c.reviewCount)}</div>}
                 </div>
               ))}
             </div>
@@ -2828,8 +2839,8 @@ function App(){
                   {results.gbp.address && <span className="sident-row">{results.gbp.address}</span>}
                   {results.gbp.phone && <span className="sident-row">{results.gbp.phone}</span>}
                   {results.gbp.userProvided
-                    ? ((results.gbp.rating!=null||results.gbp.reviewCount!=null) && <span className="sident-row"><span className="sident-stars">★★★★★</span> {results.gbp.rating!=null?results.gbp.rating:"no rating given"} · {results.gbp.reviewCount!=null?results.gbp.reviewCount+" reviews":"review count not given"} <i style={{opacity:0.75}}>(supplied by the business owner, not verified by our lookup)</i></span>)
-                    : (results.gbp.rating && <span className="sident-row"><span className="sident-stars">★★★★★</span> {results.gbp.rating} · {results.gbp.reviewCount || 0} reviews</span>)}
+                    ? ((results.gbp.rating!=null||results.gbp.reviewCount!=null) && <span className="sident-row"><span className="sident-stars">★★★★★</span> {results.gbp.rating!=null?results.gbp.rating:"no rating given"} · {results.gbp.reviewCount!=null?reviewCountText(results.gbp.reviewCount):"review count not given"} <i style={{opacity:0.75}}>(supplied by the business owner, not verified by our lookup)</i></span>)
+                    : (results.gbp.rating && <span className="sident-row"><span className="sident-stars">★★★★★</span> {results.gbp.rating} · {reviewCountText(results.gbp.reviewCount || 0)}</span>)}
                   {results.scannedInputs?.website && <span className="sident-row"><b>Website analyzed:</b> {results.scannedInputs.website}</span>}
                   {results.gbp.placeId && (
                     <span className="sident-row">
@@ -2859,7 +2870,7 @@ function App(){
                       {false && (results.mapsRank.top||[]).length > 0 && (
                         <ol style={{margin:"6px 0 0",paddingLeft:"20px",fontSize:"0.88rem",color:"var(--t2)"}}>
                           {results.mapsRank.top.map(function(x,i){ return (
-                            <li key={i} style={x.isYou?{fontWeight:700,color:"var(--t1)"}:null}>{x.name}{x.isYou?" (you)":""}{x.rating!=null?(" · ★ "+x.rating):""}{x.reviews!=null?(" · "+x.reviews.toLocaleString()+" reviews"):""}</li>
+                            <li key={i} style={x.isYou?{fontWeight:700,color:"var(--t1)"}:null}>{x.name}{x.isYou?" (you)":""}{x.rating!=null?(" · ★ "+x.rating):""}{x.reviews!=null?(" · "+reviewCountText(x.reviews)):""}</li>
                           ); })}
                         </ol>
                       )}
