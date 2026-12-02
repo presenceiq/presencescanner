@@ -6,8 +6,9 @@
 //   - per visitor (by IP address), so one person can't run up the bill
 //   - across the whole site, so even someone switching IP addresses hits a
 //     hard daily ceiling
-// Counters live in the same Upstash Redis store as the scan limiter and
-// reset every 24 hours on their own.
+// Counters live in the `counters` table of the ps-ops D1 database (moved off
+// Upstash Redis on 2 December 2026, see api/_counter.js for why) and reset on
+// their own at midnight UTC because the key carries the date.
 //
 // OWNER BYPASS: IPs listed in the OWNER_IPS env var skip the per-visitor
 // limit (same as the scan limiter) but still count toward the site-wide cap.
@@ -30,8 +31,7 @@ export const LIMITS = {
 };
 
 import { alertOnce } from './_alert.js';
-
-const DAY = 86400;
+import { bump } from './_counter.js';
 
 // What each cap blocks, for the alert email. Maps rank and the AI check are
 // left out: when they hit their cap the report just skips that check.
@@ -55,17 +55,9 @@ function isOwner(ip) {
 
 function today() { return new Date().toISOString().slice(0, 10); }
 
-async function incr(key) {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (!url || !token) return null;
-  const h = { Authorization: 'Bearer ' + token };
-  const r = await fetch(url + '/incr/' + encodeURIComponent(key), { headers: h });
-  const d = await r.json();
-  const n = parseInt(d.result || '0', 10) || 0;
-  if (n === 1) await fetch(url + '/expire/' + encodeURIComponent(key) + '/' + DAY, { headers: h });
-  return n;
-}
+// One line now. The store, the atomic increment and the daily reset all live
+// in api/_counter.js, shared with the alert lock.
+const incr = bump;
 
 // Returns { ok: true } or { ok: false, message }.
 export async function spend(req, bucket) {
@@ -78,7 +70,7 @@ export async function spend(req, bucket) {
     if (!isOwner(ip)) {
       const mine = await incr('bg:' + bucket + ':ip:' + today() + ':' + ip);
       if (mine === null) {
-        console.error('Spending guard: KV env vars missing, allowing ' + bucket);
+        console.error('Spending guard: counter store unavailable, allowing ' + bucket);
         return { ok: true };
       }
       if (mine > lim.perIp) {

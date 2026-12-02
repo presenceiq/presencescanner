@@ -17,6 +17,7 @@
 import crypto from 'crypto';
 import { isSiteDisabled, disabledResponse } from './_killswitch.js';
 import { unsubToken } from './_unsub.js';
+import { bump as sharedBump } from './_counter.js';
 
 const REPORTS_PER_IP = 5;
 const REPORTS_PER_ADDRESS = 2;
@@ -38,18 +39,16 @@ function clientIp(req) {
 
 // Counts one send against a key for 24 hours. Returns the new count, or 0 if
 // the store isn't reachable (fail open, like the scan limiter).
+//
+// 2 December 2026: this had its own copy of the Upstash INCR and EXPIRE code,
+// and the free Upstash database turned out to be archived for inactivity, so
+// these caps were not being enforced either. It now shares the D1 counter in
+// api/_counter.js with the spending guard and the alert lock. Three copies of
+// the same code became one.
 async function bump(key) {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (!url || !token) return 0;
   try {
-    const r = await fetch(url + '/incr/' + encodeURIComponent(key), { headers: { Authorization: 'Bearer ' + token } });
-    const d = await r.json();
-    const n = parseInt(d.result || '0', 10) || 0;
-    if (n === 1) {
-      await fetch(url + '/expire/' + encodeURIComponent(key) + '/86400', { headers: { Authorization: 'Bearer ' + token } });
-    }
-    return n;
+    const n = await sharedBump(key);
+    return n === null ? 0 : n;
   } catch (e) {
     console.error('sendreport limiter failed, allowing', String(e).slice(0, 200));
     return 0;

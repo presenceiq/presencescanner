@@ -4,14 +4,15 @@
 // When something stops scans from working for visitors (a daily cap is
 // reached, the AI account runs out of credit, Google refuses our lookups),
 // email PresenceScanner@gmail.com so Michael hears about it before a member
-// does. Each kind of alert goes out at most once a day, using the same
-// Upstash Redis store as the spending guard to remember what was sent.
+// does. Each kind of alert goes out at most once a day, using the same shared
+// counter as the spending guard to remember what was sent. That counter moved
+// off Upstash Redis and into D1 on 2 December 2026; api/_counter.js says why.
 //
 // An alert never blocks or slows a visitor's scan by more than one email
 // call, and if sending fails it is only logged.
 // ---------------------------------------------------------------
 
-const DAY = 86400;
+import { bump } from './_counter.js';
 
 function today() { return new Date().toISOString().slice(0, 10); }
 
@@ -25,21 +26,19 @@ function today() { return new Date().toISOString().slice(0, 10); }
 // exactly what 12 emails looks like, and it could not be tested from the
 // build sandbox, which cannot reach the store.
 //
-// So this now uses INCR and EXPIRE, the same two commands _budget.js has been
-// running against the same store since October. INCR is atomic and the first
-// caller of the day is the only one that gets 1, which is all this needs.
-// Do not reintroduce the conditional SET.
+// So this uses an atomic increment instead, and the first caller of the day is
+// the only one that gets 1, which is all this needs. Do not reintroduce the
+// conditional SET.
+//
+// ★★ AND ON 2 DECEMBER 2026 THE UNDERLYING STORE TURNED OUT TO BE ARCHIVED.
+// The free Upstash database had been put to sleep for inactivity, so no lock
+// command of any shape could have worked that day. Whether it was already
+// asleep on 29 November is not known. The counter now lives in D1, which does
+// not archive, so the cause is gone either way.
 async function firstToday(key) {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
-  if (!url || !token) return null;          // null means the lock could not run
   try {
-    const h = { Authorization: 'Bearer ' + token };
-    const k = encodeURIComponent('alert:' + key + ':' + today());
-    const r = await fetch(url + '/incr/' + k, { headers: h });
-    const d = await r.json();
-    const n = parseInt(d.result || '0', 10) || 0;
-    if (n === 1) await fetch(url + '/expire/' + k + '/' + DAY, { headers: h });
+    const n = await bump('alert:' + key + ':' + today());
+    if (n === null) return null;            // null means the lock could not run
     return n === 1;
   } catch (e) {
     return null;
