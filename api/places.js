@@ -228,6 +228,43 @@ export default async function handler(req, res) {
     // Sort best match first.
     candidates.sort((a, b) => b.score - a.score);
 
+    // ---------------------------------------------------------------
+    // NAME COLLISION (29 Nov 2026). Does another business in this search
+    // carry the same name? A hand test on 27 November found that a shared
+    // name is what stops a member being found at all: Legacy Paintworks
+    // loses to a Legacy Paintworks in North Carolina, Jenny's Paw House to
+    // a Jennys House of Paws in Michigan.
+    //
+    // THE LIMIT, STATED HERE SO NOBODY OVERSELLS IT LATER: this search is
+    // scoped to the owner's own town, so it can only ever see a collision
+    // that is ALSO local. The out-of-state ones that did the real damage
+    // are invisible to it. Silence from this check is NOT evidence that a
+    // name is clear, which is why it only ever reports a collision it can
+    // see and never reports the absence of one.
+    // ---------------------------------------------------------------
+    //
+    // normalizeName() keeps entity suffixes, because the scoring above wants
+    // them. A collision check must NOT: a real one is "Legacy Paintworks"
+    // against "Legacy Paintworks LLC", and keeping the LLC makes them look
+    // like different businesses. So this strips the suffix, and only here.
+    const collisionKey = (n) => String(n || '').toLowerCase()
+      .replace(/&/g, ' and ')          // "Root & Bloom" and "Root and Bloom" are one name
+      .replace(/[^a-z0-9 ]/g, ' ')
+      .replace(/\b(llc|l l c|inc|incorporated|co|corp|corporation|ltd|limited|company|the)\b/g, ' ')
+      .replace(/\s+/g, '');
+    const nameCollisions = [];
+    const wantKey = collisionKey(bizName);
+    if (wantKey) {
+      const seen = new Set();
+      for (const c of candidates) {
+        if (collisionKey(c.name) !== wantKey) continue;
+        if (c.placeId === candidates[0].placeId) continue;
+        if (seen.has(c.placeId)) continue;
+        seen.add(c.placeId);
+        nameCollisions.push({ name: c.name, address: c.address, isClosed: !!(c.businessStatus && c.businessStatus !== 'OPERATIONAL') });
+      }
+    }
+
     // Is the top candidate a confident match? (a strong signal actually matched)
     const hadStrongSignal = !!wantPhone || !!wantSite;
     const topConfident = hadStrongSignal && candidates[0].score >= 60;
@@ -237,6 +274,7 @@ export default async function handler(req, res) {
       candidates,          // full list for the pick-a-list screen
       topConfident,        // true = candidates[0] is a confident match
       bestPlaceId: candidates[0].placeId,
+      nameCollisions,      // other local businesses sharing this exact name
     });
 
   } catch (e) {

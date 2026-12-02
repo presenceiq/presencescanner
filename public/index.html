@@ -900,8 +900,16 @@ REAL WEBSITE DATA: A website is known to exist (${knownWebsite}) but our automat
               : pc >= 5 ? [15, 30, "", "only " + pc + " photos"]
               : pc >= 1 ? [5, 30, "", "only " + pc + (pc === 1 ? " photo" : " photos")]
               : [0, 30, "", "no photos"]),
-            gbp.matchCount === 1 ? [10, 10, "your phone number leading to one listing", ""]
-              : (gbp.matchCount > 1 ? [0, 10, "", "your phone number leading to more than one listing"] : null),
+            // ONE NUMBER, ONE LISTING: REMOVED 29 NOVEMBER 2026, WITH ITS 10 POINTS.
+            // It scored matchCount, the number of candidates Google's phone
+            // lookup returned. Michael has FOUR listings on 941-662-9941, three
+            // of them verified, and three scans on 29 November all came back
+            // matchCount 1. So the number counts what the endpoint hands back,
+            // not how many listings carry the phone, and every business was
+            // being given 10 points and told something nobody had checked.
+            // The lookup code in api/findplace.js is correct and is not the
+            // fault. Do not re-add this until the count can be trusted.
+            null,
           ]);
         } else if (!gbp) {
           out["Google Business Profile"] = { score: 0, reason: "No Google listing yet, so there's nothing to score here." };
@@ -966,13 +974,28 @@ REAL WEBSITE DATA: A website is known to exist (${knownWebsite}) but our automat
       // phone number and Google returned exactly one listing, say so: one
       // number pointing at one business is what you want. Only claimed when we
       // actually checked it (the phone lookup), never guessed.
-      if (gbp && !gbp.userProvided && gbp.matchCount === 1 && Array.isArray(parsed.categories)) {
+      // ★ REPLACED 29 NOVEMBER 2026. The old finding here said "Your phone
+      // number leads to one Google listing" whenever matchCount was 1. See the
+      // scoring block above for why that was wrong and why its 10 points went.
+      //
+      // What replaces it only ever speaks when it has seen the evidence: another
+      // business in the SAME town carrying the SAME name. It says nothing at all
+      // when it finds none, because this search is scoped to the owner's town and
+      // cannot see an out-of-state business with the same name, which is the kind
+      // that did the real damage on the 27 November hand test. Never turn silence
+      // from this check into a reassuring sentence.
+      if (gbp && Array.isArray(gbp.nameCollisions) && gbp.nameCollisions.length && Array.isArray(parsed.categories)) {
         const gbpCat = parsed.categories.find(function(c){ return c && c.name === "Google Business Profile" && !c.notScored; });
         if (gbpCat) {
+          const others = gbp.nameCollisions.slice(0, 3).map(function(n){
+            return n.address ? n.name + " (" + n.address + ")" : n.name;
+          }).join("; ");
+          const n = gbp.nameCollisions.length;
           gbpCat.findings = (gbpCat.findings || []).concat([{
-            title: "Your phone number leads to one Google listing",
-            detail: "We looked up your phone number on Google and it leads to this listing only, not several. One number for one business is what you want, so customers and AI tools don't mix you up with anyone else.",
-            status: "good"
+            title: n === 1 ? "Another business nearby uses your name" : "Other businesses nearby use your name",
+            detail: "Searching your business name near you brought back " + (n === 1 ? "another business" : n + " other businesses") + " with the same name: " + others + ". When two businesses share a name, people searching for you can land on the wrong one, and AI tools can mix up the details of both.",
+            status: "warn",
+            action: "Nothing here is broken and this is not something you can make Google change. What helps is making your own listing unmistakable: your town, your services and your phone number stated the same way everywhere people find you."
           }]);
         }
       }
