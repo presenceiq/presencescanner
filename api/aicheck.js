@@ -23,6 +23,9 @@ const STATES = { AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'Califor
 
 // Name matching done in code: lowercase, drop punctuation and filler words.
 const FILLER = new Set(['the','and','of','llc','inc','co','company','corp','ltd','fl','florida','a','an']);
+// The only stop-list, and it stays tiny on purpose. A one-word answer that is
+// just a place name is not a business name. Used by the prefix rule below.
+const TOWNS = new Set(['venice','nokomis','osprey','sarasota','englewood','charlotte','gorda','rotonda','arcadia','bradenton','naples']);
 function norm(s) {
   return String(s || '').toLowerCase().replace(/['\u2019]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ')
     .split(/\s+/).filter(function (w) { return w && !FILLER.has(w); }).join(' ');
@@ -40,6 +43,41 @@ function sameBusiness(ours, theirs) {
   if (bw.length >= 2 && inside(b, a) && aw.length - bw.length <= 1) return true;
   // One-word names ("Pinchers") match "Pinchers Crab Shack" if long enough.
   if (aw.length === 1 && a.length >= 6 && inside(a, b) && bw.length - aw.length <= 2) return true;
+
+  // ---------------------------------------------------------------
+  // THE AI SHORTENS A NAME FAR MORE OFTEN THAN IT LENGTHENS ONE.
+  // Added 2 December 2026, after a report told Michael his own business was
+  // not named and then printed its name in the list on the same line.
+  //
+  // He scanned CMPCleaning Venice and the AI answered "Sparkle | Purple Maids
+  // | CMPCleaning | Molly Maid | The Maids". Every rule above requires the
+  // shorter side to be at most one word short, so "CMPCleaning" against a
+  // seven word business name failed, and so did it against the two word
+  // "CMPCleaning Venice". MEASURED ACROSS ALL 54 MEMBER NAMES: an AI answering
+  // with the first two words of a member's name was missed on 13 of 54,
+  // including Blue Line Pool Patrol, Top Priority Cleaning Service, Mean Green
+  // Carpet Clean, Honey Do Painting and Hair Artistry. Those are the normal
+  // way anybody refers to those businesses.
+  //
+  // WHY THIS IS ANCHORED AT THE FIRST WORD AND NOT A LOOSE "IS IT IN THERE".
+  // Four members have the word cleaning in their name. A loose rule would read
+  // a recommendation for Lemon & Lavender Cleaning as a hit for CMPCleaning,
+  // which is a worse failure than the one being fixed: telling a member they
+  // were named when a competitor was. A whole-word prefix anchored at the
+  // first word cannot do that, because "cleaning" and "venice cleaning" are
+  // not prefixes of "cmpcleaning venice house cleaning".
+  //
+  // Measured before it was kept, the way the audit checks were on 27 November:
+  // 26 deliberate near misses, including two members who share "Top Priority"
+  // and five same-trade competitor pairs, and it matched none of them. 16 real
+  // shortenings, and it caught all 16. Script kept with the test data in it.
+  if (bw.length < aw.length && aw.slice(0, bw.length).join(' ') === b) {
+    if (bw.length >= 2) return true;
+    // One word has to carry the brand by itself, so it needs real length and
+    // must not be a bare town name. "Osorio" counts. "Venice" does not, and
+    // "Aces" is left out on purpose rather than risk a four letter match.
+    if (b.length >= 6 && !TOWNS.has(b)) return true;
+  }
   return false;
 }
 

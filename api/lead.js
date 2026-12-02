@@ -175,8 +175,53 @@ export default async function handler(req, res) {
     // THIS MUST NEVER BREAK THE EMAIL. Its own try/catch, and a missing token
     // is a silent skip rather than an error, so the endpoint behaves exactly
     // as it did before until the token exists.
+    // ------------------------------------------------------------------
+    // ONE ROW PER SCAN, NOT ONE PER EMAIL. Added 2 December 2026, hours after
+    // the table went in, because Michael asked for the report by email on a
+    // test scan and it wrote the same scan twice.
+    //
+    // The "email me this report" button re-posts the SAME lead body with
+    // emailLater set, which is correct for the email and wrong for the table:
+    // rows 4 and 5 were one scan of CMPCleaning Venice, identical score and
+    // identical landing page, differing only in the email address. Any count
+    // off this table would have been inflated by however many people asked for
+    // the report.
+    //
+    // So emailLater updates the email on the row that is already there rather
+    // than inserting. If no row matches, nothing happens and the email still
+    // sends, same as every other failure path here.
+    // ------------------------------------------------------------------
     try {
-      if (process.env.CF_D1_TOKEN) {
+      if (process.env.CF_D1_TOKEN && emailLater) {
+        const CF_ACCOUNT = "e6c4c9de441e803f1cd191a2950aab62";
+        const CF_DB = "fec49279-0891-4473-ad63-4c5750467121";
+        const up = await fetch(
+          "https://api.cloudflare.com/client/v4/accounts/" + CF_ACCOUNT
+            + "/d1/database/" + CF_DB + "/query",
+          {
+            method: "POST",
+            headers: {
+              "Authorization": "Bearer " + process.env.CF_D1_TOKEN,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              sql: "UPDATE scans SET email = ? WHERE id = ("
+                + " SELECT MAX(id) FROM scans WHERE biz_name = ?)",
+              params: [email || null, bizName || null]
+            })
+          }
+        );
+        if (!up.ok) {
+          const ut = await up.text().catch(() => "");
+          console.error("D1 EMAIL UPDATE FAILED status=" + up.status + " body=" + ut.slice(0, 400));
+        }
+      }
+    } catch (upErr) {
+      console.error("D1 EMAIL UPDATE ERROR " + String(upErr).slice(0, 300));
+    }
+
+    try {
+      if (process.env.CF_D1_TOKEN && !emailLater) {
         const CF_ACCOUNT = "e6c4c9de441e803f1cd191a2950aab62";
         const CF_DB = "fec49279-0891-4473-ad63-4c5750467121";
         const sql = "INSERT INTO scans (scanned_at, biz_name, phone, city, website, email,"
