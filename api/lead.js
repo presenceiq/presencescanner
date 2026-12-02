@@ -1,8 +1,11 @@
 // /api/lead  — PresenceScanner lead-capture email
 // Fires AFTER a full scan completes (not on submit), so it carries the results.
-// Emails a structured, consistent record to PresenceScanner@gmail.com via Resend.
-// The record doubles as a log entry (email-as-log) and is database-ready if ever
-// imported. RESEND_API_KEY lives in Vercel env vars, never in this file.
+// Emails a structured, consistent record to PresenceScanner@gmail.com via Resend,
+// AND writes the same record as a row in the `scans` table of the ps-ops D1
+// database (added 2 December 2026, see the long note beside that code below).
+// The email is for reading one at a time. The table is for counting, sorting and
+// seeing a business scan itself more than once. RESEND_API_KEY and CF_D1_TOKEN
+// live in Vercel env vars, never in this file.
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -128,6 +131,80 @@ export default async function handler(req, res) {
     if (isMine) {
       lines.push("");
       lines.push("(This is one of your own member scans — tagged via ?mine=1.)");
+    }
+
+    // ------------------------------------------------------------------
+    // WRITE THE RECORD TO D1 AS WELL AS THE INBOX. Added 2 December 2026.
+    //
+    // Why: for months this endpoint's only output was an email, one per scan,
+    // sitting in a personal Gmail account. 85 of them by 2 December, nothing
+    // able to sort, count or group them, and Michael's own estimate is that
+    // 85% were his own testing. The comment at the top of this file has said
+    // "database-ready if ever imported" since it was written. This is that.
+    //
+    // It writes to `scans` in the ps-ops D1 database, one row per scan, so a
+    // repeat scanner shows up as several rows and a rising score is visible.
+    // MAK Services went 64, 71, 75, 82 across four scans and nobody could see
+    // it, because that meant reading four separate emails.
+    //
+    // The account id and the database id are NOT secrets and are hardcoded on
+    // purpose, so the whole setup is one environment variable instead of three.
+    // Michael has to create a Cloudflare API token with D1 Edit permission and
+    // paste it into Vercel as CF_D1_TOKEN.
+    //
+    // THIS MUST NEVER BREAK THE EMAIL. Its own try/catch, and a missing token
+    // is a silent skip rather than an error, so the endpoint behaves exactly
+    // as it did before until the token exists.
+    try {
+      if (process.env.CF_D1_TOKEN) {
+        const CF_ACCOUNT = "e6c4c9de441e803f1cd191a2950aab62";
+        const CF_DB = "fec49279-0891-4473-ad63-4c5750467121";
+        const sql = "INSERT INTO scans (scanned_at, biz_name, phone, city, website, email,"
+          + " overall_score, partial, gbp_status, google_listing, matched_address,"
+          + " maps_rank, ai_check, website_scan, builder, is_owner, raw)"
+          + " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        const d1 = await fetch(
+          "https://api.cloudflare.com/client/v4/accounts/" + CF_ACCOUNT
+            + "/d1/database/" + CF_DB + "/query",
+          {
+            method: "POST",
+            headers: {
+              "Authorization": "Bearer " + process.env.CF_D1_TOKEN,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              sql: sql,
+              params: [
+                new Date().toISOString(),
+                bizName || null,
+                // Digits only, so "941-218-3356" and "(941) 218-3356" group as
+                // one business. The formatted version survives in `raw`.
+                phone ? phone.replace(/\D/g, "") : null,
+                city || null,
+                website || null,
+                email || null,
+                overallScore,
+                partial || null,
+                gbpStatus || null,
+                googleListing || null,
+                matchedAddress || null,
+                mapsRank || null,
+                aiCheck || null,
+                websiteScan || null,
+                builder || null,
+                isMine ? 1 : 0,
+                JSON.stringify(b).slice(0, 20000)
+              ]
+            })
+          }
+        );
+        if (!d1.ok) {
+          const dt = await d1.text().catch(() => "");
+          console.error("D1 WRITE FAILED status=" + d1.status + " body=" + dt.slice(0, 400));
+        }
+      }
+    } catch (d1err) {
+      console.error("D1 WRITE ERROR " + String(d1err).slice(0, 300));
     }
 
     const resp = await fetch("https://api.resend.com/emails", {
