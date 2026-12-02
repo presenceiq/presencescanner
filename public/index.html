@@ -2374,6 +2374,69 @@ function App(){
   // but a lower-ranked Places result) are missed by name search but found
   // cleanly by phone. Only if the phone lookup finds nothing do we fall back to
   // the hand-typed manual fields.
+  // ---------------------------------------------------------------
+  // RETRY BY PHONE (wired up 2 December 2026)
+  //
+  // Michael's own words after the lookup missed Venice FL Handyman four times:
+  // "but the next screen or the previous screen should mandate a phone number."
+  // He was right, and the code to do it already existed in findHelpSubmit
+  // below, name guard and all. WHAT WAS MISSING WAS THE INPUT BOX. `fhPhone`
+  // was only ever seeded from the first form, which most people leave blank,
+  // and findHelpSubmit itself was never called from anywhere. So the phone
+  // retry has been written, commented and unreachable this whole time.
+  //
+  // WHY THIS IS THE RIGHT FIRST OPTION ON THAT SCREEN. The person looking at
+  // it has just watched the tool fail to find them. The other two choices send
+  // them to Google Maps to read off a star rating, count their reviews and
+  // copy a share link. Michael named that hurdle himself. A phone number is
+  // the one thing a tradesman can type from memory.
+  //
+  // This only does the phone half. On no match it hands over to the "yes"
+  // step rather than scanning with empty manual fields, because that step has
+  // the validated rating and review inputs and this one does not.
+  //
+  // THE NAME GUARD IS NOT OPTIONAL and it is the same one findHelpSubmit uses.
+  // A number can sit on a stale, closed or unrelated listing, and scanning
+  // THAT as "your business" is the worst thing this tool can do. Michael's own
+  // three businesses share 941-662-9941 and the lookup returns Putnam Realty
+  // for it, so the guard is what stops a handyman scan reporting on a realty
+  // listing. Confirmed off the scans table on 2 December.
+  // ---------------------------------------------------------------
+  async function findHelpByPhone(){
+    const typedPhone=fhPhone.trim();
+    const typedName=(fhName.trim()||bizName||"").trim();
+    if(!typedPhone)return;
+    setFhErr("");
+    setView("loading");setStepIdx(0);
+    try{
+      let phoneMatch=null;
+      try{
+        const pRes=await fetch("/api/findplace",{
+          method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({phone:typedPhone,name:typedName})
+        });
+        phoneMatch=await pRes.json();
+      }catch(e){ phoneMatch=null; }
+      const nameConflict=phoneMatch&&phoneMatch.found&&namesLookDifferent(typedName,phoneMatch.name);
+      if(phoneMatch&&phoneMatch.found&&!nameConflict){
+        const realName=phoneMatch.name||typedName;
+        if(realName)setBizName(realName);
+        const realWebsite=phoneMatch.website||fhWebsite.trim()||website;
+        const data=await runScan(realName,realWebsite,city,typedPhone,phoneMatch);
+        setResults(data);setView("results");
+        return;
+      }
+      // No usable match. Say which of the two things happened, because they
+      // need different answers from the owner, then hand over to the step that
+      // takes their own numbers.
+      setFhErr(nameConflict
+        ? "That number is on a Google listing for a different business name, so we left it alone rather than report on the wrong one. Enter your own numbers below instead."
+        : "No Google listing came back for that number. That is common for a business with no street address on its profile. Enter your own numbers below instead.");
+      setFhMode("yes");
+      setView("findhelp");
+    }catch(e){ setErrMsg(e.message); setView("error"); }
+  }
+
   async function findHelpSubmit(){
     if(!fhName.trim())return;
     setView("loading");setStepIdx(0);
@@ -2650,8 +2713,22 @@ function App(){
               <h2 style={{marginTop:0,fontSize:"1.3rem"}}>{fhEntry==="none"?"None of those were yours? Let's find yours.":"We couldn't find your Google listing automatically."}</h2>
               <p className="sub" style={{marginTop:6}}>This is common for businesses that serve an area instead of a storefront. It doesn't mean anything is wrong with your listing.</p>
               <div style={{fontWeight:700,fontSize:"1.08rem",margin:"20px 0 6px"}}>Do you have a Google Business Profile?</div>
-              {yesFirst?[yesBtn(true),searchBtn(false)]:[searchBtn(true),yesBtn(false)]}
+              {/* The phone goes first on purpose: it is the only choice here
+                  that asks nothing of them but a number they know by heart.
+                  Added 2 Dec 2026. See findHelpByPhone. */}
+              <button className="sbtn" style={{width:"100%",marginTop:10}} onClick={()=>{setFhErr("");setFhMode("phone");}}>Yes, and I can give you its phone number</button>
+              {yesFirst?[yesBtn(false),searchBtn(false)]:[searchBtn(false),yesBtn(false)]}
               <button className="rescan" style={{width:"100%",marginTop:10}} onClick={findHelpNoListing}>No, not yet</button>
+            </>)}
+
+            {fhMode==="phone"&&(<>
+              <h2 style={{marginTop:0,fontSize:"1.3rem"}}>What's the phone number on your Google listing?</h2>
+              <p className="sub" style={{marginTop:6}}>This is the fastest way to find you. Nothing else to look up.</p>
+              {fhErr&&<div className="err" style={{margin:"10px 0"}}>{fhErr}</div>}
+              <div className="field" style={{marginTop:14}}><label>Business phone</label>
+                <input value={fhPhone} onChange={e=>setFhPhone(e.target.value)} inputMode="tel" placeholder="e.g. (941) 662-9941"/></div>
+              <button className="sbtn" style={{width:"100%"}} onClick={findHelpByPhone} disabled={!fhPhone.trim()}>Find my listing</button>
+              {backBtn}
             </>)}
 
             {fhMode==="yes"&&(<>
