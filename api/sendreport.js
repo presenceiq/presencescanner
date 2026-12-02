@@ -18,6 +18,7 @@ import crypto from 'crypto';
 import { isSiteDisabled, disabledResponse } from './_killswitch.js';
 import { unsubToken } from './_unsub.js';
 import { bump as sharedBump } from './_counter.js';
+import { isOwner as isOwnerReq } from './_owner.js';
 
 const REPORTS_PER_IP = 5;
 const REPORTS_PER_ADDRESS = 2;
@@ -68,11 +69,16 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'invalid email' });
     }
 
-    const ipCount = await bump('rpt:ip:' + new Date().toISOString().slice(0, 10) + ':' + clientIp(req));
-    const addrHash = crypto.createHash('sha256').update(email).digest('hex').slice(0, 24);
-    const addrCount = await bump('rpt:to:' + new Date().toISOString().slice(0, 10) + ':' + addrHash);
-    if (ipCount > REPORTS_PER_IP || addrCount > REPORTS_PER_ADDRESS) {
-      return res.status(429).json({ error: 'limit' });
+    // Michael skips these too, added 2 December 2026. He was testing the
+    // report email on his own businesses and 2 per address a day stops that
+    // after the second one. See api/_owner.js.
+    if (!isOwnerReq(req)) {
+      const ipCount = await bump('rpt:ip:' + new Date().toISOString().slice(0, 10) + ':' + clientIp(req));
+      const addrHash = crypto.createHash('sha256').update(email).digest('hex').slice(0, 24);
+      const addrCount = await bump('rpt:to:' + new Date().toISOString().slice(0, 10) + ':' + addrHash);
+      if (ipCount > REPORTS_PER_IP || addrCount > REPORTS_PER_ADDRESS) {
+        return res.status(429).json({ error: 'limit' });
+      }
     }
 
     const biz = cap(b.bizName, 120).trim() || 'your business';

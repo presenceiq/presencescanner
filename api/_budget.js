@@ -62,6 +62,10 @@ function subjectOf(req) {
 
 import { alertOnce } from './_alert.js';
 import { bump } from './_counter.js';
+// Who counts as Michael. Moved out of this file on 2 December 2026 so the
+// emailed-report limits can use the same answer. See api/_owner.js for why the
+// IP list was not enough.
+import { isOwner, ipOf } from './_owner.js';
 
 // What each cap blocks, for the alert email. Maps rank and the AI check are
 // left out: when they hit their cap the report just skips that check.
@@ -71,17 +75,6 @@ const WHAT = {
   advisor: 'Advisor chat replies.',
   sab:     'The second-chance lookup for businesses that hide their address. Those businesses may be told we could not find their listing.',
 };
-
-function ipOf(req) {
-  const xff = req.headers['x-forwarded-for'];
-  if (xff) return String(xff).split(',')[0].trim();
-  return String(req.headers['x-real-ip'] || 'unknown').trim();
-}
-
-function isOwner(ip) {
-  const list = (process.env.OWNER_IPS || '').split(',').map(s => s.trim()).filter(Boolean);
-  return list.includes(ip);
-}
 
 function today() { return new Date().toISOString().slice(0, 10); }
 
@@ -94,10 +87,14 @@ export async function spend(req, bucket) {
   const lim = LIMITS[bucket];
   if (!lim) return { ok: true };
   const ip = ipOf(req);
+  // Worked out once. Michael scans the same business over and over on purpose,
+  // so he skips the per-visitor AND the per-business cap. He still counts
+  // toward the site-wide one.
+  const owner = isOwner(req);
   try {
     // Per-visitor first, so one visitor who is over their limit can't also
     // use up the site-wide allowance for everyone else.
-    if (!isOwner(ip)) {
+    if (!owner) {
       const mine = await incr('bg:' + bucket + ':ip:' + today() + ':' + ip);
       if (mine === null) {
         console.error('Spending guard: counter store unavailable, allowing ' + bucket);
@@ -112,7 +109,7 @@ export async function spend(req, bucket) {
     // Per business, after the per-visitor check and before the site-wide one.
     // Owners skip it for the same reason they skip the per-visitor cap: this is
     // Michael's own tool and he scans the same business repeatedly on purpose.
-    if (lim.perBiz && !isOwner(ip)) {
+    if (lim.perBiz && !owner) {
       const subj = subjectOf(req);
       if (subj) {
         const biz = await incr('bg:' + bucket + ':biz:' + today() + ':' + subj);

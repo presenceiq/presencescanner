@@ -499,6 +499,30 @@ try {
   ARRIVAL_LANDING = String(window.location.href || "").slice(0, 400);
 } catch (e) {}
 
+// ---------------------------------------------------------------
+// THE OWNER KEY (added 2 December 2026)
+//
+// Michael's standing instruction was no cap for himself, and the OWNER_IPS
+// list that was supposed to do that went stale and locked him out of his own
+// scanner mid-test. An address changes. A key does not.
+//
+// ?mine=<key> on the address once stores the key in a cookie for a year, and
+// every call this page makes afterwards sends the cookie on its own. That is
+// the only reason this works without touching the seven places that call a
+// paid endpoint, each of which builds its own headers.
+//
+// ?mine=1 still works and still tags the lead email [MY SCAN]. It is NOT the
+// key and it skips no cap, so there is nothing to guess from the address bar.
+// api/_owner.js is what compares the cookie to OWNER_KEY.
+// ---------------------------------------------------------------
+try {
+  var MINE_PARAM = new URLSearchParams(window.location.search).get("mine") || "";
+  if (MINE_PARAM && MINE_PARAM !== "1") {
+    document.cookie = "ps_owner=" + encodeURIComponent(MINE_PARAM)
+      + ";path=/;max-age=31536000;SameSite=Lax";
+  }
+} catch (e) {}
+
 // GOOGLE MAPS RANK (6 Oct 2026). Every other section is estimated from
 // website signals. This one is measured: we run the search a customer would
 // type on Google Maps and report where the business actually comes up.
@@ -2017,7 +2041,9 @@ function App(){
         // Detect Michael's own scans via ?mine=1 so his 25 member scans are
         // tagged and don't look like real leads.
         var isMine=false;
-        try{ isMine=new URLSearchParams(window.location.search).get("mine")==="1"; }catch(e){}
+        // 2 Dec 2026: any value, not just "1", so a scan run with the owner key
+        // on the address is tagged [MY SCAN] as well as skipping the caps.
+        try{ isMine=!!(new URLSearchParams(window.location.search).get("mine")); }catch(e){}
         // Pull the component category scores into a clean object.
         var comps={};
         try{
