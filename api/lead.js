@@ -22,6 +22,10 @@ export default async function handler(req, res) {
     const bizName = (b.bizName || "").toString().trim();
     const website = (b.website || "").toString().trim();
     const phone   = (b.phone   || "").toString().trim();
+    // The phone on the matched Google listing, sent from 2 December 2026. Most
+    // people type a business name and a city and nothing else, so `phone` is
+    // usually empty while Google's number sits on their results screen unused.
+    const gbpPhone = (b.gbpPhone || "").toString().trim();
     const city    = (b.city    || "").toString().trim();
     const matchedAddress = (b.matchedAddress || "").toString().trim();
     // How the Google profile was (or wasn't) found. Lets the MATCHED line say
@@ -94,7 +98,9 @@ export default async function handler(req, res) {
     if (googleListing) lines.push("LISTING    " + googleListing);
     if (mapsRank) lines.push("MAPS RANK  " + mapsRank);
     if (aiCheck) lines.push("AI CHECK   " + aiCheck);
-    if (phone)   lines.push("PHONE      " + phone);
+    if (phone) lines.push("PHONE      " + phone);
+    else if (gbpPhone) lines.push("PHONE      " + gbpPhone
+      + "   (from their Google listing, not typed on the form)");
     lines.push("EMAIL      " + (email || "(not provided)"));
     if (website) lines.push("WEBSITE    " + website);
     if (builder) lines.push("BUILT WITH " + builder);
@@ -179,7 +185,10 @@ export default async function handler(req, res) {
                 bizName || null,
                 // Digits only, so "941-218-3356" and "(941) 218-3356" group as
                 // one business. The formatted version survives in `raw`.
-                phone ? phone.replace(/\D/g, "") : null,
+                // Whatever they typed, else Google's listing number. Without
+                // the fallback this column is empty on almost every scan, and a
+                // lead list with no phone number is a list Michael cannot work.
+                (phone || gbpPhone) ? (phone || gbpPhone).replace(/\D/g, "") : null,
                 city || null,
                 website || null,
                 email || null,

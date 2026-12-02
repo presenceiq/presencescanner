@@ -2013,6 +2013,13 @@ function App(){
             bizName:(results.scannedInputs&&results.scannedInputs.bizName)||bizName,
             website:(results.scannedInputs&&results.scannedInputs.website)||website||"",
             phone:phone||"",
+            // 2 Dec 2026: the phone the OWNER typed, which is usually nothing. The
+            // Breakfast Cottage test scan carried no phone at all because only a
+            // business name and city were entered, while Google's listing phone was
+            // on screen the whole time. Send that too, so the lead record holds a
+            // number to call. Source is kept separate on purpose: `phone` is what
+            // they told us, `gbpPhone` is what Google's listing says.
+            gbpPhone:(results.gbp&&results.gbp.phone)||"",
             city:(results.scannedInputs&&results.scannedInputs.city)||city||"",
             matchedAddress:(results.gbp&&!results.gbp.userProvided)?(results.gbp.address||(results.gbp.serviceArea?("Google listing found by phone (address hidden, service-area business): "+(results.gbp.name||"")):"")):"",
             gbpStatus:!results.gbp?"owner-says-none":(results.gbp.ownerSaysListed?"owner-says-listed":(results.gbp.userProvided?"owner-typed":"google")),
