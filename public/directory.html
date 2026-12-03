@@ -1045,17 +1045,94 @@
   var box=document.getElementById('fsearch');
   var none=document.getElementById('nohits');
   var group='all';
+
+  /* Search synonyms. Added 3 December 2026 after Michael typed "Plumber" into
+     his own directory and got nothing back. The tiles say "Plumbing", and
+     "plumber" is not a substring of "plumbing", so a plain indexOf match
+     failed on the most obvious word a customer would type. The same hole hit
+     painter, cleaner, roofer, landscaper and air conditioning.
+     Each entry maps a word people actually type to a word that is really on a
+     tile. Only tried when the raw word itself finds nothing. */
+  var SYN={
+    plumber:'plumbing', plumbers:'plumbing', septic:'plumbing', drain:'plumbing',
+    drains:'plumbing', leak:'plumbing', leaks:'plumbing', leaking:'plumbing',
+    toilet:'plumbing', toilets:'plumbing', clog:'plumbing', clogged:'plumbing',
+    faucet:'plumbing', repipe:'plumbing', sewer:'plumbing',
+    painter:'painting', painters:'painting', repaint:'painting',
+    cleaner:'cleaning', cleaners:'cleaning', maid:'cleaning', maids:'cleaning',
+    housekeeper:'cleaning', housekeeping:'cleaning', cleans:'cleaning', clean:'cleaning',
+    roofer:'roofing', roofers:'roofing', roof:'roofing',
+    electrical:'electrician', electricians:'electrician', wiring:'electrician',
+    breaker:'electrician', panel:'electrician', outlet:'electrician',
+    landscaper:'landscaping', landscapers:'landscaping',
+    mow:'lawn', mowing:'lawn', mower:'lawn', grass:'lawn', yard:'lawn',
+    ac:'hvac', conditioning:'hvac', conditioner:'hvac', aircon:'hvac', cooling:'hvac',
+    pools:'pool', trees:'tree', trimming:'tree', stump:'tree',
+    gutter:'gutters', fence:'fencing', fences:'fencing',
+    window:'windows', door:'doors',
+    inspector:'inspections', inspection:'inspections', inspect:'inspections',
+    mortgage:'mortgages', loan:'mortgages', lender:'mortgages', refinance:'mortgages',
+    groomer:'grooming', groom:'grooming',
+    driveway:'concrete', sidewalk:'concrete', slab:'concrete', patio:'concrete',
+    computer:'computers', laptop:'computers',
+    bookkeeper:'bookkeeping', accountant:'accounting', cpa:'accounting',
+    realtor:'real estate', closet:'closets', gift:'gifts'
+  };
+
+  /* Words that carry no search meaning, so a query like "plumber near me"
+     or "someone to clean my pool" still finds something. */
+  var STOP={a:1,an:1,the:1,my:1,me:1,i:1,need:1,needed:1,looking:1,for:1,to:1,
+    in:1,near:1,around:1,any:1,anyone:1,someone:1,somebody:1,guy:1,guys:1,
+    person:1,people:1,good:1,best:1,cheap:1,local:1,and:1,or:1,of:1,who:1,
+    does:1,do:1,can:1,help:1,service:1,services:1,company:1,fix:1,fixed:1};
+
+  function hasWord(text,w){
+    if(text.indexOf(w)>-1) return true;
+    var alt=SYN[w];
+    return !!(alt && text.indexOf(alt)>-1);
+  }
+  function queryWords(q){
+    return q.split(/[^a-z0-9&]+/).filter(function(w){return w && !STOP[w];});
+  }
+
+  /* The business name and the trade label only, for the second pass below. */
+  function headline(t){
+    var n=t.querySelector('.tn'), l=t.querySelector('.tl');
+    return ((n?n.textContent:'')+' '+(l?l.textContent:'')).toLowerCase();
+  }
+
+  /* Narrow first, widen if that finds nothing. "house painter" has to match on
+     "painter" alone, because the painting tiles never say the word house, while
+     "house cleaner" really should stay narrow because those tiles do.
+     The wide pass reads the business name and the trade label ONLY, never the
+     description. Reading descriptions made "pest control" return three lawn
+     companies off the words "weed control", and there is no pest controller on
+     the directory. Nothing is the right answer to that search.
+     It also matches the LAST word only, because in English that is the trade:
+     "house painter" is a painter, and matching every word returned the four
+     house cleaners alongside the painters. */
   function apply(){
     var q=(box.value||'').trim().toLowerCase();
-    var shown=0;
-    tiles.forEach(function(t){
-      var okG = group==='all' || t.getAttribute('data-g')===group;
-      var okQ = !q || t.textContent.toLowerCase().indexOf(q)>-1;
-      var on = okG && okQ;
-      t.style.display = on ? '' : 'none';
-      if(on) shown++;
-    });
-    none.style.display = shown ? 'none' : 'block';
+    var words=queryWords(q);
+    var loose=false;
+    function pass(){
+      var hits=[];
+      tiles.forEach(function(t){
+        var okG = group==='all' || t.getAttribute('data-g')===group;
+        if(!okG) return;
+        if(!words.length){ hits.push(t); return; }
+        var okQ = loose
+          ? hasWord(headline(t), words[words.length-1])
+          : words.every(function(w){return hasWord(t.textContent.toLowerCase(),w);});
+        if(okQ) hits.push(t);
+      });
+      return hits;
+    }
+    var hits=pass();
+    if(!hits.length && words.length>1){ loose=true; hits=pass(); }
+    var on=new Set(hits);
+    tiles.forEach(function(t){ t.style.display = on.has(t) ? '' : 'none'; });
+    none.style.display = hits.length ? 'none' : 'block';
   }
   window.__dirReset=function(){group='all';box.value='';
     [].slice.call(row.children).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-f')==='all');});
