@@ -349,7 +349,14 @@ var BODYWORDS = (function(){
   });
 })();
 
-function rank(v){
+/* 3 Dec 2026: strict pass first. Typing locksmith used to return Fixit Pros
+   Windows & Doors as a clean "1 match" because the compound-prefix rule below
+   let locksmith match the token locks, and pest control returned two lawn
+   companies because ANY single word hitting was enough. Both produced a
+   ready-to-paste Facebook comment recommending the wrong business. Strict
+   requires every typed word to hit and turns the compound rule off; the loose
+   pass only runs when strict finds nothing, and filter() labels it. */
+function rank(v, strict){ /* STRICTPASS */
   var typed = wsplit(v);
   // "k & c" typed with spaces around it: glue the single letters back together.
   if (typed.length > 1 && typed.every(function(w){ return w.length === 1; })) typed = [typed.join('')];
@@ -386,7 +393,7 @@ function rank(v){
       else if (owner && sw.test(owner))    s = 3;   // the owner's name
       else if (sw.test(hay))               s = 2;   // start of a word anywhere
       else if (w.length > 3 && hay.indexOf(w) !== -1) s = 1;  // loose, longer queries only
-      else {
+      else if (!strict) {
         // compound typed as one word: "hairstylist" begins with "hair"
         for (var i = 0; i < toks.length; i++){
           if (w.length > toks[i].length && w.lastIndexOf(toks[i], 0) === 0){
@@ -399,7 +406,7 @@ function rank(v){
       if (s > 0){ hits++; if (s > best) best = s; }
     });
 
-    if (hits > 0) scored.push({ m: m, s: best * 100 + tradeHit * 10 + hits });
+    if (strict ? hits === words.length : hits > 0) scored.push({ m: m, s: best * 100 + tradeHit * 10 + hits });
   });
   scored.sort(function(a,b){ return b.s - a.s; });
   return scored.map(function(x){ return x.m; });
@@ -411,8 +418,16 @@ function filter(){
   if (clearBtn) clearBtn.hidden = !v;
   if(!v){ render(MEMBERS); countEl.textContent = allLabel; return; }
 
-  const found = rank(v);
+  const found = rank(v, true);
   if(found.length){ render(found); return; }
+  var loose = rank(v, false);
+  if(loose.length){
+    render(loose);
+    countEl.textContent = 'No exact match for \"' + raw + '\". Closest ' +
+      (loose.length === 1 ? 'is' : 'are') + ' below, check before you send ' +
+      (loose.length === 1 ? 'it' : 'one') + '.';
+    return;
+  }
 
   var nr = near(v);
   if(nr.length){
