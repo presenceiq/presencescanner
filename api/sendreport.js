@@ -96,6 +96,11 @@ export default async function handler(req, res) {
       c = c || {};
       return {
         name: cap(c.name, 60),
+        // The subtitle says what the category actually measures. It was being
+        // dropped here, so the email showed "AI Search Visibility: 100%" with
+        // nothing to say that what was measured was schema markup, next to a
+        // live check saying AI had not named the business. Carry it through.
+        subtitle: cap(c.subtitle, 80),
         score: num(c.score),
         notScored: c.notScored === true,
         scoreReason: cap(c.scoreReason, 700),
@@ -122,6 +127,7 @@ export default async function handler(req, res) {
     if (topPriority) { T.push(''); T.push('Start here: ' + topPriority); }
     cats.forEach(function (c) {
       T.push(''); T.push(c.name.toUpperCase() + ': ' + (c.notScored ? 'not scored this time' : (c.score !== null ? c.score + '%' : '')));
+      if (c.subtitle) T.push('(' + c.subtitle + ')');
       if (c.scoreReason) T.push(c.scoreReason);
       if (c.sourceNote) T.push('Source: ' + c.sourceNote);
       c.findings.forEach(function (f) {
@@ -158,6 +164,7 @@ export default async function handler(req, res) {
     cats.forEach(function (c) {
       H += '<div style="border-top:1px solid #e2e8f0;padding-top:14px;margin-top:14px">';
       H += '<div style="font-size:17px;font-weight:bold">' + esc(c.name) + ' <span style="color:' + cyan + '">' + (c.notScored ? 'not scored this time' : (c.score !== null ? c.score + '%' : '')) + '</span></div>';
+      if (c.subtitle) H += '<div style="font-size:13px;color:' + mute + ';margin-top:2px">' + esc(c.subtitle) + '</div>';
       if (c.scoreReason) H += '<p style="font-size:14px;line-height:1.5;color:' + mute + ';margin:6px 0">' + esc(c.scoreReason) + '</p>';
       if (c.sourceNote) H += '<p style="font-size:13px;line-height:1.5;color:' + mute + ';margin:6px 0;padding:8px;background:#f7f8fa;border-radius:6px"><b>Source:</b> ' + esc(c.sourceNote) + '</p>';
       c.findings.forEach(function (f) {
