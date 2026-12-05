@@ -2153,7 +2153,7 @@ function App(){
             basisLine:(results.sectionsTotal && results.sectionsScored < results.sectionsTotal) ? ((results.partial ? ("We could check "+results.sectionsScored+" of "+results.sectionsTotal+" areas, so we're not giving an overall score.") : ("Based on "+results.sectionsScored+" of "+results.sectionsTotal+" sections."))+(results.websiteUnreadable?" We couldn't read your website, so the others weren't scored.":(results.noWebsite?" We couldn't confirm a website, so the website sections weren't scored.":""))) : "",
             isMember:hasDirPage==="yes",
             categories:(results.categories||[]).map(function(c){return {
-              name:c.name, score:c.score, notScored:!!c.notScored, scoreReason:c.scoreReason||"",
+              name:c.name, subtitle:c.subtitle||"", score:c.score, notScored:!!c.notScored, scoreReason:c.scoreReason||"",
               sourceNote:c.sourceNote||"",
               findings:(c.findings||[]).map(function(f){return {title:f.title||"",detail:f.detail||"",action:f.action||""};})
             };})
