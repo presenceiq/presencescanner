@@ -173,6 +173,29 @@ that lives only in prose always does.
 Needs playwright and chromium. Missing either reports a note and carries on,
 same as OCR. Adds about 4 seconds to a --dir run.
 
+Version 9 (10 Dec 2026) READS IMAGE ALT TEXT. Every spelling and wording check
+before this read visible text and the schema-and-meta text. An HTML attribute
+sat in neither, because visible_text() strips whole tags, so alt text had never
+been checked by anything.
+
+What forced it: the MelloD Designs page shipped live with "two grey sofas" in
+its alt text, and this script reported it clean, with "grey" on the BRITISH
+list the whole time. Michael caught the same British word in his welcome letter
+the same afternoon: "ticked is British and we don't speak that here and it
+tells the receiver that it was written by AI." Alt text is published content.
+Google reads it and a screen reader speaks it.
+
+    a third haystack, alt, run through the British-spelling check and
+    reported as "British spelling in image alt text"
+
+MEASURED BEFORE IT WAS KEPT, per the version 3 rule: across all 88 pages it
+reports 0 hits once that one page is fixed, and putting "grey" back makes it
+fire. It flags nothing today and catches the next one.
+
+    STILL UNCHECKED BY ANYTHING, not measured so not claimed as a gap:
+    title attributes, aria-label, and any meta tag that
+    schema_and_meta_text() does not pick up.
+
 WHAT THIS SCRIPT CANNOT CHECK, and never will:
     whether a sentence is vague
     whether a quote is really what the person said
