@@ -350,6 +350,23 @@ BANNED_PHRASES = ["in today's fast-paced", "rapidly evolving", "ever-changing",
                   "let's dive in", "let's break this down", "let's unpack",
                   "that's a great question", "i'll be honest", "let me be clear",
                   "to be fair", "studies have shown", "research suggests",
+                  # 10 Dec 2026. Announcing the good part instead of just saying
+                  # it. Already banned in prose in CORRECTIONS_2026-11-27.md and
+                  # written here as a check only after it shipped twice in one
+                  # day: onto a live member page, and into a review draft that a
+                  # real customer posted in her own name. Michael, on the review:
+                  # "'The part I didn't expect' screams of AI but I failed to
+                  # catch that... I'm pretty sure it's already a rule."
+                  # A SWEEP THE SAME HOUR FOUND IT ON 13 PAGES, all the same
+                  # skeleton, which is the loudest tell of all: a person does not
+                  # reuse one sentence shape across thirteen pages. All 13 were
+                  # rewritten so the fact leads, and this list now measures 0.
+                  # Checked against unquoted text, so a CUSTOMER may still write
+                  # it in a review and it will not fire.
+                  "the part i didn't expect", "the part i did not expect",
+                  "the part you didn't expect", "the part worth",
+                  "the detail worth", "is the part that",
+                  "the thing that separates", "the step that decides",
                   "i hope this message finds you well", "in conclusion",
                   "to sum up", "in the ever", "navigate the", "a testament to",
                   "when it comes to", "not only that", "look no further"]
