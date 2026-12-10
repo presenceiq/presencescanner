@@ -429,6 +429,16 @@ def audit(name, src, known_pages=None, expect_url=None):
     vis = visible_text(src)
     unq = unquoted_text(src)
     sm  = schema_and_meta_text(src)
+    # 10 Dec 2026: alt text was invisible to every check in this file. visible_text
+    # strips whole tags, so an attribute never reached a haystack, and "two grey
+    # sofas" shipped live on the MelloD Designs page. Michael caught the same British
+    # word in a letter the same afternoon: "ticked is British and we don't speak that
+    # here and it tells the receiver that it was written by AI." Alt text is published
+    # content. Google reads it and a screen reader speaks it.
+    # MEASURED BEFORE IT WAS KEPT, per the version 3 rule: across all 88 pages it
+    # reports 0 hits once that one page is fixed, so it flags nothing forever and
+    # would have caught the only real fault.
+    alt = html.unescape(" ".join(re.findall(r'\balt="([^"]*)"', src)))
     low = unq.lower()
     private = os.path.basename(name) in PRIVATE_TOOLS
 
@@ -540,7 +550,8 @@ def audit(name, src, known_pages=None, expect_url=None):
     # is gone: it suppressed every licence hit on updates.html for weeks, and
     # Florida spells it license anyway. Real proper nouns are allowed through
     # by position, so "Harbour Heights" passes but a loose "harbour" does not.
-    for where, hay in (("", unq), (" in schema or meta", sm)):
+    for where, hay in (("", unq), (" in schema or meta", sm),
+                       (" in image alt text", alt)):
         proper_spans = []
         for p in BRITISH_PROPER:
             for pm in re.finditer(p, hay, re.I):
