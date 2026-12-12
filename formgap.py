@@ -172,6 +172,11 @@ INFRA_HOSTS = (
     "homeadvisor.com", "angi.com", "thumbtack.com", "bing.com", "maps.app",
     "schema.org", "fonts.googleapis.com", "fonts.gstatic.com", "w3.org",
     "mapquest.com", "manta.com", "alignable.com", "porch.com",
+    # 12 Dec 2026: myfloridalicense.com is the DBPR licence lookup and it sits
+    # on all 63 member pages, so counting it as a member's own domain made it
+    # look as though every member had a website. Checked by counting hosts
+    # across every page: these six are the only ones on more than half of them.
+    "myfloridalicense.com", "support.google.com",
 )
 
 
