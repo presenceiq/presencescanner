@@ -7,6 +7,31 @@
 // seeing a business scan itself more than once. RESEND_API_KEY and CF_D1_TOKEN
 // live in Vercel env vars, never in this file.
 
+// EMAIL TYPO FLAG, added 12 Dec 2026. The scanner now blocks the obvious
+// typos at the box, but this is the backstop: it prints a warning beside a
+// suspect address on the lead email so Michael sees it without reading every
+// lead closely. A member who typed "fixitprosfl@gmail.comf" scanned, asked
+// for his report and got nothing, and only a careful read caught it.
+//
+// COSTS NOTHING. Two regex tests against a string already in memory, run
+// before the single outbound call to Resend. No model call, no extra request.
+//
+// A BLOCKLIST, NOT AN ALLOWLIST, for the same reason as in the scanner:
+// every string below is not a real top-level domain or a real mail host, so
+// it cannot warn on a genuine address. It only catches what it names, so a
+// valid address that simply isn't theirs still passes silently.
+const BAD_TLD = /\.(comf|comm|comn|como|coma|comb|comc|cpm|copm|conm|con|cno|cmo|ocm|vom|xom|clm|cim|col|ner|nte|nett|ogr|orgg|rog|edi)$/i;
+const BAD_MAILHOST = /@(gmial|gmai|gmil|gnail|gmaill|gamil|gmaul|hotmial|hotmai|hotmil|yaho|yahooo|yahool|outlok|outloo|comcat|comcas|aoll|icluod|iclod)\./i;
+
+function emailWarning(a) {
+  a = String(a || "").trim();
+  if (!a) return "";
+  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(a)) return "   <-- CHECK THIS, it is not a complete address. The report did not reach them.";
+  if (BAD_MAILHOST.test(a)) return "   <-- CHECK THIS, the provider name looks misspelled. The report did not reach them.";
+  if (BAD_TLD.test(a)) return "   <-- CHECK THIS, the ending is not a real domain. The report did not reach them.";
+  return "";
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -82,6 +107,9 @@ export default async function handler(req, res) {
     if (city) subject += ", " + city;
     if (partial) subject += " — partial check (" + partial + ")";
     else if (overallScore !== null) subject += " — " + overallScore + "/100";
+    // Put it in the subject too. The body line only helps on a lead he opens;
+    // this one is readable from the inbox list across a day of scans.
+    if (emailWarning(email)) subject += " [BAD EMAIL]";
 
     // Body = a clean, consistently-structured record (same fields, same order,
     // every time) so it reads well AND any future database can ingest it.
@@ -109,7 +137,7 @@ export default async function handler(req, res) {
     if (phone) lines.push("PHONE      " + phone);
     else if (gbpPhone) lines.push("PHONE      " + gbpPhone
       + "   (from their Google listing, not typed on the form)");
-    lines.push("EMAIL      " + (email || "(not provided)"));
+    lines.push("EMAIL      " + (email || "(not provided)") + emailWarning(email));
     if (website) lines.push("WEBSITE    " + website);
     if (builder) lines.push("BUILT WITH " + builder);
     if (websiteScan) lines.push("WEBSITE SCAN  " + (/^page built by code/.test(websiteScan) ? websiteScan : "could not reach site (" + websiteScan + ")"));
