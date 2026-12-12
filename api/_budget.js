@@ -22,16 +22,22 @@
 // 11 Oct 2026: scan 40 -> 80 and google 60 -> 200 for the Facebook push, with
 // email alerts at 80% and at the cap (see _alert.js).
 export const LIMITS = {
-  google:  { perIp: 10,  site: 200, perBiz: 10 },  // business lookups (places, findplace, resolveplace); a real scan uses 1 to 3
-  mapsrank:{ perIp: 6,   site: 30  },              // Google Maps rank check
-  scan:    { perIp: 3,   site: 80,  perBiz: 3  },  // full AI scans (the per-IP 3 matches the old limiter)
-  advisor: { perIp: 25,  site: 200 },              // advisor chat messages (7 per visit) and the short search-phrase call
+  // 12 Dec 2026: site-wide caps raised ahead of emailing all 63 members and
+  // asking them to scan themselves. At the old numbers the AI check capped at
+  // 60 against 63 members, so the last few would have got a report with the
+  // check silently missing and no question step, and the better the response
+  // the more people it would hit. Per-visitor caps are unchanged: those are
+  // the ones that stop a single person running up the bill.
+  google:  { perIp: 10,  site: 400, perBiz: 10 },  // business lookups (places, findplace, resolveplace); a real scan uses 1 to 3
+  mapsrank:{ perIp: 6,   site: 60  },              // Google Maps rank check
+  scan:    { perIp: 3,   site: 150, perBiz: 3  },  // full AI scans (the per-IP 3 matches the old limiter)
+  advisor: { perIp: 25,  site: 450 },              // advisor chat messages (7 per visit) and the short search-phrase call
   // 12 Dec 2026: 3/30/3 raised to 6/60/6 for the question picker added under
   // the result. The automatic check spends 1, so at the old numbers a visitor
   // could click 2 of the 4 questions and the third would be refused. Each call
   // is one web search, $10 per 1,000 per Anthropic's docs, so the worst day at
   // the new site cap is about 60 cents.
-  aicheck: { perIp: 6,   site: 60,  perBiz: 6  },  // AI assistant check (1 web search each)
+  aicheck: { perIp: 6,   site: 150, perBiz: 6  },  // AI assistant check (1 web search each)
   sab:     { perIp: 4,   site: 30,  perBiz: 3  },  // second-chance lookup for hidden-address businesses (up to 2 Google searches each)
 };
 
