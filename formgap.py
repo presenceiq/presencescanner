@@ -142,6 +142,13 @@ EXCEPTIONS = {
     ("plantation-shutters", "website"):
         "11 Dec 2026: Michael opened plantationshutters.com, ERR_NAME_NOT_RESOLVED. "
         "The domain Hector gave does not exist, so leaving it off is correct.",
+    ("bkdziti", "review1"):
+        "11 Dec 2026: the form review reads 'nice balls, onigiri balls that is', "
+        "which is not usable page copy. Michaela's review is on the page instead.",
+    ("em-garage-door", "review1"):
+        "11 Dec 2026: deliberate and better than what the form gave. Eran supplied "
+        "general company reviews and said he could not confirm any as Cape Coral "
+        "jobs. The page says so in those words and attributes each to its source.",
 }
 
 # Values people type into a box meaning "I have none of these".
@@ -339,7 +346,15 @@ def _review_check(row, html, txt, key, label):
     if NO_REVIEWS.match(raw):
         return "skip", "member said they have no reviews"
 
-    has_reviews = bool(re.search(r'class="[^"]*review', html)) or '"Review"' in html
+    # Review markup is not uniform across the pages, so look for several shapes
+    # before concluding a page carries none. Burke Electric's page really does
+    # carry none, which is how this check earned its keep.
+    has_reviews = bool(
+        re.search(r'class="[^"]*(review|quote|testimonial)', html, re.I)
+        or '"Review"' in html
+        or '"reviewBody"' in html
+        or re.search(r"<blockquote", html, re.I)
+    )
 
     if URLISH.search(raw):
         if has_reviews:
