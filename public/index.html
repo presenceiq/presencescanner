@@ -637,14 +637,16 @@ async function getSearchPhrase(bizName, gbp, site, city){
 // Remembered for this visit, so a "please try again" doesn't pay for the
 // same live checks twice.
 const LIVE_CACHE = {};
-async function getLiveChecks(bizName, gbp, site, city){
-  const key = (gbp && gbp.placeId ? gbp.placeId : "") + "|" + checkCity(gbp, city);
+async function getLiveChecks(bizName, gbp, site, city, asked){
+  // The cache key carries the chosen question: asking a different question is a
+  // different check, and a cached answer to the old one would be a lie.
+  const key = (gbp && gbp.placeId ? gbp.placeId : "") + "|" + checkCity(gbp, city) + "|" + ((asked && asked.question) || "");
   if (gbp && gbp.placeId && LIVE_CACHE[key]) return LIVE_CACHE[key];
-  const out = await runLiveChecks(bizName, gbp, site, city);
+  const out = await runLiveChecks(bizName, gbp, site, city, asked);
   if (gbp && gbp.placeId && (out.maps || out.ai)) LIVE_CACHE[key] = out;
   return out;
 }
-async function runLiveChecks(bizName, gbp, site, city){
+async function runLiveChecks(bizName, gbp, site, city, asked){
   const out = { maps: null, ai: null };
   try {
     // Owner-typed listings get the AI check too (7 Oct 2026): it only needs the
@@ -652,7 +654,19 @@ async function runLiveChecks(bizName, gbp, site, city){
     // Google listing ID, so it's skipped for them.
     if (!gbp || !city) return out;
     const nc = checkCity(gbp, city);
-    const sp = await getSearchPhrase(bizName, gbp, site, nc);
+    // The question step already generated these and the owner chose one, so
+    // reuse that work rather than paying for a second AI call and, worse,
+    // asking a different question than the one they picked.
+    const base = (asked && asked.phrase)
+      ? { phrase: asked.phrase, question: asked.question || "", menu: asked.menu || [] }
+      : await getSearchPhrase(bizName, gbp, site, nc);
+    // A question the owner typed ALWAYS wins, even when the suggestions had not
+    // finished loading when they typed it. Without this, somebody who typed
+    // before the menu appeared would have their question quietly replaced by a
+    // generated one, and the report would print a question they never chose.
+    const sp = (asked && asked.question)
+      ? { phrase: base.phrase, question: asked.question, menu: base.menu || [] }
+      : base;
     if (!sp.phrase) return out;
     const post = function(url, body){ return fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)})
       .then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
@@ -667,7 +681,8 @@ async function runLiveChecks(bizName, gbp, site, city){
     // phrase, city and bizName ride along so the question picker under the
     // result can call /api/aicheck again without the whole scan state.
     if (a && a.ok && a.searched) out.ai = {question: a.question, named: a.named, position: a.position, count: a.count, names: a.names || [],
-      menu: sp.menu || [], phrase: sp.phrase, city: nc, bizName: (gbp && gbp.name) || bizName};
+      menu: sp.menu || [], phrase: sp.phrase, city: nc, bizName: (gbp && gbp.name) || bizName,
+      chosen: !!(asked && asked.question && asked.question === a.question), typed: !!(asked && asked.typed)};
   } catch (e) {}
   return out;
 }
@@ -772,9 +787,32 @@ function AiQuestionMenu({ ai }) {
   );
 }
 
+// ---------------------------------------------------------------------------
+// THE QUESTION STEP. Michael's design, 12 December 2026, in his words:
+// "it should also ask, what is a common question that a homeowner would search
+// for trying to find work done that you provide ... and then take that answer
+// and use it as the question when searching AI ... it should be asked just
+// before the scan is performed."
+//
+// WHY IT IS BROKERED THROUGH THIS OBJECT RATHER THAN WIRED INTO THE HANDLERS.
+// Six separate functions can start a scan: a phone-match confirmation, picking
+// from a list, typing a name, and three "find your business" routes. Wiring the
+// step into each one means any path missed silently skips the question, and
+// nobody would notice. Every one of them goes through runScan, so the gate
+// lives here. App installs `request` on mount; if it is not installed the scan
+// runs exactly as it did before.
+const ASK = { request: null };
+
 async function runScan(bizName, website, city, phone, gbp) {
   // gbp is the business the user picked (an object), or null if they
   // said their business isn't on Google. runScan never fetches it itself.
+
+  // Ask first. Skipped when there is no Google listing or no town, because the
+  // AI check itself is skipped in that case and the question would do nothing.
+  let asked = null;
+  if (ASK.request && gbp && city) {
+    try { asked = await ASK.request(bizName, gbp, city); } catch (e) { asked = null; }
+  }
 
   // Fix #3 — figure out the website situation deterministically up front,
   // instead of letting the AI guess from incomplete signals. Three real cases:
@@ -789,7 +827,7 @@ async function runScan(bizName, website, city, phone, gbp) {
   const noWebsiteAnywhere = !knownWebsite;
 
   const site = await getSiteData(website);
-  const live = await getLiveChecks(bizName, gbp, site, city);
+  const live = await getLiveChecks(bizName, gbp, site, city, asked);
   const mapsRank = live.maps;
   const aiCheck = live.ai;
   
@@ -2094,6 +2132,38 @@ function App(){
   const [results,setResults]=useState(null);
   const [pendingMatch,setPendingMatch]=useState(null);
   const [errMsg,setErrMsg]=useState("");
+  // --- The question step, asked once just before the scan runs ---
+  const [askCtx,setAskCtx]=useState(null);      // {bizName, gbp, city}
+  const [askMenu,setAskMenu]=useState(null);    // null while loading, then {phrase,question,menu}
+  const [askTyped,setAskTyped]=useState("");
+  const askResolve=useRef(null);
+  // runScan lives outside this component and every scan path goes through it,
+  // so it asks through the ASK broker and waits on this promise. Installed once.
+  // If anything here throws, resolve(null) lets the scan carry on unchanged
+  // rather than leaving the visitor on a dead screen.
+  useEffect(function(){
+    ASK.request=function(biz,gbp,town){
+      return new Promise(function(resolve){
+        askResolve.current=resolve;
+        setAskTyped(""); setAskMenu(null);
+        setAskCtx({bizName:biz,gbp:gbp,city:town});
+        setView("askq");
+        // Generate the suggestions from the Google categories. The website has
+        // not been fetched yet at this point, which is the price of asking
+        // before the scan rather than after, so `site` is null here.
+        getSearchPhrase(biz,gbp,null,town).then(function(sp){
+          setAskMenu(sp&&sp.phrase?sp:{phrase:"",question:"",menu:[]});
+        },function(){ setAskMenu({phrase:"",question:"",menu:[]}); });
+      });
+    };
+    return function(){ ASK.request=null; };
+  },[]);
+  function askFinish(q,typed){
+    const r=askResolve.current; askResolve.current=null;
+    const m=askMenu||{};
+    setView("loading"); setStepIdx(0);
+    if(r) r(q?{question:q,phrase:m.phrase||"",menu:m.menu||[],typed:!!typed}:null);
+  }
   // --- Phone-first match confirmation (self-contained) ---
   const [phoneMatch,setPhoneMatch]=useState(null);
   // --- "Help us find your business" step (self-contained) ---
@@ -2794,6 +2864,71 @@ function App(){
       )}
 
       {/* --- Phone-match confirmation (self-contained view) --- */}
+      {view==="askq"&&askCtx&&(
+        <div className="pad">
+          <div className="card" style={{maxWidth:620,margin:"0 auto"}}>
+            <h2 style={{marginTop:0,fontSize:"1.3rem"}}>One question before we scan</h2>
+            <p className="sub" style={{marginTop:6}}>
+              Part of this report checks whether an AI assistant names {askCtx.bizName} when
+              somebody asks it for a business like yours. What a customer types changes the
+              answer completely, and you know what your customers ask better than we do.
+              Pick the closest one, or write your own.
+            </p>
+
+            {askMenu===null&&(
+              <p className="sub" style={{marginTop:18,opacity:.75}}>Working out a few suggestions…</p>
+            )}
+
+            {askMenu&&askMenu.menu&&askMenu.menu.length>0&&(
+              <div style={{display:"flex",flexDirection:"column",gap:"8px",margin:"18px 0 4px"}}>
+                {askMenu.menu.map(function(q,i){
+                  return (
+                    <button key={i} type="button" onClick={function(){askFinish(q,false);}}
+                      style={{textAlign:"left",background:"var(--s1)",border:"1px solid var(--b2)",
+                        borderRadius:"10px",padding:"13px 15px",color:"var(--t1)",font:"inherit",
+                        fontSize:"0.95rem",lineHeight:1.45,cursor:"pointer",minHeight:"48px"}}>
+                      {"“"+q+"”"}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div style={{marginTop:"18px"}}>
+              <label htmlFor="askown" style={{display:"block",fontSize:"0.85rem",fontWeight:600,
+                letterSpacing:".04em",textTransform:"uppercase",color:"var(--t2)",marginBottom:"6px"}}>
+                Or write your own
+              </label>
+              <input id="askown" type="text" value={askTyped} maxLength={200}
+                onChange={function(e){setAskTyped(e.target.value);}}
+                onKeyDown={function(e){ if(e.key==="Enter"&&askTyped.trim().length>=12) askFinish(askTyped.trim(),true); }}
+                placeholder="Who can repaint kitchen cabinets in Venice FL?"
+                style={{width:"100%",padding:"13px 15px",fontSize:"1rem",font:"inherit",
+                  border:"1px solid var(--b2)",borderRadius:"10px",background:"var(--s1)",color:"var(--t1)"}} />
+              <p className="sub" style={{fontSize:"0.82rem",marginTop:"8px"}}>
+                Write it the way a customer would, and leave your business name out of it.
+                The question you choose is printed on your report, so anyone reading it can
+                run the same one themselves.
+              </p>
+            </div>
+
+            <div style={{display:"flex",gap:"10px",marginTop:"18px",flexWrap:"wrap"}}>
+              <button type="button" className="sbtn"
+                disabled={askTyped.trim().length<12}
+                onClick={function(){askFinish(askTyped.trim(),true);}}
+                style={{width:"auto",opacity:askTyped.trim().length<12?.45:1,
+                  cursor:askTyped.trim().length<12?"default":"pointer"}}>
+                Use my question &rarr;
+              </button>
+              <button type="button" onClick={function(){askFinish("",false);}}
+                style={{background:"transparent",border:"0",color:"var(--t2)",font:"inherit",
+                  fontSize:"0.95rem",textDecoration:"underline",cursor:"pointer",padding:"13px 4px"}}>
+                Skip, just run the scan
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {view==="phoneconfirm"&&phoneMatch&&(
         <div className="pad">
           <div className="card" style={{maxWidth:560,margin:"0 auto"}}>
