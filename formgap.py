@@ -142,6 +142,10 @@ EXCEPTIONS = {
     ("plantation-shutters", "website"):
         "11 Dec 2026: Michael opened plantationshutters.com, ERR_NAME_NOT_RESOLVED. "
         "The domain Hector gave does not exist, so leaving it off is correct.",
+    ("paradise-inspections", "phone"):
+        "11 Dec 2026: the PAGE is right and the FORM is wrong. Google Business "
+        "Profile shows (941) 249-8120, matching the page. Mike typed 8130 on his "
+        "own form. Checked against his live Google listing, 5.0 from 85 reviews.",
     ("bkdziti", "review1"):
         "11 Dec 2026: the form review reads 'nice balls, onigiri balls that is', "
         "which is not usable page copy. Michaela's review is on the page instead.",
