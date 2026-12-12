@@ -584,10 +584,21 @@ async function getSearchPhrase(bizName, gbp, site, city){
   // reasoning for a menu rather than a text box: a question he did not write
   // cannot be loaded, and "I cant police it but the question should show up in
   // the results." Every answer prints the question that produced it.
+  // 12 Dec 2026: this used to require the line to END with a question mark and
+  // cut it at 140 characters FIRST. Between them they threw away three of the
+  // four menu questions on the first live scan: a two sentence question runs
+  // past 140, gets cut mid word, loses its "?" and is binned. And plenty of
+  // real customer phrasing is not a question at all. "I need someone to
+  // repaint my kitchen cabinets in Venice FL" is exactly what somebody types.
+  // The guard that actually matters is namesBiz below, not punctuation.
+  const looksLikeAsk = function(s){
+    return /\?/.test(s) ||
+      /^(who|what|where|which|when|how|can|could|do|does|is|are|should|i need|i'm |im |looking for|i want|my |any )/i.test(s);
+  };
   const tidy = function(s){
-    s = String(s || "").replace(/[^A-Za-z0-9 &'.,?-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
+    s = String(s || "").replace(/[^A-Za-z0-9 &'.,?-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
     s = s.replace(/^["'\u201c\u201d]+|["'\u201c\u201d]+$/g, "").trim();
-    return /\?$/.test(s) ? s : "";
+    return looksLikeAsk(s) ? s : "";
   };
   // A question naming the business would bias the check, so it is dropped here
   // as well as server side in api/aicheck.js.
@@ -602,7 +613,7 @@ async function getSearchPhrase(bizName, gbp, site, city){
       "\nGoogle categories: " + (cats.join(", ") || "unknown") +
       "\nWebsite title: " + ((site && site.fetched && site.title) ? site.title : "unknown") +
       "\nReply with exactly 6 lines and nothing else.\nLine 1: the 1 to 4 words an American customer would type into Google Maps to find this kind of business. Lowercase, no town, no business name. Use everyday words, never Google category words like takeaway, takeout, delivery or meal. Examples: plumber, breakfast restaurant, house cleaning, pool service, mobile notary.\nLine 2: the broad question that customer would ask an AI assistant like ChatGPT, naming the town but NOT this business. Example: What are the best breakfast spots in Nokomis, FL?\nLines 3 to 6: four MORE SPECIFIC questions a real customer would ask an AI assistant, each naming the town but NOT this business. Each must be about a DIFFERENT real need, problem or job this kind of business handles, the way somebody with that actual problem would type it. Write them in plain everyday words, not marketing words. Do not ask which business is best, cheapest or highest rated. Examples for a septic company: My septic tank keeps backing up a few weeks after I had it pumped. Who in North Port FL can tell me if it is the drainfield? / Who installs a complete septic system on a vacant lot in North Port, Florida?";
-    const out = String(await callClaude([{role:"user",content:q}], 400, ADVISOR_MODEL, 0) || "");
+    const out = String(await callClaude([{role:"user",content:q}], 600, ADVISOR_MODEL, 0) || "");
     const lines = out.split("\n").map(function(l){ return l.replace(/^lines?\s*\d+(\s*(to|-|\u2013)\s*\d+)?\s*:\s*/i, "").replace(/^\s*[-*\u2022]\s*/, "").trim(); }).filter(Boolean);
     phrase = clean(lines[0]);
     question = tidy(lines[1]);

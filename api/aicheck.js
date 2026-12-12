@@ -116,7 +116,7 @@ export default async function handler(req, res) {
   const city = clean(b.city, 60);
   // The question comes from the scanner's short AI call (the way a customer
   // would ask it). Kept short and must be a question; otherwise a plain one is used.
-  const q = String(b.question || '').replace(/[^A-Za-z0-9 &'.,?\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+  const q = String(b.question || '').replace(/[^A-Za-z0-9 &'.,?\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
   if (bizName.length < 2 || phrase.length < 3 || city.length < 2) return res.status(400).json({ error: 'bad input' });
   if (!process.env.ANTHROPIC_KEY) return res.status(500).json({ error: 'not configured' });
 
@@ -130,7 +130,14 @@ export default async function handler(req, res) {
 
   // The question must not name the business, or the check would be biased.
   const named = norm(bizName) && (' ' + norm(q) + ' ').indexOf(' ' + norm(bizName) + ' ') !== -1;
-  const question = (q.length >= 12 && /\?$/.test(q) && !named) ? q : ('Can you recommend a good ' + phrase + ' in ' + city + '?');
+  // 12 Dec 2026: this required the question to END with "?" and the client cut
+  // it at 140 characters first, so a longer or non-interrogative question was
+  // silently swapped for the generic one below and the report printed a
+  // question nobody chose. Real asks are often statements: "I need somebody to
+  // repaint my kitchen cabinets in Venice FL". The check that matters is that
+  // the question does not name the business, which `named` already does.
+  const asks = /\?/.test(q) || /^(who|what|where|which|when|how|can|could|do|does|is|are|should|i need|i'm |im |looking for|i want|my |any )/i.test(q);
+  const question = (q.length >= 12 && asks && !named) ? q : ('Can you recommend a good ' + phrase + ' in ' + city + '?');
 
   try {
     let out = null, used = null;
