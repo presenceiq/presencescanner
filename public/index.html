@@ -680,8 +680,14 @@ async function runLiveChecks(bizName, gbp, site, city, asked){
     if (m && m.ok && m.checked) out.maps = {query: m.query, rank: m.rank, checked: m.checked, top: m.top || [], you: {rating: gbp.rating, reviews: gbp.reviewCount}};
     // phrase, city and bizName ride along so the question picker under the
     // result can call /api/aicheck again without the whole scan state.
+    // Drop whatever question actually got asked out of the menu offered under the
+    // result. The menu was built against the generated broad question, so once the
+    // owner picks one from it the picked question is still sitting in the list, and
+    // clicking it spends another check to get the same answer back.
+    const askedKey = String(a && a.question || "").trim().toLowerCase();
+    const rest = (sp.menu || []).filter(function(q){ return String(q).trim().toLowerCase() !== askedKey; });
     if (a && a.ok && a.searched) out.ai = {question: a.question, named: a.named, position: a.position, count: a.count, names: a.names || [],
-      menu: sp.menu || [], phrase: sp.phrase, city: nc, bizName: (gbp && gbp.name) || bizName,
+      menu: rest, phrase: sp.phrase, city: nc, bizName: (gbp && gbp.name) || bizName,
       chosen: !!(asked && asked.question && asked.question === a.question), typed: !!(asked && asked.typed)};
   } catch (e) {}
   return out;
