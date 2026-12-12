@@ -26,7 +26,12 @@ export const LIMITS = {
   mapsrank:{ perIp: 6,   site: 30  },              // Google Maps rank check
   scan:    { perIp: 3,   site: 80,  perBiz: 3  },  // full AI scans (the per-IP 3 matches the old limiter)
   advisor: { perIp: 25,  site: 200 },              // advisor chat messages (7 per visit) and the short search-phrase call
-  aicheck: { perIp: 3,   site: 30,  perBiz: 3  },  // AI assistant check (1 web search each)
+  // 12 Dec 2026: 3/30/3 raised to 6/60/6 for the question picker added under
+  // the result. The automatic check spends 1, so at the old numbers a visitor
+  // could click 2 of the 4 questions and the third would be refused. Each call
+  // is one web search, $10 per 1,000 per Anthropic's docs, so the worst day at
+  // the new site cap is about 60 cents.
+  aicheck: { perIp: 6,   site: 60,  perBiz: 6  },  // AI assistant check (1 web search each)
   sab:     { perIp: 4,   site: 30,  perBiz: 3  },  // second-chance lookup for hidden-address businesses (up to 2 Google searches each)
 };
 

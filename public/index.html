@@ -559,7 +559,7 @@ async function getSearchPhrase(bizName, gbp, site, city){
   // "not in the first 20" and "not named", which reads as a damning result when
   // it is really the wrong question. An empty phrase makes the caller skip both
   // checks, and a skipped check is honest.
-  if (!cats.length && !(site && site.fetched && site.title)) return { phrase: "", question: "" };
+  if (!cats.length && !(site && site.fetched && site.title)) return { phrase: "", question: "", menu: [] };
   // Words a real person doesn't search with (Google category jargon).
   const junk = /\b(takeaway|takeout|take out|delivery|meal|establishment|point of interest)\b/g;
   const clean = function(s){
@@ -567,21 +567,58 @@ async function getSearchPhrase(bizName, gbp, site, city){
     const w = s.split(" ").filter(Boolean);
     return (w.length >= 1 && w.length <= 4) ? w.join(" ") : "";
   };
-  let phrase = "", question = "";
+  // One question, asked broadly, is the weakest part of this scanner and
+  // Michael said so on 5 December 2026: "a real user will ask AI very specific
+  // questions based on their needs."
+  //
+  // 11 December gave the first evidence. Breakwater Environmental scored 93 and
+  // the broad question "Where can I find septic services near North Port, FL?"
+  // did not name him. Perplexity, cold, on "Who installs a complete septic
+  // system on a vacant lot in North Port, Florida?" did. The broad question is
+  // decided by review count, SOS Septic has 1,509 against Breakwater's 34, and
+  // no page anybody builds changes that. It is not a fair test of a small
+  // business and it never was.
+  //
+  // So line 2 stays, labeled as the hard one, and lines 3 to 6 are four
+  // specific questions built from the same data. The owner picks one. His
+  // reasoning for a menu rather than a text box: a question he did not write
+  // cannot be loaded, and "I cant police it but the question should show up in
+  // the results." Every answer prints the question that produced it.
+  const tidy = function(s){
+    s = String(s || "").replace(/[^A-Za-z0-9 &'.,?-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
+    s = s.replace(/^["'\u201c\u201d]+|["'\u201c\u201d]+$/g, "").trim();
+    return /\?$/.test(s) ? s : "";
+  };
+  // A question naming the business would bias the check, so it is dropped here
+  // as well as server side in api/aicheck.js.
+  const namesBiz = function(s){
+    const n = String(bizName || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    if (n.length < 3) return false;
+    return (" " + String(s).toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ") + " ").indexOf(" " + n + " ") !== -1;
+  };
+  let phrase = "", question = "", menu = [];
   try {
     const q = "A customer near " + city + " is looking for a local business like this one.\nBusiness name: " + bizName +
       "\nGoogle categories: " + (cats.join(", ") || "unknown") +
       "\nWebsite title: " + ((site && site.fetched && site.title) ? site.title : "unknown") +
-      "\nReply with exactly 2 lines and nothing else.\nLine 1: the 1 to 4 words an American customer would type into Google Maps to find this kind of business. Lowercase, no town, no business name. Use everyday words, never Google category words like takeaway, takeout, delivery or meal. Examples: plumber, breakfast restaurant, house cleaning, pool service, mobile notary.\nLine 2: the question that customer would ask an AI assistant like ChatGPT, naming the town but NOT this business. Example: What are the best breakfast spots in Nokomis, FL?";
-    const out = String(await callClaude([{role:"user",content:q}], 60, ADVISOR_MODEL, 0) || "");
-    const lines = out.split("\n").map(function(l){ return l.replace(/^line\s*\d\s*:\s*/i, "").trim(); }).filter(Boolean);
+      "\nReply with exactly 6 lines and nothing else.\nLine 1: the 1 to 4 words an American customer would type into Google Maps to find this kind of business. Lowercase, no town, no business name. Use everyday words, never Google category words like takeaway, takeout, delivery or meal. Examples: plumber, breakfast restaurant, house cleaning, pool service, mobile notary.\nLine 2: the broad question that customer would ask an AI assistant like ChatGPT, naming the town but NOT this business. Example: What are the best breakfast spots in Nokomis, FL?\nLines 3 to 6: four MORE SPECIFIC questions a real customer would ask an AI assistant, each naming the town but NOT this business. Each must be about a DIFFERENT real need, problem or job this kind of business handles, the way somebody with that actual problem would type it. Write them in plain everyday words, not marketing words. Do not ask which business is best, cheapest or highest rated. Examples for a septic company: My septic tank keeps backing up a few weeks after I had it pumped. Who in North Port FL can tell me if it is the drainfield? / Who installs a complete septic system on a vacant lot in North Port, Florida?";
+    const out = String(await callClaude([{role:"user",content:q}], 400, ADVISOR_MODEL, 0) || "");
+    const lines = out.split("\n").map(function(l){ return l.replace(/^lines?\s*\d+(\s*(to|-|\u2013)\s*\d+)?\s*:\s*/i, "").replace(/^\s*[-*\u2022]\s*/, "").trim(); }).filter(Boolean);
     phrase = clean(lines[0]);
-    question = String(lines[1] || "").replace(/[^A-Za-z0-9 &'.,?-]/g, " ").replace(/\s+/g, " ").trim().slice(0, 140);
-    question = question.replace(/^["'\u201c\u201d]+|["'\u201c\u201d]+$/g, "").trim();
-    if (!/\?$/.test(question)) question = "";
+    question = tidy(lines[1]);
+    if (question && namesBiz(question)) question = "";
+    const seen = {};
+    for (let i = 2; i < lines.length && menu.length < 4; i++) {
+      const c = tidy(lines[i]);
+      if (!c || c.length < 15 || namesBiz(c)) continue;
+      const k = c.toLowerCase();
+      if (seen[k] || k === String(question).toLowerCase()) continue;
+      seen[k] = 1;
+      menu.push(c);
+    }
   } catch (e) {}
   if (!phrase) phrase = clean(cats[0] || "");
-  return { phrase: phrase, question: question };
+  return { phrase: phrase, question: question, menu: menu };
 }
 // Step 2: run the Google Maps check and the AI assistant check at the same
 // time. Both are capped by the spending guard. Any failure just skips that
@@ -616,7 +653,10 @@ async function runLiveChecks(bizName, gbp, site, city){
     ]);
     const m = res[0], a = res[1];
     if (m && m.ok && m.checked) out.maps = {query: m.query, rank: m.rank, checked: m.checked, top: m.top || [], you: {rating: gbp.rating, reviews: gbp.reviewCount}};
-    if (a && a.ok && a.searched) out.ai = {question: a.question, named: a.named, position: a.position, count: a.count, names: a.names || []};
+    // phrase, city and bizName ride along so the question picker under the
+    // result can call /api/aicheck again without the whole scan state.
+    if (a && a.ok && a.searched) out.ai = {question: a.question, named: a.named, position: a.position, count: a.count, names: a.names || [],
+      menu: sp.menu || [], phrase: sp.phrase, city: nc, bizName: (gbp && gbp.name) || bizName};
   } catch (e) {}
   return out;
 }
@@ -636,6 +676,89 @@ function aiCheckLine(a){
   if (a.named) return asked + " In that one answer it named this business.";
   if (!a.count) return asked + " In that one answer it didn't name any specific business.";
   return asked + " It didn't name this business. This time it named " + a.names.join(", ") + ".";
+}
+
+// THE QUESTION PICKER. Michael's idea, 11 December 2026, in his own words:
+// "You know how sometimes you give me a block of 3 or 4 questions and I have to
+// pick one? Maybe we should do that with the scanner."
+//
+// It sits UNDER the score on purpose. Somebody who typed in a business name
+// wants a number, and a question to answer first is a step where people leave.
+// This scanner has had 6 real outside scans in its whole life, so nothing goes
+// in front of the only part that works.
+//
+// The objection, raised and answered the same night: an owner will pick the
+// question shaped like his own marketing and nobody can police it. Michael:
+// "I cant police it but the question should show up in the results." Every
+// answer here prints the question that produced it, so a loaded question is
+// obvious to anybody reading, and the result stops being a verdict from a black
+// box and becomes something a stranger can paste into ChatGPT themselves.
+function AiQuestionMenu({ ai }) {
+  const [asked, setAsked] = useState([]);
+  const [busy, setBusy] = useState("");
+  const [note, setNote] = useState("");
+  const menu = (ai && ai.menu) || [];
+  if (!menu.length || !ai.phrase || !ai.city || !ai.bizName) return null;
+
+  const done = {};
+  asked.forEach(function (a) { done[a.q] = 1; });
+  const left = menu.filter(function (q) { return !done[q]; });
+
+  const run = function (q) {
+    if (busy) return;
+    setBusy(q); setNote("");
+    fetch("/api/aicheck", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ bizName: ai.bizName, phrase: ai.phrase, city: ai.city, question: q }) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }, function () { return { s: r.status, j: null }; }); })
+      .then(function (o) {
+        setBusy("");
+        // The per-visitor and per-business caps for aicheck live in
+        // api/_budget.js. The automatic check already spent one, so say what
+        // happened rather than failing silently.
+        if (o.s === 429) { setNote((o.j && o.j.error) || "You've reached today's limit for this business. Please come back tomorrow."); return; }
+        if (!o.j || !o.j.ok || !o.j.searched) { setNote("That one didn't come back in a readable form. Try another."); return; }
+        setAsked(function (p) { return p.concat([{ q: q, line: aiCheckLine(o.j), named: !!o.j.named }]); });
+      })
+      .catch(function () { setBusy(""); setNote("That didn't go through. Try another in a moment."); });
+  };
+
+  return (
+    <div style={{ marginTop: "10px", paddingTop: "10px", borderTop: "1px solid var(--b1)" }}>
+      <div style={{ fontSize: "0.9rem", marginBottom: "8px" }}>
+        That's the broad question, and it's the hardest one to show up for, because an AI
+        answering it has little to go on besides review counts. Here are four a customer
+        with an actual problem might ask. Pick one and we'll run it.
+      </div>
+      {asked.map(function (a, i) {
+        return (
+          <div key={i} style={{ marginBottom: "8px", fontSize: "0.92rem", lineHeight: 1.5 }}>
+            <b>{a.named ? "\u{1F916} Named you:" : "\u{1F916} Didn't name you:"}</b> {a.line}
+          </div>
+        );
+      })}
+      {left.length > 0 && (
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: asked.length ? "10px" : 0 }}>
+          {left.map(function (q, i) {
+            return (
+              <button key={i} type="button" onClick={function () { run(q); }} disabled={!!busy}
+                style={{ textAlign: "left", background: "transparent", border: "1px solid var(--b1)", borderRadius: "8px",
+                  padding: "10px 12px", color: "var(--t1)", font: "inherit", fontSize: "0.9rem", lineHeight: 1.45,
+                  cursor: busy ? "default" : "pointer", opacity: busy && busy !== q ? 0.5 : 1, minHeight: "44px" }}>
+                {busy === q ? "Asking…" : "“" + q + "”"}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {note && <div style={{ fontSize: "0.85rem", color: "var(--t2)", marginTop: "8px" }}>{note}</div>}
+      {!left.length && !note && (
+        <div style={{ fontSize: "0.85rem", color: "var(--t3)", marginTop: "8px" }}>
+          That's all four. Each answer above shows the exact question it came from, so you
+          can paste any of them into ChatGPT yourself and see what you get.
+        </div>
+      )}
+    </div>
+  );
 }
 
 async function runScan(bizName, website, city, phone, gbp) {
@@ -2877,7 +3000,10 @@ function App(){
                     </div>
                   )}
                   {results.aiCheck && (
-                    <div style={{marginBottom:"6px"}}><b>🤖 AI assistant:</b> {aiCheckLine(results.aiCheck)}</div>
+                    <div style={{marginBottom:"6px"}}>
+                      <div><b>🤖 AI assistant:</b> {aiCheckLine(results.aiCheck)}</div>
+                      <AiQuestionMenu ai={results.aiCheck} />
+                    </div>
                   )}
                   <div style={{fontSize:"0.8rem",color:"var(--t3)",marginTop:"4px"}}>These checks ask Google and an AI directly, so they still work even when we can't read your website. Results change with the exact words used, where the person searching is, and from one AI to another. Each check was run once, and your score doesn't depend on them.</div>
                 </div>
