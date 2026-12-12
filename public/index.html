@@ -809,6 +809,32 @@ function AiQuestionMenu({ ai }) {
 // runs exactly as it did before.
 const ASK = { request: null };
 
+// EMAIL TYPO GUARD, added 12 Dec 2026 after a member scanned himself six
+// minutes after the member email went out, typed "fixitprosfl@gmail.comf"
+// into the report box and never received his report. The browser's own
+// type="email" check passed it, because ".comf" is a syntactically valid
+// top-level domain. So is ".con". The only way to catch these is to name
+// them.
+//
+// DELIBERATELY A BLOCKLIST, NOT AN ALLOWLIST. An allowlist of real TLDs
+// would refuse an unusual but genuine address and the member would simply
+// leave. Everything below is a string that is not a real top-level domain
+// or a real mail host, so a false rejection is not possible.
+var BAD_TLD = /\.(comf|comm|comn|como|coma|comb|comc|cpm|copm|conm|con|cno|cmo|ocm|vom|xom|clm|cim|col|ner|nte|nett|ogr|orgg|rog|edi)$/i;
+var BAD_MAILHOST = /@(gmial|gmai|gmil|gnail|gmaill|gamil|gmaul|hotmial|hotmai|hotmil|yaho|yahooo|yahool|outlok|outloo|comcat|comcas|aoll|icluod|iclod)\./i;
+
+function emailProblem(a) {
+  a = String(a || "").trim();
+  if (!a) return "";                       // blank is allowed, the field is optional
+  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(a))
+    return "That email address doesn't look complete. Please check it.";
+  if (BAD_MAILHOST.test(a))
+    return "That looks like a typo in the email provider. Please check it.";
+  if (BAD_TLD.test(a))
+    return "That looks like a typo at the end of the email address. Please check it.";
+  return "";
+}
+
 async function runScan(bizName, website, city, phone, gbp) {
   // gbp is the business the user picked (an object), or null if they
   // said their business isn't on Google. runScan never fetches it itself.
@@ -2129,6 +2155,7 @@ function App(){
   const [bizName,setBizName]=useState("");
   const [website,setWebsite]=useState("");
   const [city,setCity]=useState("");
+  const [emailErr,setEmailErr]=useState("");
   const [phone,setPhone]=useState("");
   const [email,setEmail]=useState("");
   // Yes/No: does this business already have a free PresenceScanner directory page?
@@ -2374,6 +2401,11 @@ function App(){
 
   async function handleScan(){
     if(!bizName.trim()||!city.trim())return;
+    // Stop here on a typo'd address rather than scanning and silently losing
+    // the report. The field is optional, so a blank one falls straight through.
+    var ep=emailProblem(email);
+    if(ep){setEmailErr(ep);return;}
+    setEmailErr("");
     CURRENT_HAS_DIR_PAGE = hasDirPage || "";
     CURRENT_SCAN_BIZ = (bizName || "").trim();
     setView("loading");setStepIdx(0);
@@ -2834,8 +2866,10 @@ function App(){
             <div className="field"><label>City & State *</label>
               <input value={city} onChange={e=>setCity(e.target.value)} placeholder="e.g. Venice, FL"/></div>
             <div className="field"><label>Email Address</label>
-              <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="e.g. joe@joesplumbing.com"/>
-              <div className="enote">Optional. Add it and we'll email you a copy of your report.</div></div>
+              <input type="email" value={email} onChange={e=>{setEmail(e.target.value);setEmailErr("");}} placeholder="e.g. joe@joesplumbing.com"/>
+              {emailErr
+                ? <div className="enote" style={{color:"var(--red,#c0392b)",fontWeight:600}}>{emailErr}</div>
+                : <div className="enote">Optional. Add it and we'll email you a copy of your report.</div>}</div>
             <div className="field">
               <label>Do you already have a free PresenceScanner directory page?</label>
               <div style={{display:"flex",gap:"10px",marginTop:"4px"}}>
@@ -3103,7 +3137,7 @@ function App(){
                     placeholder="Your email" aria-label="Your email"
                     style={{flex:"1 1 200px",minWidth:0,padding:"10px 12px",borderRadius:"8px",border:"1px solid var(--b1)",background:"var(--s2)",color:"var(--t1)",fontFamily:"var(--fb)",fontSize:"1rem"}}/>
                   <button type="button" className="sbtn" style={{width:"auto",marginTop:0,padding:"10px 16px",fontSize:"0.95rem"}}
-                    onClick={()=>{var a=laterEmail.trim(); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a)){setLaterErr("Please check the email address.");return;} sendReportTo(a, true);}}>
+                    onClick={()=>{var a=laterEmail.trim(); if(!a){setLaterErr("Please enter an email address.");return;} var p=emailProblem(a); if(p){setLaterErr(p);return;} sendReportTo(a, true);}}>
                     Email me this report</button>
                   {laterErr && <div style={{width:"100%",fontSize:"0.85rem",color:"var(--red,#c0392b)"}}>{laterErr}</div>}
                 </div>
