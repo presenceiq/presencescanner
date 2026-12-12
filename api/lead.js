@@ -44,6 +44,92 @@ export default async function handler(req, res) {
     }
 
     const b = req.body || {};
+
+    // ------------------------------------------------------------------
+    // FOLLOW-UP QUESTIONS. Added 12 December 2026, after Michael asked:
+    // "when I click on the other questions that you asked me to, shouldn't
+    // they also trigger an updated email to me as well?"
+    //
+    // They should, and they didn't. The four questions under the result
+    // called /api/aicheck directly and nothing else. The answers showed on
+    // the owner's screen and vanished: no email, and the `scans` row kept
+    // only the FIRST question. Four scans of VoltWave on 12 December left
+    // one row holding one question, which is how a day of real evidence
+    // about what the AI names nearly got thrown away.
+    //
+    // DELIBERATELY NOT A NEW ROW. One scan is one row. A follow-up appends
+    // to the row that is already there, same reasoning as emailLater below,
+    // so counting scans off this table stays honest.
+    // ------------------------------------------------------------------
+    if (b.followUp === true) {
+      const fBiz  = (b.bizName  || "").toString().trim();
+      const fCity = (b.city     || "").toString().trim();
+      const fQ    = (b.question || "").toString().trim().slice(0, 300);
+      const fLine = (b.result   || "").toString().trim().slice(0, 900);
+      const fNamed = b.named === true;
+      if (!fBiz || !fQ) return res.status(400).json({ error: "missing business or question" });
+
+      const fSubject = (b.mine === true ? "[MY SCAN] " : "")
+        + "Follow-up question — " + fBiz + (fCity ? ", " + fCity : "")
+        + (fNamed ? " — NAMED" : " — not named");
+      const fBody = [
+        "DATE       " + new Date().toISOString().slice(0, 10),
+        "BUSINESS   " + fBiz,
+        "CITY       " + (fCity || "(not provided)"),
+        "",
+        "They clicked a follow-up question under their result.",
+        "",
+        "QUESTION   " + fQ,
+        "ANSWER     " + (fLine || "(no readable answer)"),
+        "",
+        "This is a follow-up on a scan already emailed to you earlier.",
+        "It is appended to that scan's row, not counted as a new scan."
+      ].join("\n");
+
+      // Append to the scan row. Its own try/catch: a database problem must
+      // never stop the email, which is the part Michael actually reads.
+      try {
+        if (process.env.CF_D1_TOKEN) {
+          const stamp = "\n[" + new Date().toISOString() + "] "
+            + (fNamed ? "NAMED" : "not named") + " for \"" + fQ + "\" :: " + fLine;
+          const upf = await fetch(
+            "https://api.cloudflare.com/client/v4/accounts/e6c4c9de441e803f1cd191a2950aab62"
+              + "/d1/database/fec49279-0891-4473-ad63-4c5750467121/query",
+            { method: "POST",
+              headers: { "Authorization": "Bearer " + process.env.CF_D1_TOKEN, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                sql: "UPDATE scans SET follow_ups = COALESCE(follow_ups,'') || ?"
+                   + " WHERE id = (SELECT MAX(id) FROM scans WHERE biz_name = ?)",
+                params: [stamp, fBiz]
+              }) }
+          );
+          if (!upf.ok) {
+            const ut = await upf.text().catch(() => "");
+            console.error("D1 FOLLOWUP APPEND FAILED status=" + upf.status + " body=" + ut.slice(0, 400));
+          }
+        }
+      } catch (fErr) {
+        console.error("D1 FOLLOWUP APPEND ERROR " + String(fErr).slice(0, 300));
+      }
+
+      const fResp = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: "PresenceScanner <leads@presencescanner.ai>",
+          to: ["PresenceScanner@gmail.com"],
+          subject: fSubject,
+          text: fBody
+        })
+      });
+      if (!fResp.ok) {
+        const ft = await fResp.text().catch(() => "");
+        console.error("FOLLOWUP EMAIL FAILED status=" + fResp.status + " body=" + ft.slice(0, 400));
+        return res.status(502).json({ error: "send failed" });
+      }
+      return res.status(200).json({ ok: true, followUp: true });
+    }
+
     const bizName = (b.bizName || "").toString().trim();
     const website = (b.website || "").toString().trim();
     const phone   = (b.phone   || "").toString().trim();

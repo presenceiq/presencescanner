@@ -749,17 +749,40 @@ function AiQuestionMenu({ ai }) {
         // happened rather than failing silently.
         if (o.s === 429) { setNote((o.j && o.j.error) || "You've reached today's limit for this business. Please come back tomorrow."); return; }
         if (!o.j || !o.j.ok || !o.j.searched) { setNote("That one didn't come back in a readable form. Try another."); return; }
-        setAsked(function (p) { return p.concat([{ q: q, line: aiCheckLine(o.j), named: !!o.j.named }]); });
+        const line = aiCheckLine(o.j);
+        setAsked(function (p) { return p.concat([{ q: q, line: line, named: !!o.j.named }]); });
+        // TELL MICHAEL. Added 12 Dec 2026, his words: "when I click on the
+        // other questions that you asked me to, shouldn't they also trigger
+        // an updated email to me as well?" Before this, four follow-up runs
+        // on one business left one database row holding one question and no
+        // email at all. Fire and forget: this must never affect what the
+        // owner sees, so there is no await, no spinner and no error shown.
+        try {
+          var mine = false;
+          try { mine = !!(new URLSearchParams(window.location.search).get("mine")); } catch (e) {}
+          fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ followUp: true, bizName: ai.bizName, city: ai.city,
+              question: q, result: line, named: !!o.j.named, mine: mine }) }).catch(function () {});
+        } catch (e) {}
       })
       .catch(function () { setBusy(""); setNote("That didn't go through. Try another in a moment."); });
   };
 
   return (
     <div style={{ marginTop: "10px", paddingTop: "10px", borderTop: "1px solid var(--b1)" }}>
+      {/* THREE CASES, AND THEY ARE NOT THE SAME SENTENCE. Fixed 12 Dec 2026.
+          This block used to say "That's the broad question" no matter what,
+          including to somebody who had just typed their own narrow one. It
+          also claimed an AI "has little to go on besides review counts",
+          which this tool's own runs do not support: a Venice business with
+          133 reviews scoring 100 out of 100 went unnamed on four separate
+          questions the same day. Do not put that claim back without data. */}
       <div style={{ fontSize: "0.9rem", marginBottom: "8px" }}>
-        That's the broad question, and it's the hardest one to show up for, because an AI
-        answering it has little to go on besides review counts. Here are four a customer
-        with an actual problem might ask. Pick one and we'll run it.
+        {ai.typed
+          ? "That's the question you wrote. Here are four more a customer with a different problem might ask. The names that come back change a lot with the wording, so it's worth trying a few."
+          : ai.chosen
+            ? "That's the one you picked. Here are the others. The names that come back change a lot with the wording, so it's worth trying a few."
+            : "That's the broad question, and it's the hardest one to show up for, because every business in town is a candidate for it. Here are four a customer with an actual problem might ask. Pick one and we'll run it."}
       </div>
       {asked.map(function (a, i) {
         return (
@@ -785,8 +808,9 @@ function AiQuestionMenu({ ai }) {
       {note && <div style={{ fontSize: "0.85rem", color: "var(--t2)", marginTop: "8px" }}>{note}</div>}
       {!left.length && !note && (
         <div style={{ fontSize: "0.85rem", color: "var(--t3)", marginTop: "8px" }}>
-          That's all four. Each answer above shows the exact question it came from, so you
-          can paste any of them into ChatGPT yourself and see what you get.
+          That's all of them. Each answer above shows the exact question it came from. We
+          asked Claude with one live web search. Paste the same question into whichever
+          assistant your customers use and see whether you get the same names.
         </div>
       )}
     </div>
