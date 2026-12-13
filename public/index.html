@@ -1501,6 +1501,46 @@ async function chatReply(history, results, bizName) {
 
 const STEPS=["Fetching website signals…","Analyzing SEO structure…","Checking Google Business Profile…","Scoring AI search visibility…","Scanning citation consistency…","Reviewing social presence…","Assessing review authority…","Building your action plan…"];
 
+// WHAT EACH SECTION IS CALLED ON SCREEN. Relabeled 12 December 2026.
+//
+// WHY. Eight scans that day were lined up against who an AI actually named.
+// The two businesses that got named had the LOWEST overall scores of the day
+// and the lowest review scores. A business scoring 100 across every section
+// went unnamed in four separate runs, and a pool company in Punta Gorda sat
+// on a "GEO Score: AI search trust and authority" of 100 while four AI runs
+// named somebody else. Its site was indexed in Google and in Bing, it ranked
+// in the first fourteen on Maps, and nothing was wrong with it.
+//
+// Two labels were making a promise the numbers behind them do not keep:
+//   "GEO Score / AI search trust and authority" scores three things: FAQ
+//   content, how much text is on the homepage, and whether Facebook or
+//   Instagram is linked. It does not measure trust, authority, or anything
+//   an AI does.
+//   "Google Business Profile / Local ranking power" scores whether the
+//   listing is open, has hours, a phone, a website link and photos. That is
+//   completeness. It is not ranking: Blue Line scored 100 and came up around
+//   fourteenth.
+//
+// The scores themselves are unchanged and still honest. They measure what the
+// owner controls. Whether an AI names them is a different question, and the
+// biggest thing driving it looks to be how crowded their trade is in their
+// town, which no score can fix and no label should pretend to.
+//
+// DISPLAY ONLY, deliberately. "GEO Score" stays the internal key everywhere:
+// the model prompt returns it, the scoring code writes out["GEO Score"], and
+// findings are routed to it by that exact string. Renaming the key would mean
+// touching all of that and breaking the routing silently. This swaps the words
+// on screen and nothing else.
+const SECTION_LABELS = {
+  "GEO Score":               { name: "Content Depth",           subtitle: "FAQ, page text and social links" },
+  "Google Business Profile": { name: "Google Business Profile", subtitle: "How complete your listing is" }
+};
+function sectionLabel(cat){
+  const m = SECTION_LABELS[cat && cat.name];
+  if (!m) return { name: (cat && cat.name) || "", subtitle: (cat && cat.subtitle) || "" };
+  return m;
+}
+
 function Ring({score,c,partial,scored,total}){
   const r=52,circ=2*Math.PI*r;
   if(partial){
@@ -1534,11 +1574,12 @@ function CatCard({cat}){
   const [open,setOpen]=useState(true);
   const soon=cat.comingSoon||cat.notScored||cat.score<0;
   const c=soon?"warn":(cat.score>=70?"good":cat.score>=40?"warn":"bad");
+  const catName=sectionLabel(cat).name, catSub=sectionLabel(cat).subtitle;
   return(
     <div className="cat">
       <div className="chead" onClick={()=>setOpen(o=>!o)}>
         <div className={`cico ${c}-bg`}>{cat.icon}</div>
-        <div className="cmeta"><h3>{cat.name}</h3><span>{cat.subtitle}</span></div>
+        <div className="cmeta"><h3>{catName}</h3><span>{catSub}</span></div>
         <div className="cright">
           {soon?(
             <span className={`cpct warn`} style={{fontSize:"0.7rem",fontWeight:700}}>{cat.notScored?"Not scored":"Coming soon"}</span>
@@ -1552,7 +1593,7 @@ function CatCard({cat}){
         </div>
       </div>
       <div className={`cbody ${open?"":"shut"}`}>
-        <div style={{fontFamily:"var(--fh)",fontWeight:700,fontSize:"1rem",color:"var(--t1)",padding:"10px 0 2px"}}>{cat.name}{cat.subtitle?(": "+cat.subtitle):""}{(!soon && cat.score>=0)?("  ·  "+cat.score+"%"):(soon?("  ·  "+(cat.notScored?"Not scored":"Coming soon")):"")}</div>
+        <div style={{fontFamily:"var(--fh)",fontWeight:700,fontSize:"1rem",color:"var(--t1)",padding:"10px 0 2px"}}>{catName}{catSub?(": "+catSub):""}{(!soon && cat.score>=0)?("  ·  "+cat.score+"%"):(soon?("  ·  "+(cat.notScored?"Not scored":"Coming soon")):"")}</div>
         {cat.builderNote && (
           <div style={{background:"rgba(43,142,176,0.08)",border:"1px solid rgba(43,142,176,0.35)",borderRadius:8,padding:"8px 11px",margin:"8px 0 4px",fontSize:"0.88rem",lineHeight:1.5,color:"var(--t1)"}}>
             <b>Built with:</b> {cat.builderNote}
@@ -2414,7 +2455,9 @@ function App(){
             basisLine:(results.sectionsTotal && results.sectionsScored < results.sectionsTotal) ? ((results.partial ? ("We could check "+results.sectionsScored+" of "+results.sectionsTotal+" areas, so we're not giving an overall score.") : ("Based on "+results.sectionsScored+" of "+results.sectionsTotal+" sections."))+(results.websiteUnreadable?" We couldn't read your website, so the others weren't scored.":(results.noWebsite?" We couldn't confirm a website, so the website sections weren't scored.":""))) : "",
             isMember:hasDirPage==="yes",
             categories:(results.categories||[]).map(function(c){return {
-              name:c.name, subtitle:c.subtitle||"", score:c.score, notScored:!!c.notScored, scoreReason:c.scoreReason||"",
+              // Display labels, so Michael's lead email names the sections the
+              // same way the member's screen does. See SECTION_LABELS.
+              name:sectionLabel(c).name, subtitle:sectionLabel(c).subtitle, score:c.score, notScored:!!c.notScored, scoreReason:c.scoreReason||"",
               sourceNote:c.sourceNote||"",
               findings:(c.findings||[]).map(function(f){return {title:f.title||"",detail:f.detail||"",action:f.action||""};})
             };})
@@ -3216,6 +3259,13 @@ function App(){
                     </div>
                   )}
                   <div style={{fontSize:"0.8rem",color:"var(--t3)",marginTop:"4px"}}>These checks ask Google and an AI directly, so they still work even when we can't read your website. Results change with the exact words used, where the person searching is, and from one AI to another. Each check was run once, and your score doesn't depend on them.</div>
+                  {/* Added 12 Dec 2026. A member can score 100 on every
+                      section and still not get named here, and without this
+                      line those two things look like a contradiction. They
+                      are not: the sections measure the owner's own setup, and
+                      being named depends on things nobody controls. Say so
+                      rather than letting them wonder which number is lying. */}
+                  <div style={{fontSize:"0.8rem",color:"var(--t3)",marginTop:"6px"}}>Your scores above and this check answer two different questions. The scores measure your own website and listing, which you control. Whether an AI names you also depends on how many businesses do what you do in your town, and how long you've been around, which nobody controls. A business can score well here and still not get named, and that isn't a fault in the website.</div>
                 </div>
               )}
               <p>{results.summary}</p>
