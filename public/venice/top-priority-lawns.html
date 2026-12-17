@@ -149,7 +149,7 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;}
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
-  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}.svcrow:last-child{border-bottom:0;padding-bottom:0}.svcrow:first-child{padding-top:0}.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}.svcrow .d{font-size:1rem;color:var(--med);}
   .info-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:1.05rem;}
   .info-row:last-child{border-bottom:0}
   .info-row .k{font-weight:600;color:var(--med);min-width:110px;flex-shrink:0;}
@@ -221,18 +221,46 @@
 
   <div class="card">
     <h2>Lawn care services</h2>
-    <ul class="svc">
-      <li>Lawn mowing</li>
-      <li>Edging</li>
-      <li>Weed control</li>
-      <li>Yard cleanups</li>
-      <li>Trimming</li>
-      <li>Shrub maintenance</li>
-      <li>Small tree maintenance</li>
-      <li>Sidewalk &amp; driveway blow off</li>
-      <li>Gutter cleaning</li>
-      <li>Pressure washing</li>
-    </ul>
+        <div class="svcrow">
+      <div class="n">Lawn mowing</div>
+      <div class="d">Regular lawn mowing on a schedule you can count on.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Edging</div>
+      <div class="d">Edging along driveways, walkways and beds to keep the lines sharp.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Weed control</div>
+      <div class="d">Weed control to keep lawns and beds clean.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Yard cleanups</div>
+      <div class="d">Clearing debris and tidying a property back into shape.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Trimming</div>
+      <div class="d">Trimming to keep growth under control and the property looking cared for.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Shrub maintenance</div>
+      <div class="d">Shaping and maintaining shrubs and hedges.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Small tree maintenance</div>
+      <div class="d">Maintenance on small trees around the property.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Sidewalk &amp; driveway blow off</div>
+      <div class="d">Blowing off sidewalks and driveways so nothing is left behind after the work.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Gutter cleaning</div>
+      <div class="d">Off season gutter cleaning.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Pressure washing</div>
+      <div class="d">Off season pressure washing.</div>
+    </div>
   </div>
 
   <div class="card">

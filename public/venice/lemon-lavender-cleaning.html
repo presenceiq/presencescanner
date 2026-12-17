@@ -226,7 +226,7 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;}
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
-  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}.svcrow:last-child{border-bottom:0;padding-bottom:0}.svcrow:first-child{padding-top:0}.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -295,15 +295,34 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>General house cleaning</li>
-      <li>Deep cleaning</li>
-      <li>Airbnb &amp; vacation rental turnovers</li>
-      <li>Move-in &amp; move-out cleaning</li>
-      <li>New construction cleaning</li>
-      <li>Office &amp; commercial cleaning</li>
-      <li>Organizing</li>
-    </ul>
+        <div class="svcrow">
+      <div class="n">General house cleaning</div>
+      <div class="d">Regular residential cleaning with all supplies provided.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Deep cleaning</div>
+      <div class="d">Thorough top-to-bottom clean, beyond a regular visit.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Airbnb &amp; vacation rental turnovers</div>
+      <div class="d">Turnover cleaning between guests for short-term rentals.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Move-in &amp; move-out cleaning</div>
+      <div class="d">Cleaning an empty property before a move in or after a move out.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">New construction cleaning</div>
+      <div class="d">Post-build cleaning to get a new home ready to occupy.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Office &amp; commercial cleaning</div>
+      <div class="d">Commercial cleaning for local businesses.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Organizing</div>
+      <div class="d">Home organizing alongside cleaning.</div>
+    </div>
   </div>
 
   <div class="card">

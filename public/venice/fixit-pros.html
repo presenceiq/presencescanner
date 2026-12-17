@@ -225,7 +225,7 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;}
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
-  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}.svcrow:last-child{border-bottom:0;padding-bottom:0}.svcrow:first-child{padding-top:0}.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -294,16 +294,36 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Sliding door repair</li>
-      <li>Pocket door repair</li>
-      <li>Interior door repair</li>
-      <li>Exterior door repair</li>
-      <li>Window balance repair</li>
-      <li>Coil balance &amp; crank windows</li>
-      <li>Window glass replacement</li>
-      <li>Handle &amp; lock repair</li>
-    </ul>
+        <div class="svcrow">
+      <div class="n">Sliding door repair</div>
+      <div class="d">Repair of sliding glass doors, rollers and tracks.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Pocket door repair</div>
+      <div class="d">Repair of pocket doors that stick, jam or come off the track.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Interior door repair</div>
+      <div class="d">Repair of interior and exterior doors.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Exterior door repair</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Window balance repair</div>
+      <div class="d">Repair of window balances including coil balances and crank windows.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Coil balance &amp; crank windows</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Window glass replacement</div>
+      <div class="d">Replacing broken or failed window glass.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Handle &amp; lock repair</div>
+      <div class="d">Repair of window and door handles and locks.</div>
+    </div>
   </div>
 
   <div class="card">

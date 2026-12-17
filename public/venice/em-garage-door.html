@@ -259,7 +259,7 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;}
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
-  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}.svcrow:last-child{border-bottom:0;padding-bottom:0}.svcrow:first-child{padding-top:0}.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -333,20 +333,26 @@
 
   <div class="card">
     <h2>What they do</h2>
-    <ul class="svc">
-      <li>Broken spring replacement</li>
-      <li>Snapped and loose cables</li>
-      <li>Worn rollers</li>
-      <li>Off-track and crooked doors</li>
-      <li>Doors that will not open or close</li>
-      <li>Opener and motor problems</li>
-      <li>Safety sensors</li>
-      <li>Remotes and keypads</li>
-      <li>Maintenance</li>
-      <li>New door installation</li>
-      <li>Automatic gate repair</li>
-      <li>Residential and commercial</li>
-    </ul>
+        <div class="svcrow">
+      <div class="n">Garage door spring replacement</div>
+      <div class="d">Broken spring replacement from $469. The spring specification, door configuration and work required set the final price, and the system is inspected and the total estimate explained before any work is authorized.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Garage door repair</div>
+      <div class="d">Snapped or loose cables, worn rollers, off-track and crooked doors, doors that will not open or close, opener and motor problems, safety sensors, remotes and keypads, residential and commercial, carried out at the customer's property.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Garage door installation</div>
+      <div class="d">New garage door and opener installation, with the proposed work explained before the customer decides.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Automatic gate repair</div>
+      <div class="d">Repair of automatic gates alongside the garage door work.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Garage door maintenance</div>
+      <div class="d">Ongoing maintenance including opener service, keypad and remote programming and safety sensor checks.</div>
+    </div>
     <p style="margin-top:16px;font-size:.98rem;color:var(--med)">All of it carried out at the customer&rsquo;s own property.</p>
   </div>
 

@@ -150,7 +150,7 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;}
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
-  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}.svcrow:last-child{border-bottom:0;padding-bottom:0}.svcrow:first-child{padding-top:0}.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}.svcrow .d{font-size:1rem;color:var(--med);}
   .info-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:1.05rem;}
   .info-row:last-child{border-bottom:0}
   .info-row .k{font-weight:600;color:var(--med);min-width:110px;flex-shrink:0;}
@@ -221,17 +221,42 @@
 
   <div class="card">
     <h2>HVAC services</h2>
-    <ul class="svc">
-      <li>Residential HVAC</li>
-      <li>Commercial HVAC</li>
-      <li>System repair</li>
-      <li>System installation</li>
-      <li>System diagnosis</li>
-      <li>Semi-annual maintenance agreements</li>
-      <li>Annual maintenance agreements</li>
-      <li>Duct &amp; vent repair</li>
-      <li>Thermostat installation</li>
-    </ul>
+        <div class="svcrow">
+      <div class="n">Residential HVAC</div>
+      <div class="d">Heating and cooling service for homes, including repair, installation, and routine maintenance.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Commercial HVAC</div>
+      <div class="d">Heating and cooling service for commercial buildings, including repair, installation, and maintenance.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">System repair</div>
+      <div class="d">Diagnosis and repair of air conditioning and heating systems that have stopped working or are running poorly.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">System installation</div>
+      <div class="d">Installation and replacement of complete heating and cooling systems.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">System diagnosis</div>
+      <div class="d">Diagnosing the underlying cause of a heating or cooling fault before recommending a repair.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Semi-annual maintenance agreements</div>
+      <div class="d">A twice-yearly maintenance plan to service and check a heating and cooling system.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Annual maintenance agreements</div>
+      <div class="d">A yearly maintenance plan to service and check a heating and cooling system.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Duct &amp; vent repair</div>
+      <div class="d">Repair of ductwork and vents to restore airflow and system efficiency.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Thermostat installation</div>
+      <div class="d">Supply and installation of thermostats, including replacement of failed or outdated controls.</div>
+    </div>
   </div>
 
   <div class="card">

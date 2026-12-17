@@ -138,7 +138,7 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;}
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
-  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}.svcrow:last-child{border-bottom:0;padding-bottom:0}.svcrow:first-child{padding-top:0}.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}.svcrow .d{font-size:1rem;color:var(--med);}
   .info-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:1.05rem;}
   .info-row:last-child{border-bottom:0}
   .info-row .k{font-weight:600;color:var(--med);min-width:110px;flex-shrink:0;}
@@ -208,13 +208,24 @@
 
   <div class="card">
     <h2>Window treatments</h2>
-    <ul class="svc">
-      <li>Plantation shutters</li>
-      <li>Wood blinds</li>
-      <li>Roller shades</li>
-      <li>Interior windows</li>
-      <li>Measuring &amp; installation</li>
-    </ul>
+        <div class="svcrow">
+      <div class="n">Plantation shutters</div>
+      <div class="d">Interior plantation shutters supplied and installed for residential windows.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Wood blinds</div>
+      <div class="d">Interior wood blinds supplied and installed.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Roller shades</div>
+      <div class="d">Interior roller shades supplied and installed.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Interior windows</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Measuring &amp; installation</div>
+    </div>
   </div>
 
   <div class="card">

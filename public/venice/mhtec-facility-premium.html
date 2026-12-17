@@ -212,7 +212,7 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:18px;}
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
-  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+  ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}.svcrow:last-child{border-bottom:0;padding-bottom:0}.svcrow:first-child{padding-top:0}.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -281,18 +281,26 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Clinics &amp; hospitals</li>
-      <li>Dental offices</li>
-      <li>Offices</li>
-      <li>Dealerships</li>
-      <li>Banks</li>
-      <li>Carpet cleaning</li>
-      <li>Upholstery cleaning</li>
-      <li>Glass cleaning</li>
-      <li>Floor cleaning</li>
-      <li>Consumable materials</li>
-    </ul>
+        <div class="svcrow">
+      <div class="n">Medical and clinic cleaning</div>
+      <div class="d">Commercial cleaning for clinics, hospitals and dental offices.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Office and commercial cleaning</div>
+      <div class="d">Cleaning for offices, dealerships, banks and other commercial premises.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Carpet and upholstery cleaning</div>
+      <div class="d">Specialized carpet and upholstery cleaning inside commercial buildings.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Glass and floor cleaning</div>
+      <div class="d">Specialized glass and hard floor cleaning inside commercial buildings.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Consumable materials supply</div>
+      <div class="d">Supply of cleaning consumables to commercial customers.</div>
+    </div>
   </div>
 
   <div class="card">
