@@ -180,6 +180,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -248,16 +253,38 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Decorative concrete curbing</li>
-      <li>Decorative stone</li>
-      <li>Paver walkways</li>
-      <li>Paver patios</li>
-      <li>Retaining walls</li>
-      <li>Landscape installation</li>
-      <li>Palm trees</li>
-      <li>Sod</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Decorative concrete curbing</div>
+      <div class="d">Continuous concrete edging poured on site around beds and lawns, so the mulch stays in and the mower has a clean line to follow.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Paver walkways and paver patios</div>
+      <div class="d">Paver walkways and patios laid on a proper base, which is the part that decides whether they are still level in five years.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Retaining walls</div>
+      <div class="d">Walls that hold a grade back, where the drainage behind the wall matters as much as the wall itself.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Decorative stone</div>
+      <div class="d">Decorative stone laid in place of mulch, which does not wash away or need topping up every year.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Landscape installation</div>
+      <div class="d">Full landscape installations, including the palm trees and the sod.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Palm trees</div>
+      <div class="d">Palms supplied and planted, which is a different job from planting anything else in a yard.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Sod</div>
+      <div class="d">Sod laid over properly prepared ground so it takes, rather than dying off in patches.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">What they do not do</div>
+      <div class="d">No mowing, no tree trimming and no irrigation. That is their own list, so you know before you call.</div>
+    </div>
   </div>
 
   <div class="card">

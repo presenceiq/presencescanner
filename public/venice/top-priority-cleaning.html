@@ -106,6 +106,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -176,24 +181,42 @@
 
   <div class="card">
     <h2>Cleaning services</h2>
-    <ul class="svc">
-      <li>Weekly, bi-weekly or monthly cleans</li>
-      <li>One-off cleans as needed</li>
-      <li>Dusting and surface wiping</li>
-      <li>Bathrooms, showers, tubs and toilets</li>
-      <li>Vacuuming and mopping throughout</li>
-      <li>Kitchen counters and cabinets</li>
-      <li>Baseboards and door frames</li>
-      <li>Inside appliances</li>
-      <li>Hard-to-reach areas</li>
-      <li>Ceiling fans and light switches</li>
-      <li>Move-in and move-out turnovers</li>
-      <li>Airbnb and short-term rental changeovers</li>
-      <li>Linen changes and restocking</li>
-      <li>Post-construction cleanup</li>
-      <li>Window and slider tracks</li>
-      <li>Light fixtures and bulbs</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Weekly, bi-weekly or monthly cleans</div>
+      <div class="d">Standard routine cleaning on a schedule, or one-off cleans as needed when you just want the house put right.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Dusting, vacuuming and mopping throughout</div>
+      <div class="d">Dusting and surface wiping, and vacuuming and mopping throughout the living areas rather than only the rooms people see.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Bathrooms, showers, tubs and toilets</div>
+      <div class="d">Bathrooms sanitized: showers, tubs and toilets.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Kitchen counters and cabinets</div>
+      <div class="d">Wiping kitchen counters and cabinets, and the same surfaces in the bathrooms.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Baseboards, door frames and hard-to-reach areas</div>
+      <div class="d">Baseboards and door frames, inside appliances, and the hard-to-reach areas a quick clean skips. Also ceiling fans and light switches, light fixtures and bulbs.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Move-in and move-out turnovers</div>
+      <div class="d">Detailed cleaning of the whole house between tenants, including empty cabinets, drawers, closets and floors.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Airbnb and short-term rental changeovers</div>
+      <div class="d">Rapid turnarounds between guests, with linen changes and restocking.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Post-construction cleanup</div>
+      <div class="d">Getting the dust and debris out after the builders leave, which is a different job from a regular clean.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Window and slider tracks</div>
+      <div class="d">Windows and sliders, including the tracks, at an additional charge.</div>
+    </div>
     <p style="margin-top:16px">Windows and sliders, and restocking supplies on a rental turnover, carry an additional charge. A move-out clean covers the whole house including empty cabinets, drawers and closets.</p>
   </div>
 

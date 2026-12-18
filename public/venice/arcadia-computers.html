@@ -158,6 +158,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -226,17 +231,34 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Business IT support</li>
-      <li>Residential computer support</li>
-      <li>Network management</li>
-      <li>Cybersecurity</li>
-      <li>Data backup</li>
-      <li>Microsoft 365</li>
-      <li>Cloud migration</li>
-      <li>Cloud-hosted business software</li>
-      <li>Technology upgrades</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Business IT support</div>
+      <div class="d">Keep a company's computers, printers and software working, and be the number somebody calls when they stop.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Residential computer support</div>
+      <div class="d">The same thing for a home computer. It will not start, it is crawling, or something got installed that should not have been.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Network management</div>
+      <div class="d">Set up and look after the network a business runs on, so the internet, the shared files and the printers all keep talking to each other.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Cybersecurity and data backup</div>
+      <div class="d">Cybersecurity to keep a business out of trouble in the first place, and data backup so a dead drive or a ransomware note is not the end of the company's records.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Microsoft 365</div>
+      <div class="d">Set up and manage the accounts, email and shared files that most small offices actually run on day to day.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Cloud migration and cloud-hosted business software</div>
+      <div class="d">Move a business off the machine in the back room and onto something reachable from anywhere, then run the software there.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Technology upgrades</div>
+      <div class="d">Replace the equipment a growing business has outgrown, instead of nursing it along until it fails on the worst possible day.</div>
+    </div>
   </div>
 
   <div class="card">

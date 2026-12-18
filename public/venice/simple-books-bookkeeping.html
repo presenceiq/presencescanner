@@ -137,6 +137,11 @@
   .card p{font-size:1.06rem;color:var(--ink);margin-bottom:0;}
   ul.svc{list-style:none;}
   ul.svc li{font-size:1.06rem;color:var(--ink);padding-left:24px;position:relative;margin-bottom:9px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   ul.svc li:last-child{margin-bottom:0;}
   ul.svc li:before{content:"\2713";position:absolute;left:0;color:var(--cyan);font-weight:800;}
   .area{font-size:1.06rem;color:var(--ink);}
@@ -200,12 +205,22 @@
 
   <h2>Services</h2>
   <div class="card">
-    <ul class="svc">
-      <li>Small business bookkeeping (ongoing books management)</li>
-      <li>QuickBooks setup and maintenance</li>
-      <li>Payroll support</li>
-      <li>QuickBooks-certified account management</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Small business bookkeeping (ongoing books management)</div>
+      <div class="d">Keeping the books month to month so the numbers are current when you or your accountant need them.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">QuickBooks setup and maintenance</div>
+      <div class="d">Setting a QuickBooks account up correctly in the first place, then keeping it that way.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Payroll support</div>
+      <div class="d">Support with running payroll, which has deadlines that do not move.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">QuickBooks-certified account management</div>
+      <div class="d">QuickBooks certified, so the setup follows how the software is actually meant to be used.</div>
+    </div>
   </div>
 
   <h2>What makes them different</h2>

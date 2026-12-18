@@ -107,6 +107,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -176,20 +181,38 @@
 
   <div class="card">
     <h2>Pool services</h2>
-    <ul class="svc">
-      <li>Weekly pool service</li>
-      <li>Weekly visits, billed monthly</li>
-      <li>Chemical balancing</li>
-      <li>Skimming</li>
-      <li>Brushing</li>
-      <li>Vacuuming</li>
-      <li>Filter cleaning</li>
-      <li>Filter replacement</li>
-      <li>Salt cell cleaning</li>
-      <li>Green to blue recovery</li>
-      <li>Storm recovery</li>
-      <li>Before and after photos every visit</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Weekly pool service</div>
+      <div class="d">Weekly visits, billed monthly, so the pool is looked after on a schedule instead of whenever somebody remembers to check it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Chemical balancing</div>
+      <div class="d">Test and adjust the water so it stays safe to swim in and stops quietly eating the equipment.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Skimming, brushing and vacuuming</div>
+      <div class="d">The physical cleaning. Skimming leaves off the surface, brushing algae off the walls and steps, and vacuuming what has settled on the floor.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Filter cleaning and filter replacement</div>
+      <div class="d">Clean the filter so water still moves through it, and replace it once cleaning stops being enough.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Salt cell cleaning</div>
+      <div class="d">Scale builds up on a salt cell and it stops making chlorine. Cleaning it is what keeps a saltwater pool actually working.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Green to blue recovery</div>
+      <div class="d">Bring back a pool that has already gone green, which is a different job from maintaining one that never did.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Storm recovery</div>
+      <div class="d">Clear out what a storm put into the pool and get the water back under control afterwards.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Before and after photos every visit</div>
+      <div class="d">A photo record of each visit, so an owner who was not there can see exactly what was done.</div>
+    </div>
     <p style="margin-top:16px">Month to month with no commitment, or a 12 month contract if you would rather lock it in. Military veterans and first responders get 10% off. A 12 month contract paid in full takes a further 5% off.</p>
   </div>
 

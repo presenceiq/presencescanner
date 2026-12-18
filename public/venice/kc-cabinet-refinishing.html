@@ -139,6 +139,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .info-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:1.05rem;}
   .info-row:last-child{border-bottom:0}
   .info-row .k{font-weight:600;color:var(--med);min-width:110px;flex-shrink:0;}
@@ -208,13 +213,26 @@
 
   <div class="card">
     <h2>What they do</h2>
-    <ul class="svc">
-      <li>Kitchen Cabinet Refinishing</li>
-      <li>Bathroom Cabinet Refinishing</li>
-      <li>Cabinet Painting</li>
-      <li>Any Color</li>
-      <li>Wood, Laminate &amp; Thermafoil</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Kitchen Cabinet Refinishing</div>
+      <div class="d">Make the existing kitchen cabinets look new again instead of tearing them out, at a fraction of what replacing them costs.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Bathroom Cabinet Refinishing</div>
+      <div class="d">The same job on bathroom vanities and cabinets.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Cabinet Painting</div>
+      <div class="d">Cabinet painting done properly, so the finish holds up to hands, steam and cleaning rather than chipping inside a year.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Any Color</div>
+      <div class="d">Any color you choose, not a short list of house colors somebody already had in the van.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Wood, Laminate & Thermafoil</div>
+      <div class="d">It does not matter what the doors are made of. Wood, laminate and thermafoil can all be made to look new.</div>
+    </div>
   </div>
 
   <div class="card">

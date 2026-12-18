@@ -127,6 +127,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .info-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:1.05rem;}
   .info-row:last-child{border-bottom:0}
   .info-row .k{font-weight:600;color:var(--med);min-width:110px;flex-shrink:0;}
@@ -192,13 +197,26 @@
 
   <div class="card">
     <h2>How he helps</h2>
-    <ul class="svc">
-      <li>First-Time Homebuyers</li>
-      <li>Home Purchase Loans</li>
-      <li>Mortgage Refinancing</li>
-      <li>Investment Property Financing</li>
-      <li>Guidance for Seasoned Investors</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">First-Time Homebuyers</div>
+      <div class="d">Walking somebody through a mortgage for the first time, where most of the job is explaining what happens next.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Home Purchase Loans</div>
+      <div class="d">The loan on a house you are buying to live in yourself.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Mortgage Refinancing</div>
+      <div class="d">Replacing an existing mortgage with a different one, usually for the rate, the term or the cash.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Investment Property Financing</div>
+      <div class="d">Loans on property you are buying to rent out rather than to live in, which underwrite differently.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Guidance for Seasoned Investors</div>
+      <div class="d">From first-time homebuyers to seasoned investors, which is his own description of the range he works across.</div>
+    </div>
   </div>
 
   <div class="card">

@@ -186,6 +186,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -254,18 +259,42 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Mobile &amp; manufactured home renovations</li>
-      <li>Lanai builds &amp; remodels</li>
-      <li>Aluminum roofovers</li>
-      <li>Carports &amp; sheds</li>
-      <li>Subfloor repair</li>
-      <li>Acrylic windows</li>
-      <li>Siding, windows &amp; doors</li>
-      <li>Screen rooms</li>
-      <li>Kitchen &amp; bath remodels</li>
-      <li>Skirting</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Mobile & manufactured home renovations</div>
+      <div class="d">Renovation work on mobile and manufactured homes, which is a different build from a site-built house and not every contractor will touch it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Subfloor repair</div>
+      <div class="d">The floor under the floor. On a manufactured home it is usually the first thing to go soft and the thing most owners discover too late.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Lanai builds & remodels</div>
+      <div class="d">Building a lanai or reworking the one that is there.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Aluminum roofovers</div>
+      <div class="d">A new aluminum roof built over the existing one, which is how most older manufactured homes stop leaking for good.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Carports & sheds</div>
+      <div class="d">Carports and sheds, in aluminum, put up to stand through a Florida summer.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Screen rooms</div>
+      <div class="d">Screen rooms, so the space is usable in the months when the bugs otherwise own it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Siding, windows & doors, and acrylic windows</div>
+      <div class="d">Siding, windows and doors, including acrylic windows, which is what most Florida lanais and screen rooms get closed in with.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Kitchen & bath remodels</div>
+      <div class="d">Kitchen and bathroom remodels inside the home.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Skirting</div>
+      <div class="d">Skirting around the base, which is cosmetic until it is not: it is also what keeps animals and weather out from underneath.</div>
+    </div>
   </div>
 
   <div class="card">

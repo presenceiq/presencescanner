@@ -175,6 +175,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -243,15 +248,34 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Cash flow consulting</li>
-      <li>Accounts receivable</li>
-      <li>Billing support</li>
-      <li>Accounting services</li>
-      <li>Financial reports &amp; analysis</li>
-      <li>Chargeback consultation</li>
-      <li>Debt collection support</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Cash flow consulting</div>
+      <div class="d">For a small business that is profitable on paper and still short of money at the end of the month. Aimed at service businesses: marketing companies, IT services and law firms.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Accounts receivable</div>
+      <div class="d">Getting the money that has already been earned actually collected, and bringing down the outstanding invoices.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Billing support</div>
+      <div class="d">Running the billing so invoices go out correctly and on time, which is where a lot of the delay starts.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Accounting services</div>
+      <div class="d">Accounting services, not taxes. That line is theirs and it is worth knowing before you call.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Financial reports & analysis</div>
+      <div class="d">Reports on where the money actually goes, and what the numbers say about the next few months.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Chargeback consultation</div>
+      <div class="d">What to do when a customer disputes a payment and the money is pulled back out of the account.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Debt collection support</div>
+      <div class="d">Consultation on debt collection, for the invoices that have stopped responding to ordinary chasing.</div>
+    </div>
   </div>
 
   <div class="card">

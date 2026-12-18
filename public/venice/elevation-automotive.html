@@ -174,6 +174,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -242,16 +247,38 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Engine repair</li>
-      <li>Electrical repair</li>
-      <li>Mechanical repair</li>
-      <li>Diesel repair</li>
-      <li>Hybrid and electric vehicles</li>
-      <li>Foreign and domestic vehicles</li>
-      <li>Fleet vehicles, including buildouts</li>
-      <li>Accessory installation</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Engine repair</div>
+      <div class="d">The work under the hood when something is knocking, leaking, overheating or simply will not run right.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Electrical repair</div>
+      <div class="d">Chasing the fault when something electrical stops working, which on a modern car is most of what goes wrong.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Mechanical repair</div>
+      <div class="d">Brakes, suspension, steering and everything else that wears out because the car gets driven.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Diesel repair</div>
+      <div class="d">Diesel engines are their own trade, with their own fuel systems and their own ways of failing.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Hybrid and electric vehicles</div>
+      <div class="d">Hybrids and EVs, which a lot of independent shops will not take in at all.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Foreign and domestic vehicles</div>
+      <div class="d">Both, rather than one make or one country of origin.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Fleet vehicles, including buildouts</div>
+      <div class="d">Keeping a company's vehicles on the road, and fitting them out for the work they actually do.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Accessory installation</div>
+      <div class="d">Installing the things a vehicle did not come with, fitted so they work and keep working.</div>
+    </div>
   </div>
 
   <div class="card">

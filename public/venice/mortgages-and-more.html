@@ -97,6 +97,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -166,20 +171,46 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>First-time homebuyer loans</li>
-      <li>Conventional, FHA, VA and USDA loans</li>
-      <li>Jumbo loans</li>
-      <li>Refinancing, including cash-out and debt consolidation</li>
-      <li>Reverse mortgages, HECM and reverse for purchase</li>
-      <li>Loans for self-employed borrowers</li>
-      <li>Bank statement and non-QM loans</li>
-      <li>DSCR loans for property investors</li>
-      <li>Second home and vacation home financing</li>
-      <li>SBA and small business financing</li>
-      <li>Commercial real estate financing</li>
-      <li>Credit analysis and loan strategy</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">First-time homebuyer loans</div>
+      <div class="d">The first mortgage, where most of the work is explaining the process rather than the paperwork itself.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Conventional, FHA, VA and USDA loans</div>
+      <div class="d">The four main loan types, compared against each other rather than one being offered as the only option.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Jumbo loans</div>
+      <div class="d">Loans above the conventional limit, which have their own underwriting and their own lenders.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Refinancing, including cash-out and debt consolidation</div>
+      <div class="d">Replacing an existing mortgage, pulling cash out of the equity, or folding other debt into it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Reverse mortgages, HECM and reverse for purchase</div>
+      <div class="d">Reverse mortgages including HECM, and reverse for purchase, which uses one to buy a different house rather than to stay in this one.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Loans for self-employed borrowers, bank statement and non-QM loans</div>
+      <div class="d">For borrowers whose tax returns do not show what they actually earn. Bank statement and non-QM loans exist for exactly this.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">DSCR loans for property investors</div>
+      <div class="d">Loans underwritten on what the property rents for rather than on what the buyer personally earns.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Second home and vacation home financing</div>
+      <div class="d">Financing on a second or vacation home, which prices and underwrites differently from a primary residence.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">SBA and small business financing, commercial real estate financing</div>
+      <div class="d">SBA and small business financing, and loans on commercial real estate.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Credit analysis and loan strategy</div>
+      <div class="d">Working out what you can qualify for and in what order to do things, before anyone applies for anything. Done as a licensed mortgage broker across multiple wholesale lenders.</div>
+    </div>
   </div>
 
   <div class="card">

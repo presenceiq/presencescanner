@@ -147,6 +147,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -216,25 +221,46 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Residential plumbing</li>
-      <li>Commercial plumbing</li>
-      <li>New construction, underground to finish</li>
-      <li>Plumbing repairs</li>
-      <li>Water heater installation</li>
-      <li>Water heater replacement</li>
-      <li>Leak repairs</li>
-      <li>Toilet repair and installation</li>
-      <li>Faucet replacement</li>
-      <li>Garbage disposal repair</li>
-      <li>Gas line installation and repair</li>
-      <li>Gas appliance hookups</li>
-      <li>Gas regulator replacement</li>
-      <li>Generator and pool heater connections</li>
-      <li>Outdoor kitchen connections</li>
-      <li>Emergency plumbing</li>
-      <li>Seasonal home opening</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Residential plumbing and commercial plumbing</div>
+      <div class="d">Houses and commercial buildings both, from a family-owned licensed plumbing and gas company.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">New construction, underground to finish</div>
+      <div class="d">New construction plumbing all the way through: underground first, then rough-in, then the finish work and fixture installation at the end.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Plumbing repairs and leak repairs</div>
+      <div class="d">Plumbing repairs and leak repairs, which is most of what an occupied house actually needs.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Water heater installation and water heater replacement</div>
+      <div class="d">Water heater installation, replacement and maintenance, including the call where the old one has already failed.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Toilet repair and installation, faucet replacement, garbage disposal repair</div>
+      <div class="d">The fixture work: toilet repair and installation, faucet replacement, and garbage disposal repair and replacement.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Gas line installation and repair</div>
+      <div class="d">Gas work, which is a separate license from plumbing and not something every plumber carries.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Gas appliance hookups and gas regulator replacement</div>
+      <div class="d">Hooking up gas appliances and replacing gas regulators, done by the same people who ran the line.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Generator and pool heater connections, outdoor kitchen connections</div>
+      <div class="d">Gas connections for generators, pool heaters and outdoor kitchens, which is where most Florida gas work ends up.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Emergency plumbing</div>
+      <div class="d">The call for when it cannot wait until somebody has an appointment free.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Seasonal home opening</div>
+      <div class="d">Opening a seasonal home back up, which is when a whole winter of small problems turns up on the same morning.</div>
+    </div>
   </div>
 
   <div class="card">

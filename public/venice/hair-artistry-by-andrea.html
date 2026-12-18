@@ -203,6 +203,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -271,21 +276,42 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Dimensional color</li>
-      <li>Lived-in balayage</li>
-      <li>Blonding</li>
-      <li>Highlights &amp; root touch-ups</li>
-      <li>Gloss &amp; toner</li>
-      <li>Advanced color correction</li>
-      <li>Precision cuts</li>
-      <li>Signature blowouts</li>
-      <li>Keratin Complex Express</li>
-      <li>Malibu C Wellness</li>
-      <li>Feather extensions</li>
-      <li>Bridal &amp; event hair</li>
-      <li>Facial waxing</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Dimensional color, blonding and lived-in balayage</div>
+      <div class="d">Custom dimensional color from a blonding specialist, including lived-in balayage, which is grown out on purpose so it still looks right in three months.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Highlights & root touch-ups</div>
+      <div class="d">Full and partial highlights, and the root touch-ups that keep color looking deliberate instead of overdue.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Gloss & toner</div>
+      <div class="d">Gloss and toner treatments, which shift the tone and bring the shine back without changing the color underneath.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Advanced color correction</div>
+      <div class="d">Fixing color that went wrong somewhere else, which is slower and more technical than doing it right the first time.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Precision cuts and signature blowouts</div>
+      <div class="d">Precision haircuts, and signature blowouts for when the cut is fine and the day matters.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Keratin Complex Express and Malibu C Wellness</div>
+      <div class="d">Keratin Complex Express smoothing treatments, Malibu C Wellness, and hair repair backbar conditioning.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Feather extensions</div>
+      <div class="d">Feather extensions, worked into the hair rather than worn over it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Bridal & event hair</div>
+      <div class="d">Weddings and homecoming, where the hair has to last the whole day and photograph well at the end of it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Facial waxing</div>
+      <div class="d">Facial waxing, booked into the same studio visit.</div>
+    </div>
   </div>
 
   <div class="card">

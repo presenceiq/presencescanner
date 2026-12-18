@@ -136,6 +136,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -208,17 +213,42 @@
 
   <div class="card">
     <h2>What he does</h2>
-    <ul class="svc">
-      <li>Home Repairs</li>
-      <li>Interior &amp; Exterior Painting</li>
-      <li>Drywall Repair &amp; Patching</li>
-      <li>Flooring Updates &amp; Repairs</li>
-      <li>Tile Repair &amp; Installation</li>
-      <li>Ceiling Fan Replacement</li>
-      <li>TV Wall Mount Installation</li>
-      <li>Small Kitchen &amp; Bath Updates</li>
-      <li>Punch-List Work</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Home Repairs</div>
+      <div class="d">General home repairs and punch-list work, the jobs that are too small for a contractor and too awkward to keep putting off.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Interior & Exterior Painting</div>
+      <div class="d">Interior and exterior painting, a room at a time or the whole house.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Drywall Repair & Patching</div>
+      <div class="d">Drywall repair and wall patching, so the hole stops being the first thing anybody notices.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Flooring Updates & Repairs</div>
+      <div class="d">Flooring updates and repairs, for the sections that have lifted, worn through or never sat right.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Tile Repair & Installation</div>
+      <div class="d">Tile repair and installation, in a bathroom, a kitchen or a floor.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Ceiling Fan Replacement</div>
+      <div class="d">Ceiling fan replacement and installation, including taking down whatever came with the house.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">TV Wall Mount Installation</div>
+      <div class="d">TV wall mount installation, fixed into something that will actually hold it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Small Kitchen & Bath Updates</div>
+      <div class="d">Small kitchen and bathroom updates, short of a full remodel.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Punch-List Work</div>
+      <div class="d">The list of small items left at the end of a bigger job, finished off. Work that does not require a contractor license.</div>
+    </div>
   </div>
 
   <div class="card">

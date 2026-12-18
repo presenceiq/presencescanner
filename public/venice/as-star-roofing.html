@@ -125,6 +125,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .info-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:1.05rem;}
   .info-row:last-child{border-bottom:0}
   .info-row .k{font-weight:600;color:var(--med);min-width:110px;flex-shrink:0;}
@@ -190,18 +195,34 @@
   </div>
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Residential Roofing</li>
-      <li>Commercial Roofing</li>
-      <li>Shingle Roofs</li>
-      <li>Tile Roofs</li>
-      <li>Metal Roofs</li>
-      <li>TPO &amp; Flat Roofing</li>
-      <li>Roof Repair</li>
-      <li>Full Roof Replacement</li>
-      <li>Leak &amp; Emergency Repair</li>
-      <li>Roof Inspections</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Roof repair</div>
+      <div class="d">Fix the part that is failing without replacing the whole roof, when the rest of it still has life left in it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Full roof replacement</div>
+      <div class="d">Strip the old roof off and put a new one on, down to the decking if the decking needs it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Leak & emergency repair</div>
+      <div class="d">The call you make when water is already coming in and it cannot wait for a scheduled job.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Roof inspections</div>
+      <div class="d">Look the roof over and say what shape it is in, which is what a buyer, an insurer, or an owner deciding between repair and replacement needs to know.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Shingle roofs, tile roofs and metal roofs</div>
+      <div class="d">The three roof types on most houses around here. Each one fails in its own way and each one gets repaired differently.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">TPO & flat roofing</div>
+      <div class="d">The membrane roofs on flat and low-slope buildings, which is a different trade from working on a pitched roof.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Residential roofing and commercial roofing</div>
+      <div class="d">Houses and commercial buildings both, which differ in scale, in access and in what goes on top.</div>
+    </div>
   </div>
   <div class="card">
     <h2>Service area &amp; contact</h2>

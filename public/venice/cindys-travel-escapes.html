@@ -190,6 +190,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -258,17 +263,38 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Honeymoons</li>
-      <li>All-inclusive resorts</li>
-      <li>Sandals resorts</li>
-      <li>Cruises</li>
-      <li>Disney vacations &amp; cruises</li>
-      <li>Universal Studios</li>
-      <li>Hawaii &amp; Alaska</li>
-      <li>Custom Europe itineraries</li>
-      <li>Family vacations</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Honeymoons</div>
+      <div class="d">Plan and book the whole trip, including the parts nobody thinks about until they are standing at a counter somewhere.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">All-inclusive resorts and Sandals resorts</div>
+      <div class="d">The resorts where the room, the food and the drinks are one price, booked by somebody who knows which ones are worth the money.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Cruises</div>
+      <div class="d">Pick the ship, the cabin and the itinerary, which is harder than it looks once you start comparing lines against each other.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Disney vacations & cruises</div>
+      <div class="d">Booked as a Disney Authorized Vacation and Cruise Planner, which is a credential Disney grants rather than a label anyone can print.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Universal Studios</div>
+      <div class="d">The other Orlando park, planned and booked the same way.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Hawaii & Alaska</div>
+      <div class="d">The two long domestic trips that cost the most to get wrong, and the ones where the order you do things in matters.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Custom Europe itineraries</div>
+      <div class="d">Italy, Greece, England, France, Spain and other countries, built as your own itinerary rather than bought as a package.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Family vacations</div>
+      <div class="d">Trips where everybody has to come home happy, which is a planning problem of its own.</div>
+    </div>
   </div>
 
   <div class="card">

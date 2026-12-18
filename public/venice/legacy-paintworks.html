@@ -128,6 +128,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .info-row{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:1.05rem;}
   .info-row:last-child{border-bottom:0}
   .info-row .k{font-weight:600;color:var(--med);min-width:110px;flex-shrink:0;}
@@ -195,22 +200,50 @@
 
   <div class="card">
     <h2>What they do</h2>
-    <ul class="svc">
-      <li>Interior Painting</li>
-      <li>Exterior Painting</li>
-      <li>Residential Painting</li>
-      <li>Commercial Painting</li>
-      <li>Cabinet Painting &amp; Refinishing</li>
-      <li>Drywall Repair &amp; Texture Matching</li>
-      <li>Trim, Doors &amp; Baseboards</li>
-      <li>Ceiling Painting</li>
-      <li>Pressure Washing</li>
-      <li>Deck &amp; Fence Staining</li>
-      <li>Accent Walls &amp; Custom Finishes</li>
-      <li>New Construction &amp; Repaints</li>
-      <li>Move-In / Move-Out Painting</li>
-      <li>Free Estimates</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Interior Painting and Exterior Painting</div>
+      <div class="d">Inside and outside, which are different jobs in preparation, in product, and in what the weather will let you do.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Residential Painting and Commercial Painting</div>
+      <div class="d">Houses and commercial buildings both, which differ in scale and in when the work can happen.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Cabinet Painting & Refinishing</div>
+      <div class="d">Cabinets painted and refinished in place, which costs a fraction of tearing them out and replacing them.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Drywall Repair & Texture Matching</div>
+      <div class="d">Drywall repair with the texture matched, so the patch disappears instead of announcing itself under the new paint.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Trim, Doors & Baseboards</div>
+      <div class="d">Trim, doors and baseboards, which is the detail work that decides whether a room reads as finished or nearly finished.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Ceiling Painting</div>
+      <div class="d">Ceilings, including the ones nobody in the house wants to tackle off a ladder.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Pressure Washing</div>
+      <div class="d">Pressure washing, usually as the step before exterior paint goes anywhere near the wall.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Deck & Fence Staining</div>
+      <div class="d">Decks and fences stained rather than painted, which is generally what wood outdoors actually wants.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Accent Walls & Custom Finishes</div>
+      <div class="d">Accent walls and custom finishes, for when flat color across everything is not the point.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">New Construction & Repaints</div>
+      <div class="d">New construction and repaints, plus Move-In / Move-Out Painting between tenants or owners.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Free Estimates</div>
+      <div class="d">Free estimates, so you have a number in hand before anything starts.</div>
+    </div>
   </div>
 
   <div class="card">

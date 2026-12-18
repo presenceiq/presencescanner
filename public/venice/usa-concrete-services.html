@@ -127,6 +127,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -197,18 +202,42 @@
 
   <div class="card">
     <h2>What they do</h2>
-    <ul class="svc">
-      <li>Concrete Driveways</li>
-      <li>Patios &amp; Pool Decks</li>
-      <li>Sidewalks</li>
-      <li>Home Slabs</li>
-      <li>Metal Building Slabs</li>
-      <li>Concrete Flatwork</li>
-      <li>Block Work</li>
-      <li>Stucco</li>
-      <li>Stone</li>
-      <li>Masonry</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Concrete Driveways</div>
+      <div class="d">A new concrete driveway, poured and finished to take a vehicle's weight without cracking across the middle.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Patios & Pool Decks</div>
+      <div class="d">Patios and pool decks, where the finish matters because people walk on it barefoot and wet.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Sidewalks</div>
+      <div class="d">Sidewalks and walkways, poured level and to the right fall so water runs off them.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Home Slabs</div>
+      <div class="d">The slab a house sits on, which has to be right before anything else gets built on top of it.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Metal Building Slabs</div>
+      <div class="d">Slabs for metal buildings, which carry their load differently from a house.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Concrete Flatwork</div>
+      <div class="d">Concrete flatwork generally, which is the trade name for everything poured flat and finished.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Block Work</div>
+      <div class="d">Block work, for walls and structures built up rather than poured.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Stucco</div>
+      <div class="d">Stucco over block or frame, which is most of what the outside of a Florida house actually is.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Stone and Masonry</div>
+      <div class="d">Stone and all masonry work, which is the same trade as the block and stucco and usually the same crew.</div>
+    </div>
   </div>
 
   <div class="card">

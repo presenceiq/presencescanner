@@ -152,6 +152,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -220,18 +225,38 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Residential plumbing</li>
-      <li>Commercial plumbing</li>
-      <li>New construction plumbing</li>
-      <li>Repairs</li>
-      <li>Re-piping</li>
-      <li>Drain cleaning</li>
-      <li>Hydro-jetting</li>
-      <li>Water heaters</li>
-      <li>Septic systems</li>
-      <li>Specialty plumbing installations</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Residential plumbing and commercial plumbing</div>
+      <div class="d">Houses and commercial buildings both, which differ in scale, in code and in when the work can happen.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">New construction plumbing</div>
+      <div class="d">Plumbing a building that is going up, from the pipe in the ground through to the fixtures at the end.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Repairs</div>
+      <div class="d">The everyday failures in a house that is already lived in and cannot be shut off for a week.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Re-piping</div>
+      <div class="d">Replacing the pipe through a whole house, which is what an old system eventually needs instead of another patch.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Drain cleaning and hydro-jetting</div>
+      <div class="d">Drain cleaning for an ordinary blockage, and hydro-jetting when the line needs scouring out rather than poking through.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Water heaters</div>
+      <div class="d">Water heater repair, replacement and installation, including the ones that have already given up.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Septic systems</div>
+      <div class="d">Septic work, which a lot of plumbers hand off to somebody else.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Specialty plumbing installations</div>
+      <div class="d">The installations that are not standard fixtures and have to be worked out before they get fitted.</div>
+    </div>
   </div>
 
   <div class="card">

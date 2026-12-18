@@ -134,6 +134,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -202,19 +207,30 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>Bath</li>
-      <li>Blow dry and brush</li>
-      <li>Nail trims</li>
-      <li>Nail buffing</li>
-      <li>Ear cleaning</li>
-      <li>Haircuts</li>
-      <li>Breed standard haircuts</li>
-      <li>Sanitary trims</li>
-      <li>Paw pad trim</li>
-      <li>Face trim</li>
-      <li>Grooming at your home</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">Grooming at your home</div>
+      <div class="d">The van comes to you, so the dog never sits in a crate at a shop waiting its turn.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Bath, blow dry and brush</div>
+      <div class="d">Washed, dried properly rather than left damp, and brushed out before anything else happens.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Haircuts and breed standard haircuts</div>
+      <div class="d">A trim to whatever length suits the dog and the owner, or the breed standard haircut if that is what you want.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Sanitary trims, paw pad trim and face trim</div>
+      <div class="d">The three tidy-up trims that matter most for a dog's comfort: sanitary, the hair between the paw pads, and around the face and eyes.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Nail trims and nail buffing</div>
+      <div class="d">Nails cut back, then buffed so the edges are not sharp on floors, furniture or legs.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Ear cleaning</div>
+      <div class="d">Ears cleaned out, which is where trouble tends to start on a floppy-eared dog.</div>
+    </div>
   </div>
 
   <div class="card">

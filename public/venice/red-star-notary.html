@@ -179,6 +179,11 @@
   p{font-size:1.08rem;color:var(--ink);margin-bottom:14px}p:last-child{margin-bottom:0}
   ul.svc{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   ul.svc li{font-size:.98rem;font-weight:500;color:var(--med);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:7px 15px;}
+.svcrow{padding:14px 0;border-bottom:1px solid var(--line);}
+.svcrow:last-child{border-bottom:0;padding-bottom:0}
+.svcrow:first-child{padding-top:0}
+.svcrow .n{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:3px;}
+.svcrow .d{font-size:1rem;color:var(--med);}
   .review{border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin-bottom:20px;}
   .review:last-child{margin-bottom:0}
   .review p{font-size:1.05rem;color:var(--ink);font-style:italic;margin-bottom:8px}
@@ -247,15 +252,34 @@
 
   <div class="card">
     <h2>Services</h2>
-    <ul class="svc">
-      <li>General notary</li>
-      <li>Closing signings</li>
-      <li>Apostille services</li>
-      <li>Translations</li>
-      <li>Immigration document assistance</li>
-      <li>Remote online notary</li>
-      <li>Wedding officiant</li>
-    </ul>
+    <div class="svcrow">
+      <div class="n">General notary</div>
+      <div class="d">Witnessing and notarizing signatures on whatever needs it, as a registered mobile notary who comes to you.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Closing signings</div>
+      <div class="d">The signing appointment on a real estate closing, which has its own rules and its own stack of documents.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Apostille services</div>
+      <div class="d">The certification that makes a US document legally recognized in another country.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Translations</div>
+      <div class="d">Translation of documents, alongside the notarizing of them.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Immigration document assistance</div>
+      <div class="d">Help getting immigration paperwork prepared and signed correctly.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Remote online notary</div>
+      <div class="d">Registered remote online notary for the USA, so the signing can happen over video rather than in person.</div>
+    </div>
+    <div class="svcrow">
+      <div class="n">Wedding officiant</div>
+      <div class="d">Performing the ceremony and signing the license.</div>
+    </div>
   </div>
 
   <div class="card">
