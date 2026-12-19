@@ -1,0 +1,50 @@
+name: IndexNow
+
+# Tells Bing (and the AI tools that read Bing) about pages the moment they go
+# live, instead of waiting for a crawl to find them. Google does not accept
+# IndexNow.
+#
+# Nothing to configure. The key is public by design: IndexNow proves ownership
+# by fetching the matching .txt file from the site root.
+#
+# The filtering lives in tools/indexnow.py, not in a git pathspec. A pathspec
+# of 'public/**/*.html' was tried first and silently matched only files inside
+# subfolders, missing every page directly under public/.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Work out which files changed
+        id: changed
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            BEFORE="$(git rev-parse HEAD~1 2>/dev/null || true)"
+          fi
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            echo "No usable previous commit. Nothing to do."
+            echo "files=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Added, copied or modified only. A deleted page is not submitted.
+          # tools/indexnow.py keeps the .html files and drops the rest.
+          FILES="$(git diff --name-only --diff-filter=ACM "$BEFORE" "${{ github.sha }}" -- public | tr '\n' ' ')"
+          echo "Changed under public/: $FILES"
+          echo "files=$FILES" >> "$GITHUB_OUTPUT"
+
+      - name: Submit to IndexNow
+        if: steps.changed.outputs.files != ''
+        run: python3 tools/indexnow.py ${{ steps.changed.outputs.files }}
