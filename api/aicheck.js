@@ -1,22 +1,37 @@
 // /api/aicheck  PresenceScanner: does an AI assistant actually recommend this
 // business? Added 6 Oct 2026.
 //
-// We ask Claude (with ONE live web search, localized to the business's town)
-// the question a customer would ask, e.g. "What are the best breakfast
-// restaurants in Nokomis, FL?". We do NOT tell it which business we're
-// checking, so the answer isn't biased. Then the CODE (not the AI) checks
-// whether the business's name appears in the list it gave.
+// ★★★ 19 DECEMBER 2026: THIS NOW ASKS CHATGPT, NOT CLAUDE. Michael's call, and
+// the reason is the only one that matters: "People search with ChatGPT." The
+// same Palmero question in the ChatGPT app named him first while the Claude
+// check did not, so the check was not reflecting what his customers see.
 //
-// Honest limits, stated in the report: answers vary from run to run and from
-// one AI to another. This is one AI, asked once, at one moment.
+// We ask OpenAI (with a live web search, localized to the business's town) the
+// question a customer would ask, e.g. "What are the best breakfast restaurants
+// in Nokomis, FL?". We do NOT tell it which business we're checking, so the
+// answer isn't biased. Then the CODE (not the AI) checks whether the
+// business's name appears in the list it gave.
 //
-// Cost: one web search ($10 per 1,000 per Anthropic's docs) plus the tokens
-// to read the results. Capped by the spending guard per visitor and per day.
+// ★★ HONEST LIMIT, AND IT MUST STAY IN THE REPORT: this is the OpenAI API, not
+// the ChatGPT app. It is CLOSE to what a customer sees and it is not identical.
+// The app can lean on a signed-in person's history and memory; the API gets a
+// clean ask with no history. So this is what a STRANGER sees, which is the
+// useful number, but never call it "what ChatGPT told your customer".
+// Answers also vary run to run. One AI, asked once, at one moment.
+//
+// Cost, measured off OpenAI's own price page 19 Dec 2026: $10 per 1,000 web
+// search calls, plus the search content billed at the model's token rate. On
+// gpt-6.2-sol ($2 in / $10 out per 1M) that is roughly 3 to 5 cents a scan.
+// On gpt-6.3-astra ($8 / $40) it is roughly four times that, which is why sol
+// is first. Capped by the spending guard per visitor and per day.
 
 import { isSiteDisabled, disabledResponse } from './_killswitch.js';
 import { spend, refused } from './_budget.js';
 
-const MODELS = ['claude-haiku-4-5-20251001', 'claude-sonnet-4-6']; // cheapest first; second only if the first can't search
+// Cheapest first. The second is tried only when the first cannot do this kind
+// of request at all, never on a busy or rate-limited error, which would just
+// cost a second call. Both are listed by OpenAI as supporting web_search.
+const MODELS = ['gpt-6.2-sol', 'gpt-6.3-astra'];
 const TIMEOUT_MS = 25000;
 
 const STATES = { AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming' };
@@ -85,19 +100,20 @@ async function ask(model, question, loc) {
   const controller = new AbortController();
   const t = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const r = await fetch('https://api.openai.com/v1/responses', {
       method: 'POST',
       signal: controller.signal,
-      headers: { 'Content-Type': 'application/json', 'x-api-key': process.env.ANTHROPIC_KEY, 'anthropic-version': '2023-06-01' },
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + process.env.OPENAI_KEY },
       body: JSON.stringify({
         model: model,
-        max_tokens: 500,
-        temperature: 0,
-        tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 1, user_location: loc }],
-        messages: [{ role: 'user', content:
+        // Without this the model may answer from memory and skip the search,
+        // which would make the whole check meaningless.
+        tool_choice: 'required',
+        tools: [{ type: 'web_search', user_location: loc }],
+        input:
           'A customer asks you: "' + question + '"\n' +
-          'Search the web once, then answer the way you normally would for a customer, recommending up to 5 specific local businesses, best first. ' +
-          'Keep it short. On the very last line, write NAMES: followed by the business names you recommended, in order, separated by | (for example: NAMES: Joe\'s Diner | Main Street Cafe). If you can\'t recommend any, write NAMES: none' }],
+          'Search the web, then answer the way you normally would for a customer, recommending up to 5 specific local businesses, best first. ' +
+          'Keep it short. On the very last line, write NAMES: followed by the business names you recommended, in order, separated by | (for example: NAMES: Joe\'s Diner | Main Street Cafe). If you can\'t recommend any, write NAMES: none',
       }),
     });
     const d = await r.json();
@@ -118,7 +134,7 @@ export default async function handler(req, res) {
   // would ask it). Kept short and must be a question; otherwise a plain one is used.
   const q = String(b.question || '').replace(/[^A-Za-z0-9 &'.,?\-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 200);
   if (bizName.length < 2 || phrase.length < 3 || city.length < 2) return res.status(400).json({ error: 'bad input' });
-  if (!process.env.ANTHROPIC_KEY) return res.status(500).json({ error: 'not configured' });
+  if (!process.env.OPENAI_KEY) return res.status(500).json({ error: 'not configured' });
 
   const ok = await spend(req, 'aicheck');
   if (!ok.ok) return refused(res, ok.message);
@@ -128,8 +144,12 @@ export default async function handler(req, res) {
   const loc = { type: 'approximate', city: parts[0], country: 'US', timezone: 'America/New_York' };
   if (STATES[st]) loc.region = STATES[st];
 
-  // The question must not name the business, or the check would be biased.
-  const named = norm(bizName) && (' ' + norm(q) + ' ').indexOf(' ' + norm(bizName) + ' ') !== -1;
+  // 19 Dec 2026: the guard that refused a question naming the business is GONE
+  // too, on Michael's call: "I don't think we should be so concerned about a
+  // user stacking the question." It protected less than it cost. The AI check
+  // feeds no score, it is a display box, so a loaded question misleads nobody
+  // but the person who typed it, on their own free scan. The report already
+  // prints the question that was asked, so a reader can see what was done.
   // 12 Dec 2026: this required the question to END with "?" and the client cut
   // it at 140 characters first, so a longer or non-interrogative question was
   // silently swapped for the generic one below and the report printed a
@@ -143,10 +163,10 @@ export default async function handler(req, res) {
   // not on the list, and scans 33 and 34 were run against the generic question
   // instead while the report told him it was the one he wrote. The same gate
   // was already loosened once on 12 December for the same class of failure.
-  // A real ask does not have to begin with an interrogative. The only check
-  // that matters is that the question does not name the business, which
-  // `named` does, and the sanitizer above already bounds length and characters.
-  const usedTyped = q.length >= 12 && !named;
+  // A real ask does not have to begin with an interrogative. The sanitizer
+  // above already bounds the length and the characters, so length is the only
+  // thing left to check.
+  const usedTyped = q.length >= 12;
   const question = usedTyped ? q : ('Can you recommend a good ' + phrase + ' in ' + city + '?');
 
   try {
@@ -161,8 +181,19 @@ export default async function handler(req, res) {
       if (!(out.d && out.d.error && out.d.error.type === 'invalid_request_error')) break;
     }
     if (!out || !out.ok) return res.status(502).json({ error: 'ai failed' });
-    const text = (out.d.content || []).filter(function (c) { return c.type === 'text'; }).map(function (c) { return c.text; }).join('');
-    const searched = (out.d.content || []).some(function (c) { return c.type === 'web_search_tool_result'; });
+    // OpenAI Responses API shape: `output` is an array of items. The answer is
+    // in the `message` item; a `web_search_call` item is the proof a search ran.
+    // The text item's type is read loosely on purpose: anything carrying a
+    // string `text` counts, so a rename of `output_text` does not break this
+    // silently and report "unreadable answer" to every visitor.
+    const items = Array.isArray(out.d.output) ? out.d.output : [];
+    const text = items
+      .filter(function (o) { return o && o.type === 'message'; })
+      .map(function (o) {
+        return (Array.isArray(o.content) ? o.content : [])
+          .map(function (c) { return c && typeof c.text === 'string' ? c.text : ''; }).join('');
+      }).join('');
+    const searched = items.some(function (o) { return o && o.type === 'web_search_call'; });
     const all = text.match(/NAMES:\s*([^\n]*)/gi);
     // No NAMES line (answer cut off, or format ignored): report nothing rather
     // than wrongly saying the AI recommended nobody.
