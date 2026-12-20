@@ -704,10 +704,17 @@ function mapsRankLine(m){
 function aiCheckLine(a){
   if (!a) return "";
   const ord = function(n){ return n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : n + "th"; };
-  const asked = "We asked an AI assistant once, just now (Claude, with one live web search): “" + a.question + "”";
-  if (a.named) return asked + " In that one answer it named this business.";
-  if (!a.count) return asked + " In that one answer it didn't name any specific business.";
-  return asked + " It didn't name this business. This time it named " + a.names.join(", ") + ".";
+  // 19 Dec 2026, two changes, both from Michael reading his own report.
+  // 1. It said "Claude". The check moved to OpenAI the same day and the line
+  //    did not, so every scan was stating something false. It names ChatGPT,
+  //    because that is what the owner recognises, and says API in the same
+  //    breath, because this is not the ChatGPT app and must never claim to be.
+  // 2. The verdict was buried at the end of a long sentence: "I cant see if
+  //    I'm named or not...it's not clear." The answer now comes first.
+  const asked = "We asked ChatGPT once, just now, through OpenAI's API with one live web search: “" + a.question + "”";
+  if (a.named) return "You were named. " + asked;
+  if (!a.count) return "Nobody was named, you included. " + asked;
+  return "You were not named. " + asked + " It named " + a.names.join(", ") + ".";
 }
 
 // THE QUESTION PICKER. Michael's idea, 11 December 2026, in his own words:
@@ -809,8 +816,10 @@ function AiQuestionMenu({ ai }) {
       {!left.length && !note && (
         <div style={{ fontSize: "0.85rem", color: "var(--t3)", marginTop: "8px" }}>
           That's all of them. Each answer above shows the exact question it came from. We
-          asked Claude with one live web search. Paste the same question into whichever
-          assistant your customers use and see whether you get the same names.
+          asked ChatGPT through OpenAI's API, with one live web search. That is close to
+          what a customer gets in the ChatGPT app and it is not identical, because the app
+          can lean on a signed-in person's own history. Paste the same question into
+          whichever assistant your customers use and see whether you get the same names.
         </div>
       )}
     </div>
