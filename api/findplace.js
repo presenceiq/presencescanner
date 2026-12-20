@@ -80,6 +80,16 @@ const SAB_FIELDS = [
   'places.internationalPhoneNumber', 'places.websiteUri', 'places.rating', 'places.userRatingCount',
   'places.regularOpeningHours', 'places.photos', 'places.businessStatus', 'places.types',
   'places.pureServiceAreaBusiness',
+  // 19 Dec 2026: the PRIMARY Google category, the single one the owner picked
+  // in their Google Business Profile, in Google's own words ("Pet Groomer").
+  // `types` above is the whole unordered list and does not say which one is
+  // primary. Verified against Google's own migration table the same day: this
+  // field is new-API-only and the legacy Place Details call below cannot
+  // return it or anything like it, so it is filled in only for hidden-address
+  // businesses. Added while working out why three members with complete
+  // profiles were not named by ChatGPT and the pages were ruled out as the
+  // cause.
+  'places.primaryTypeDisplayName',
 ].join(',');
 
 async function sabSearch(textQuery, apiKey) {
@@ -120,6 +130,7 @@ function shapeSab(p) {
     photoCount: Array.isArray(p.photos) ? p.photos.length : 0,
     businessStatus: p.businessStatus || null,
     types: Array.isArray(p.types) ? p.types : [],
+    category: (p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) || null,
     // Found by the hidden-address search. The Google Maps rank check can't see
     // these businesses, so the scanner skips that check for them.
     serviceArea: true,
@@ -166,6 +177,12 @@ function shape(placeId, d) {
     photoCount: d.photos?.length || 0,
     businessStatus: d.business_status || null,
     types: d.types || [],
+    // Always null on this path, on purpose. The legacy Place Details call has
+    // no primary-category field and no legacy counterpart to one: checked
+    // against Google's migration table on 19 Dec 2026. Null here means "we did
+    // not ask Google for it", NOT "this business has no category". Do not read
+    // a missing category on a normal-address business as a finding.
+    category: null,
   };
 }
 

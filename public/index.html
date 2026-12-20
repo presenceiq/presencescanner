@@ -2437,6 +2437,16 @@ function App(){
             gbpStatus:!results.gbp?"owner-says-none":(results.gbp.ownerSaysListed?"owner-says-listed":(results.gbp.userProvided?"owner-typed":"google")),
             listingUrl:(results.gbp&&results.gbp.listingUrl)?results.gbp.listingUrl:"",
             googleListing:(results.gbp&&results.gbp.placeId&&!results.gbp.userProvided)?("https://www.google.com/maps/place/?q=place_id:"+results.gbp.placeId):"",
+            // 19 Dec 2026: the Google category, so it lands in the `raw` column
+            // in D1 and every member scanned from now on can be compared at
+            // once without paying for a new lookup. gbpCategory is Google's
+            // PRIMARY category and is filled in only for hidden-address
+            // businesses: the older Google call used for everyone else has no
+            // such field at all. An empty gbpCategory therefore means "not
+            // asked for", never "this business has no category". gbpTypes is
+            // the full unordered list and comes back on both paths.
+            gbpCategory:(results.gbp&&results.gbp.category)||"",
+            gbpTypes:((results.gbp&&results.gbp.types)||[]).join(", "),
             builder:results.websiteBuilder||"",
             websiteScan:results.websiteUnreadable?(results.websiteScanReason||"could not reach site"):(results.websiteJsBuilt?("page built by code"+(results.websiteBuilder?" ("+results.websiteBuilder+")":"")+": words not readable without running it, likely the same for AI crawlers"):""),
             email:email||"",
