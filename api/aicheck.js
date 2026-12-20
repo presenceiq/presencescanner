@@ -136,8 +136,18 @@ export default async function handler(req, res) {
   // question nobody chose. Real asks are often statements: "I need somebody to
   // repaint my kitchen cabinets in Venice FL". The check that matters is that
   // the question does not name the business, which `named` already does.
-  const asks = /\?/.test(q) || /^(who|what|where|which|when|how|can|could|do|does|is|are|should|i need|i'm |im |looking for|i want|my |any )/i.test(q);
-  const question = (q.length >= 12 && asks && !named) ? q : ('Can you recommend a good ' + phrase + ' in ' + city + '?');
+  // 19 Dec 2026: the word-list gate that used to sit here is GONE. It required
+  // the question to contain a "?" or start with one of about twenty words, and
+  // it silently threw away anything else. Michael typed "help me find an agent
+  // that knows about palmero of nokomis home and townhome values", "help" was
+  // not on the list, and scans 33 and 34 were run against the generic question
+  // instead while the report told him it was the one he wrote. The same gate
+  // was already loosened once on 12 December for the same class of failure.
+  // A real ask does not have to begin with an interrogative. The only check
+  // that matters is that the question does not name the business, which
+  // `named` does, and the sanitizer above already bounds length and characters.
+  const usedTyped = q.length >= 12 && !named;
+  const question = usedTyped ? q : ('Can you recommend a good ' + phrase + ' in ' + city + '?');
 
   try {
     let out = null, used = null;
@@ -164,6 +174,10 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       question: question,
+      // True only when the question in this response is the one the caller
+      // sent. When it is false the caller MUST NOT tell the owner it used
+      // their wording: that is the second half of the 19 December bug.
+      usedTyped: usedTyped,
       searched: searched,
       model: used,
       named: idx !== -1,
