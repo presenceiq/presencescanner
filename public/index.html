@@ -736,6 +736,7 @@ function AiQuestionMenu({ ai }) {
   const [asked, setAsked] = useState([]);
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState("");
+  const [copied, setCopied] = useState("");
   const menu = (ai && ai.menu) || [];
   if (!menu.length || !ai.phrase || !ai.city || !ai.bizName) return null;
 
@@ -743,6 +744,28 @@ function AiQuestionMenu({ ai }) {
   asked.forEach(function (a) { done[a.q] = 1; });
   const left = menu.filter(function (q) { return !done[q]; });
 
+  // COPY, DO NOT RUN. 19 December 2026. These four questions used to be buttons
+  // that each spent a paid AI check. Measured that night: about 5.4 cents a
+  // call, so one visitor clicking all four spent roughly a quarter of Michael's
+  // money, and the site-wide cap of 150 allowed about $8 a day against a budget
+  // of roughly $100 a month for everything. They are now copy buttons. The owner
+  // pastes the question into ChatGPT themselves, which costs nothing and is more
+  // convincing than this report, because they watch their own name not come up
+  // in the real app instead of reading that it didn't.
+  const copy = function (q) {
+    setNote("");
+    var ok = function () { setCopied(q); setTimeout(function () { setCopied(""); }, 1800); };
+    var bad = function () { setNote("Your browser blocked the copy. Select the question and copy it by hand."); };
+    try {
+      var p = navigator.clipboard && navigator.clipboard.writeText(q);
+      if (p && p.then) { p.then(ok, bad); } else { bad(); }
+    } catch (e) { bad(); }
+  };
+
+  // KEPT ON PURPOSE, NOT WIRED UP. Nothing calls run() now that the questions
+  // are copy buttons. It is left intact so the working call is on hand if paid
+  // follow-up checks are ever wanted back. Wiring it to a button spends real
+  // money on every click: read the note above before you do.
   const run = function (q) {
     if (busy) return;
     setBusy(q); setNote("");
@@ -789,7 +812,11 @@ function AiQuestionMenu({ ai }) {
           ? "That's the question you wrote. Here are four more a customer with a different problem might ask. The names that come back change a lot with the wording, so it's worth trying a few."
           : ai.chosen
             ? "That's the one you picked. Here are the others. The names that come back change a lot with the wording, so it's worth trying a few."
-            : "That's the broad question, and it's the hardest one to show up for, because every business in town is a candidate for it. Here are four a customer with an actual problem might ask. Pick one and we'll run it."}
+            : "That's the broad question, and it's the hardest one to show up for, because every business in town is a candidate for it. Here are four a customer with an actual problem might ask."}
+      </div>
+      <div style={{ fontSize: "0.9rem", marginBottom: "8px", color: "var(--t2)" }}>
+        Tap one to copy it, then paste it into ChatGPT, Gemini or whichever assistant your
+        customers use, and see whether your name comes up.
       </div>
       {asked.map(function (a, i) {
         return (
@@ -802,26 +829,28 @@ function AiQuestionMenu({ ai }) {
         <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: asked.length ? "10px" : 0 }}>
           {left.map(function (q, i) {
             return (
-              <button key={i} type="button" onClick={function () { run(q); }} disabled={!!busy}
+              <button key={i} type="button" onClick={function () { copy(q); }}
                 style={{ textAlign: "left", background: "transparent", border: "1px solid var(--b1)", borderRadius: "8px",
                   padding: "10px 12px", color: "var(--t1)", font: "inherit", fontSize: "0.9rem", lineHeight: 1.45,
-                  cursor: busy ? "default" : "pointer", opacity: busy && busy !== q ? 0.5 : 1, minHeight: "44px" }}>
-                {busy === q ? "Asking…" : "“" + q + "”"}
+                  cursor: "pointer", minHeight: "44px", display: "flex", alignItems: "center",
+                  justifyContent: "space-between", gap: "10px", width: "100%" }}>
+                <span>{"\u201C" + q + "\u201D"}</span>
+                <span style={{ fontSize: "0.8rem", color: "var(--t2)", whiteSpace: "nowrap" }}>
+                  {copied === q ? "Copied" : "Copy"}
+                </span>
               </button>
             );
           })}
         </div>
       )}
       {note && <div style={{ fontSize: "0.85rem", color: "var(--t2)", marginTop: "8px" }}>{note}</div>}
-      {!left.length && !note && (
-        <div style={{ fontSize: "0.85rem", color: "var(--t3)", marginTop: "8px" }}>
-          That's all of them. Each answer above shows the exact question it came from. We
-          asked ChatGPT through OpenAI's API, with one live web search. That is close to
-          what a customer gets in the ChatGPT app and it is not identical, because the app
-          can lean on a signed-in person's own history. Paste the same question into
-          whichever assistant your customers use and see whether you get the same names.
-        </div>
-      )}
+      <div style={{ fontSize: "0.85rem", color: "var(--t3)", marginTop: "10px" }}>
+        The check above asked ChatGPT through OpenAI's API, with one live web search. That
+        is close to what a customer gets in the ChatGPT app and it is not identical, because
+        the app can lean on a signed-in person's own history. Asking these yourself is the
+        honest test. If your name doesn't come up in your own browser either, that is worth
+        knowing.
+      </div>
     </div>
   );
 }
