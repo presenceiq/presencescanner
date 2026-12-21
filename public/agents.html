@@ -146,6 +146,8 @@
     h1{font-size:1.66rem} h2{font-size:1.3rem} .eyebrow{margin-top:30px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important}}
+.refresh{margin-top:10px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:100px;border:1.5px solid var(--line);background:transparent;color:var(--med);cursor:pointer}
+.refresh:active{border-color:var(--cyan);color:var(--cyan)}
 </style>
 </head>
 <body>
@@ -157,6 +159,7 @@
 <h1>69 local trades, in your pocket</h1>
 
 <p class="sub">Search it, tap the number, call them. No account, no app store, nothing to sign up for. Put it on your home screen and it opens like an app.</p>
+    <button type="button" class="refresh" id="refreshBtn">Check for new trades</button>
 
 <div class="searchwrap">
   <label for="fsearch" style="position:absolute;left:-9999px">Search 69 local trades</label>
@@ -793,6 +796,19 @@ Pages here are written with AI from what each owner sent us. AI can make mistake
   }
   box.addEventListener('input',apply);
   apply();
+})();
+
+// 21 Dec 2026. An installed home screen app has no address bar and no pull to
+// refresh, so there is no way to make it go and get a newer copy. The query
+// string is an address the browser has never seen, so it cannot serve a stored
+// one. Date.now() rather than a counter so it is different every single tap.
+(function(){
+  var b=document.getElementById('refreshBtn');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    b.textContent='Checking...';
+    location.replace(location.pathname+'?r='+Date.now());
+  });
 })();
 </script>
 </body>
