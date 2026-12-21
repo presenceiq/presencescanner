@@ -4,6 +4,9 @@
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "^/venice$", "status": 301, "headers": { "Location": "/venice-fl" } },
+    { "src": "^/(recommend|wtr-mp|agents)$",
+      "headers": { "Cache-Control": "no-cache, must-revalidate" },
+      "continue": true },
     { "src": "/(.*)", "dest": "/public/$1" }
   ]
 }
