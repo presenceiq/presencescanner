@@ -394,18 +394,58 @@ function filter(){
 // one under House cleaning and one under Pressure washing, on purpose. Count
 // distinct member pages instead. Any business that earns a second trade card
 // from here on stays counted once.
-var BIZCOUNT=(function(){
+function countBiz(){
   var seen={},n=0;
   MEMBERS.forEach(function(m){
     if(m.svc||!m.u) return;
     if(!seen[m.u]){ seen[m.u]=1; n++; }
   });
   return n;
-})();
-clearBtn.textContent='Show all '+BIZCOUNT;
+}
+var BIZCOUNT=countBiz();
+// Everything that depends on the list goes through here, so the list can be
+// replaced underneath it and the screen catches up. filter() repaints with
+// whatever is in the search box, so a search in progress survives.
+function paint(){
+  BIZCOUNT=countBiz();
+  clearBtn.textContent='Show all '+BIZCOUNT;
+  filter();
+}
 clearBtn.addEventListener('click',function(){ q.value=''; q.blur(); filter(); window.scrollTo({top:0,behavior:'smooth'}); });
 q.addEventListener('input',filter);
-render(MEMBERS); countEl.textContent=BIZCOUNT+' businesses';
+paint();
+
+// 21 Dec 2026. Michael: "it's no good to anyone if it's stale! I close it and
+// does not help." He was right, and closing it was never going to help.
+//
+// The member list used to live only in this file. This file installs to a home
+// screen, and once iOS has installed it, it keeps that copy. His phone was
+// showing 63 members against 69, about a week behind, and there was nothing he
+// could press to fix it. The Cache-Control header added the same day stops a
+// NEW copy going stale. It cannot reach a copy already sitting on a phone.
+//
+// So the list is published separately now and fetched on every open. The copy
+// above stays put and is the fallback, which is what makes the app open
+// instantly and keep working with no signal. The fetch lands a moment later
+// and the screen corrects itself. A shell frozen since December still paints
+// today's list.
+//
+// no-store plus the timestamp because one of them alone has been known to be
+// ignored, and the whole point is that nothing in the chain is allowed to hand
+// back something it kept.
+(function(){
+  fetch('/recommend-data.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      // A truncated or half-written file must not wipe the list that is
+      // already on screen and working. 10 is a floor, not a comparison with
+      // the current count, because a member leaving is a legitimate drop.
+      if(!d||!Array.isArray(d)||d.length<10) return;
+      MEMBERS=d;
+      paint();
+    })
+    .catch(function(){});
+})();
 
 // 21 Dec 2026. An installed home screen app has no address bar and no pull to
 // refresh, so there is no way to make it go and get a newer copy. The query
