@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD4QS0XK2C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WD4QS0XK2C');
+  // Records a click on either Google Form, so a Facebook post or a page can
+  // finally be traced to somebody who actually went for it. The prefilled intake
+  // link carries the visitor's own business name and phone, so the address is
+  // deliberately NOT sent to Analytics. Added 9 November 2026.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('1FAIpQLSf1Yjv7mu') !== -1) gtag('event', 'website_form_click');
+    else if (h.indexOf('forms.gle/9yzjCMDn3gUoxBNf7') !== -1) gtag('event', 'intake_form_click', { prefilled: false });
+    else if (h.indexOf('1FAIpQLScDrXqdaAHVU5') !== -1) gtag('event', 'intake_form_click', { prefilled: true });
+  }, true);
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Local Trades for Agents, Venice to Punta Gorda | PresenceScanner</title>
+<meta name="description" content="69 local trades from Venice to Punta Gorda, searchable and free. Built by a local real estate agent. Add it to your phone home screen in two taps.">
+<link rel="canonical" href="https://www.presencescanner.ai/agents">
+<meta name="theme-color" content="#2b8eb0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Local Trades">
+<link rel="manifest" href="/agents.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="69 local trades, in your pocket">
+<meta property="og:description" content="69 local trades from Venice to Punta Gorda, searchable and free. Built by a local real estate agent. Add it to your phone home screen in two taps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.presencescanner.ai/agents">
+<meta property="og:image" content="https://www.presencescanner.ai/og-directory.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.presencescanner.ai/og-directory.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://www.presencescanner.ai/agents#page",
+   "url": "https://www.presencescanner.ai/agents",
+   "name": "69 local trades, in your pocket",
+   "description": "69 local trades from Venice to Punta Gorda, searchable and free. Built by a local real estate agent. Add it to your phone home screen in two taps.",
+   "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://www.presencescanner.ai#website",
+    "url": "https://www.presencescanner.ai",
+    "name": "PresenceScanner"
+   },
+   "about": {
+    "@type": "Thing",
+    "name": "Local home service businesses in Southwest Florida"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Real estate agents"
+   }
+  }
+ ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f7f8fa; --surface:#ffffff; --line:#e2e6ec;
+    --cyan:#2b8eb0; --purple:#6d28d9;
+    --ink:#1a202c; --med:#4a5568; --light:#718096;
+    --grad:linear-gradient(135deg,#2b8eb0,#6d28d9);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'DM Sans',system-ui,sans-serif;
+    font-weight:400; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  .wrap{max-width:760px; margin:0 auto;
+        padding-left:max(18px,env(safe-area-inset-left,0px));
+        padding-right:max(18px,env(safe-area-inset-right,0px))}
+  .topbar{height:6px; background:var(--grad)}
+  .eyebrow{font-size:1rem; color:var(--cyan); font-weight:600;
+           font-style:italic; margin:40px 0 14px; line-height:1.4}
+  h1{font-family:'Manrope',sans-serif; font-weight:700;
+     font-size:2.05rem; line-height:1.15; letter-spacing:-.01em; margin-bottom:16px}
+  .sub{font-size:1.14rem; color:var(--med); margin-bottom:24px}
+  h2{font-family:'Manrope',sans-serif; font-weight:700; font-size:1.5rem;
+     line-height:1.2; margin:40px 0 14px; letter-spacing:-.01em}
+  h3{font-family:'Manrope',sans-serif; font-weight:700; font-size:1.14rem; margin:22px 0 7px}
+  p{font-size:1.08rem; margin-bottom:16px}
+  strong,b{font-weight:600}
+  a{color:var(--cyan)}
+  hr.div{border:0; border-top:1px solid var(--line); margin:40px 0}
+
+  /* search */
+  .searchwrap{position:sticky; top:0; z-index:40; background:var(--bg);
+              padding:12px 0 10px; border-bottom:1px solid var(--line);
+              margin-bottom:18px}
+  #fsearch{width:100%; font:inherit; font-size:1.08rem; padding:14px 16px;
+           border:2px solid var(--line); border-radius:12px; background:var(--surface);
+           color:var(--ink); -webkit-appearance:none}
+  #fsearch:focus{outline:none; border-color:var(--cyan)}
+  .cnt{font-size:.92rem; color:var(--light); margin-top:8px}
+
+  /* tiles */
+  .tile{background:var(--surface); border:1px solid var(--line); border-radius:12px;
+        padding:14px 16px; margin-bottom:10px}
+  .tn{font-family:'Manrope',sans-serif; font-weight:700; font-size:1.08rem; line-height:1.25}
+  .tl{font-size:.92rem; color:var(--purple); font-weight:600; margin-top:2px}
+  .td{font-size:.95rem; color:var(--med); margin-top:8px}
+  .ta{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .tp,.tv{display:inline-block; text-decoration:none; font-weight:700;
+          font-family:'Manrope',sans-serif; font-size:1rem;
+          padding:11px 18px; border-radius:40px; min-height:44px; line-height:22px}
+  .tp{background:var(--grad); color:#fff}
+  .tp.nop{background:#eef1f5; color:var(--light); font-weight:600}
+  .tv{border:1.5px solid var(--line); color:var(--cyan); background:var(--surface)}
+  #nohits{display:none; padding:18px 4px; color:var(--med); font-size:1.05rem}
+
+  /* install card */
+  .inst{background:var(--surface); border:1px solid var(--line);
+        border-left:5px solid transparent; border-image:var(--grad) 1;
+        border-radius:0 14px 14px 0; padding:22px 20px 20px 24px; margin:28px 0}
+  .inst ol{margin:12px 0 0 20px}
+  .inst li{font-size:1.06rem; margin-bottom:9px; padding-left:4px}
+  .shareico{display:inline-block; width:15px; height:19px; vertical-align:-4px; margin:0 2px}
+  .note{font-size:.95rem; color:var(--light); margin-top:12px}
+
+  footer{margin-top:52px; padding:24px 0 36px; border-top:1px solid var(--line);
+         text-align:center; font-size:.92rem; color:var(--light)}
+  footer a{color:var(--cyan); text-decoration:none}
+  .brokerline{font-size:.95rem; color:var(--med); margin-top:14px; line-height:1.5}
+  @media (max-width:640px){
+    h1{font-size:1.66rem} h2{font-size:1.3rem} .eyebrow{margin-top:30px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="wrap">
+  <a href="https://www.presencescanner.ai" aria-label="PresenceScanner home" style="display:inline-block;margin:18px 0 0;line-height:0"><img src="https://www.presencescanner.ai/logo-presencescanner.png" alt="PresenceScanner" width="228" height="41" style="display:block;width:228px;max-width:62%;height:auto"></a>
+
+<div class="eyebrow">From one agent to another</div>
+<h1>69 local trades, in your pocket</h1>
+
+<p class="sub">Search it, tap the number, call them. No account, no app store, nothing to sign up for. Put it on your home screen and it opens like an app.</p>
+
+<div class="searchwrap">
+  <label for="fsearch" style="position:absolute;left:-9999px">Search 69 local trades</label>
+  <input id="fsearch" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="roof, panel, water heater, screen, septic...">
+  <div class="cnt" id="cnt"></div>
+</div>
+
+<div id="nohits">Nothing matched that. Try the trade rather than the problem, or a shorter word. <a href="https://www.presencescanner.ai/directory">The full directory</a> has a wider search.</div>
+
+<p>I'm a Florida real estate sales associate and I built this because I kept needing it. Inspection comes back, the clock starts, and you're scrolling three years of text messages trying to remember who did the lanai screen on Shamrock. <b>Everybody below asked to be listed, nobody pays, nobody is ranked, and I take no cut if you call any of them.</b> Nothing here is verified either, which is covered at the bottom.</p>
+
+<div id="list">
+<div class="tile">
+  <div class="tn">Code Blue Security</div>
+  <div class="tl">Armed Security &middot; Armed Security, Englewood</div>
+  <div class="ta"><a class="tp" href="tel:5166443243">516-644-3243</a><a class="tv" href="https://www.presencescanner.ai/venice/code-blue-security">Details</a></div>
+  <div class="td">Owner-operated armed security in Englewood, Venice, Sarasota, North Port and Port Charlotte, FL. Events, venues, residential, high-risk. License B1400</div>
+</div>
+<div class="tile">
+  <div class="tn">Elevation Automotive</div>
+  <div class="tl">Automotive Repair &middot; Auto Repair, Venice FL</div>
+  <div class="ta"><a class="tp" href="tel:9414676109">941-467-6109</a><a class="tv" href="https://www.presencescanner.ai/venice/elevation-automotive">Details</a></div>
+  <div class="td">Independent auto repair across Venice, North Port, Port Charlotte, Englewood and Arcadia. Gas, diesel, electric and hybrid, foreign and domestic.</div>
+</div>
+<div class="tile">
+  <div class="tn">K&amp;C Cabinet Refinishing</div>
+  <div class="tl">Cabinet Refinishing &middot; North Port FL</div>
+  <div class="ta"><a class="tp" href="tel:9413803911">941-380-3911</a><a class="tv" href="https://www.presencescanner.ai/venice/kc-cabinet-refinishing">Details</a></div>
+  <div class="td">Family-run cabinet refinishing and painting in North Port, Venice and Sarasota, FL. Kitchen and bath cabinets made new in any color, on wood, laminate</div>
+</div>
+<div class="tile">
+  <div class="tn">BKDziti LLC</div>
+  <div class="tl">Catering in Cape Coral &middot; Catering in Cape Coral, FL</div>
+  <div class="ta"><a class="tp" href="tel:2394205010">239-420-5010</a><a class="tv" href="https://www.presencescanner.ai/venice/bkdziti">Details</a></div>
+  <div class="td">Catering and prepared food, videography and editing, and software development from a one-person studio in Cape Coral, Florida, covering Lee County. 15</div>
+</div>
+<div class="tile">
+  <div class="tn">Tamiami Coffee Roasters</div>
+  <div class="tl">Coffee Roaster &middot; Port Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:9418768322">941-876-8322</a><a class="tv" href="https://www.presencescanner.ai/venice/tamiami-coffee-roasters">Details</a></div>
+  <div class="td">Specialty coffee roasted to order in Port Charlotte. Farm-direct Brazilian and Ugandan, Colombian Supremo and Colombian decaf. Retail bags and wholesa</div>
+</div>
+<div class="tile">
+  <div class="tn">Mhtec Facility Premium</div>
+  <div class="tl">Commercial Cleaning</div>
+  <div class="ta"><a class="tp" href="tel:9413508527">941-350-8527</a><a class="tv" href="https://www.presencescanner.ai/venice/mhtec-facility-premium">Details</a></div>
+  <div class="td">Commercial cleaning for clinics, hospitals, offices and banks across Sarasota, Nokomis, Venice, Englewood and North Port. Their own trained team, no s</div>
+</div>
+<div class="tile">
+  <div class="tn">DASI Innovations</div>
+  <div class="tl">Custom Closets &middot; Custom Closets Sarasota FL</div>
+  <div class="ta"><a class="tp" href="tel:9412630429">941-263-0429</a><a class="tv" href="https://www.presencescanner.ai/venice/dasi-innovations">Details</a></div>
+  <div class="td">Custom closets, pantries, wall units, laundry cabinets and garage storage across Venice, Sarasota, North Port and Manatee County. 15 years. Free consu</div>
+</div>
+<div class="tile">
+  <div class="tn">PB&amp;J Kustom Kreationz</div>
+  <div class="tl">Custom gifts</div>
+  <div class="ta"><a class="tp" href="tel:7573042760">757-304-2760</a><a class="tv" href="https://www.presencescanner.ai/venice/pbj-kustom-kreationz">Details</a></div>
+  <div class="td">Handmade custom gifts in North Port. Engraved tumblers and cutting boards, custom shirts, business embroidery, soaps and candles. Made to order, ships</div>
+</div>
+<div class="tile">
+  <div class="tn">MAK Services</div>
+  <div class="tl">Electric Equipment Repair &middot; Computer &amp; Equipment Repair</div>
+  <div class="ta"><a class="tp" href="tel:8172774657">817-277-4657</a><a class="tv" href="https://www.presencescanner.ai/venice/mak-services">Details</a></div>
+  <div class="td">TV, DVD, stereo, computer, laptop, lift chair, scooter, jukebox and pool equipment repair. Rotonda West, Venice to Punta Gorda. 40 years.</div>
+</div>
+<div class="tile">
+  <div class="tn">Burke Electric SWFL</div>
+  <div class="tl">Electrical &middot; Electrician</div>
+  <div class="ta"><a class="tp" href="tel:9412393658">941-239-3658</a><a class="tv" href="https://www.presencescanner.ai/venice/burke-electric">Details</a></div>
+  <div class="td">Electrician covering Port Charlotte, Punta Gorda, North Port, Englewood and Venice. Generator inlets, EV chargers, panel changes, pool and hot tub wir</div>
+</div>
+<div class="tile">
+  <div class="tn">VoltWave Electric</div>
+  <div class="tl">Electrician &middot; Licensed Electrician</div>
+  <div class="ta"><a class="tp" href="tel:2394671622">239-467-1622</a><a class="tv" href="https://www.presencescanner.ai/venice/voltwave-electric">Details</a></div>
+  <div class="td">Licensed electrical contractor in Southwest Florida. Panel upgrades, whole-house generators, surge protection, smart home automation, cameras and netw</div>
+</div>
+<div class="tile">
+  <div class="tn">Backroad Services</div>
+  <div class="tl">Epoxy Flooring &middot; Epoxy Flooring, North Port</div>
+  <div class="ta"><a class="tp" href="tel:9413670766">941-367-0766</a><a class="tv" href="https://www.presencescanner.ai/venice/backroad-services">Details</a></div>
+  <div class="td">Flake epoxy, metallic epoxy and cement overlays for garages, interiors and pool decks. North Port, Venice, Sarasota and Punta Gorda. 4 years in the tr</div>
+</div>
+<div class="tile">
+  <div class="tn">Englewood Fence LLC</div>
+  <div class="tl">Fencing &middot; Fences and Gates Venice</div>
+  <div class="ta"><a class="tp" href="tel:9412183356">941-218-3356</a><a class="tv" href="https://www.presencescanner.ai/venice/englewood-fence">Details</a></div>
+  <div class="td">Fence supply and installation, custom work, automated gate systems, dog runs and pool fences. Venice to Punta Gorda. 9 years, USA made materials, free</div>
+</div>
+<div class="tile">
+  <div class="tn">EM Garage Door Service</div>
+  <div class="tl">Garage Doors &middot; Cape Coral FL</div>
+  <div class="ta"><a class="tp" href="tel:2396100124">239-610-0124</a><a class="tv" href="https://www.presencescanner.ai/venice/em-garage-door">Details</a></div>
+  <div class="td">Mobile garage door repair in Cape Coral, Florida. Spring replacement from $469, cables, rollers, off-track doors, openers and safety sensors. 24/7 eme</div>
+</div>
+<div class="tile">
+  <div class="tn">Gutter Crafters</div>
+  <div class="tl">Gutters &middot; Seamless Gutters, North Port</div>
+  <div class="ta"><a class="tp" href="tel:9416009925">941-600-9925</a><a class="tv" href="https://www.presencescanner.ai/venice/gutter-crafters">Details</a></div>
+  <div class="td">Seamless gutter installation, repair and cleaning in North Port, Port Charlotte, Venice, Englewood and Sarasota, FL. Gutter guards, soffit and fascia </div>
+</div>
+<div class="tile">
+  <div class="tn">ProA70 Gutters</div>
+  <div class="tl">Gutters &middot; North Port and Port Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:9545011971">954-501-1971</a><a class="tv" href="https://www.presencescanner.ai/venice/proa70-gutters">Details</a></div>
+  <div class="td">Seamless aluminum gutters, leaf guards, soffit and fascia, plus gutter cleaning. North Port, Port Charlotte, Englewood, Sarasota and Punta Gorda.</div>
+</div>
+<div class="tile">
+  <div class="tn">Hair Artistry by Andrea</div>
+  <div class="tl">Hair Salon &middot; Port Charlotte FL</div>
+  <div class="ta"><a class="tp" href="tel:9413143737">941-314-3737</a><a class="tv" href="https://www.presencescanner.ai/venice/hair-artistry-by-andrea">Details</a></div>
+  <div class="td">Independent hair studio in Port Charlotte. Dimensional color, balayage, blonding, color correction and precision cuts. One client at a time, 25+ years</div>
+</div>
+<div class="tile">
+  <div class="tn">JCH Handyman And Rescreening</div>
+  <div class="tl">Handyman &middot; Port Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:9415852719">941-585-2719</a><a class="tv" href="https://www.presencescanner.ai/venice/jch-handyman-and-rescreening">Details</a></div>
+  <div class="td">Pool cage rescreening, single torn panels, screen doors, painting, pool deck flake coatings, flooring and drywall. Port Charlotte and North Port. 20 y</div>
+</div>
+<div class="tile">
+  <div class="tn">Venice FL Handyman</div>
+  <div class="tl">Handyman &middot; Home Repairs</div>
+  <div class="ta"><a class="tp" href="tel:9416629941">941-662-9941</a><a class="tv" href="https://www.presencescanner.ai/venice/venice-fl-handyman">Details</a></div>
+  <div class="td">Home repairs, painting, drywall, flooring, tiling and punch-list work in Venice, Nokomis, Sarasota and North Port, FL. 45 years in the trades, 18 in F</div>
+</div>
+<div class="tile">
+  <div class="tn">Buyers Choice Inspections</div>
+  <div class="tl">Home Inspection &middot; Home Inspector</div>
+  <div class="ta"><a class="tp" href="tel:9416628066">941-662-8066</a><a class="tv" href="https://www.presencescanner.ai/venice/buyers-choice-inspections">Details</a></div>
+  <div class="td">Home inspections, 4-point, wind mitigation and mold testing from Venice to Punta Gorda. Reports the same day. Open Monday to Sunday.</div>
+</div>
+<div class="tile">
+  <div class="tn">Lundstrom Home Inspections</div>
+  <div class="tl">Home Inspection &middot; North Port, FL</div>
+  <div class="ta"><a class="tp" href="tel:9419497730">941-949-7730</a><a class="tv" href="https://www.presencescanner.ai/venice/lundstrom-home-inspections">Details</a></div>
+  <div class="td">Scott Lundstrom brings 15 years in the building trades to home inspections in North Port, Venice, Sarasota, Port Charlotte and Englewood, FL. Same-day</div>
+</div>
+<div class="tile">
+  <div class="tn">Paradise Inspections LLC</div>
+  <div class="tl">Home Inspection &middot; Port Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:9412498120">941-249-8120</a><a class="tv" href="https://www.presencescanner.ai/venice/paradise-inspections">Details</a></div>
+  <div class="td">Home inspections across Southwest Florida, every one performed by the owner. New construction phase, 11-month warranty, 4-point, wind mitigation and m</div>
+</div>
+<div class="tile">
+  <div class="tn">Lemon &amp; Lavender Cleaning</div>
+  <div class="tl">House Cleaning &middot; Venice FL</div>
+  <div class="ta"><a class="tp" href="tel:4436944194">443-694-4194</a><a class="tv" href="https://www.presencescanner.ai/venice/lemon-lavender-cleaning">Details</a></div>
+  <div class="td">Family-owned house cleaning across Venice, Englewood, Nokomis, North Port, Rotonda and Sarasota. Deep cleans, Airbnb turnovers and move-outs. Supplies</div>
+</div>
+<div class="tile">
+  <div class="tn">Purple Daisy Cleaning LLC</div>
+  <div class="tl">House Cleaning</div>
+  <div class="ta"><a class="tp" href="tel:9412889633">941-288-9633</a><a class="tv" href="https://www.presencescanner.ai/venice/purple-daisy-cleaning">Details</a></div>
+  <div class="td">Maintenance cleaning, vacation rental turnovers and move in, move out cleans for homes and apartments. North Port, Venice to Punta Gorda. Eco-friendly</div>
+</div>
+<div class="tile">
+  <div class="tn">Top Priority Cleaning Service</div>
+  <div class="tl">House Cleaning &middot; Port Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:2392872249">239-287-2249</a><a class="tv" href="https://www.presencescanner.ai/venice/top-priority-cleaning">Details</a></div>
+  <div class="td">Family owned house cleaning in Port Charlotte, North Port, Englewood and Venice. Routine cleans, move-outs, Airbnb turnovers and post-construction cle</div>
+</div>
+<div class="tile">
+  <div class="tn">CMPCleaning Venice</div>
+  <div class="tl">House Cleaning Service &middot; House Cleaning</div>
+  <div class="ta"><a class="tp" href="tel:9416629941">941-662-9941</a><a class="tv" href="https://www.presencescanner.ai/venice/cmpcleaning-venice">Details</a></div>
+  <div class="td">Owner-operated house cleaning and VRBO/Airbnb turnovers in Venice, Nokomis and Osprey, FL. Deep cleans and move-in/move-out, same cleaner every visit.</div>
+</div>
+<div class="tile">
+  <div class="tn">Zephyr Air</div>
+  <div class="tl">HVAC &middot; HVAC in Venice &amp; North Port FL</div>
+  <div class="ta"><a class="tp" href="tel:9412028550">941-202-8550</a><a class="tv" href="https://www.presencescanner.ai/venice/zephyr-air">Details</a></div>
+  <div class="td">Owner-operated HVAC in Venice, North Port, Nokomis and Sarasota, FL. Repair, installation, maintenance agreements, duct work and thermostats. 11 years</div>
+</div>
+<div class="tile">
+  <div class="tn">Paradise Pup Sitting LLC</div>
+  <div class="tl">In-Home Dog Boarding &middot; North Port</div>
+  <div class="ta"><a class="tp" href="tel:7147684819">714-768-4819</a><a class="tv" href="https://www.presencescanner.ai/venice/paradise-pup-sitting">Details</a></div>
+  <div class="td">Crate free dog boarding in a North Port home. Three dogs at a time, a large fenced yard, feeding and medication. Venice, Sarasota and Charlotte County</div>
+</div>
+<div class="tile">
+  <div class="tn">Arcadia Computer</div>
+  <div class="tl">Inc. IT &middot; Inc. IT, DeSoto County</div>
+  <div class="ta"><a class="tp" href="tel:8634941003">863-494-1003</a><a class="tv" href="https://www.presencescanner.ai/venice/arcadia-computers">Details</a></div>
+  <div class="td">Business IT support across DeSoto and Charlotte County. Networks, cybersecurity, backups, Microsoft 365, cloud migration and residential computer help</div>
+</div>
+<div class="tile">
+  <div class="tn">Mortgages &amp; More</div>
+  <div class="tl">Katrina Moyer</div>
+  <div class="ta"><a class="tp" href="tel:8632967181">863-296-7181</a><a class="tv" href="https://www.presencescanner.ai/venice/mortgages-and-more">Details</a></div>
+  <div class="td">Katrina Moyer, licensed Florida mortgage broker. Purchases, refinancing, VA, FHA, USDA, reverse, non-QM and loans for self-employed borrowers and inve</div>
+</div>
+<div class="tile">
+  <div class="tn">Top Priority Lawns &amp; More</div>
+  <div class="tl">Lawn Care &middot; Port Charlotte FL</div>
+  <div class="ta"><a class="tp" href="tel:2392872249">239-287-2249</a><a class="tv" href="https://www.presencescanner.ai/venice/top-priority-lawns">Details</a></div>
+  <div class="td">Family owned lawn care in Port Charlotte, North Port, Englewood, Punta Gorda and Venice FL. Mowing, edging, weed control, cleanups, shrubs. 10 years.</div>
+</div>
+<div class="tile">
+  <div class="tn">Vibrant Lawn Care LLC</div>
+  <div class="tl">Lawn Care and Landscaping &middot; North Port</div>
+  <div class="ta"><a class="tp" href="tel:7409887452">740-988-7452</a><a class="tv" href="https://www.presencescanner.ai/venice/vibrant-lawn-care">Details</a></div>
+  <div class="td">Lawn maintenance, landscape bed cleanouts, planting, rock and sod in North Port, Venice, Englewood, Port Charlotte and Punta Gorda. Pressure washing t</div>
+</div>
+<div class="tile">
+  <div class="tn">Leo Namiot</div>
+  <div class="tl">LeoLends &middot; LeoLends, Florida Mortgage</div>
+  <div class="ta"><a class="tp" href="tel:9047121500">904-712-1500</a><a class="tv" href="https://www.presencescanner.ai/venice/leolends-mortgage">Details</a></div>
+  <div class="td">Leo Namiot is a mortgage loan officer with 23 years&#x27; experience serving all of Florida, from first-time homebuyers to investors. Purchases and refinan</div>
+</div>
+<div class="tile">
+  <div class="tn">Luxury Outdoor Lighting</div>
+  <div class="tl">Low Voltage Landscape Lighting &middot; Venice FL</div>
+  <div class="ta"><a class="tp" href="tel:9414126194">941-412-6194</a><a class="tv" href="https://www.presencescanner.ai/venice/luxury-outdoor-lighting">Details</a></div>
+  <div class="td">Custom low voltage LED landscape lighting across Venice, Sarasota and Southwest Florida. Palm and tree uplighting, pathways, repairs, and Christmas li</div>
+</div>
+<div class="tile">
+  <div class="tn">Mobile Home Contractors</div>
+  <div class="tl">Mobile Home Renovation &middot; Southwest Florida</div>
+  <div class="ta"><a class="tp" href="tel:2394587461">239-458-7461</a><a class="tv" href="https://www.presencescanner.ai/venice/mobile-home-contractors">Details</a></div>
+  <div class="td">Mobile and manufactured home renovations only. Lanai builds, aluminum roofovers, carports, subfloor repair, acrylic windows, siding, kitchen and bath </div>
+</div>
+<div class="tile">
+  <div class="tn">Fleet Force Mobile Service LLC</div>
+  <div class="tl">Mobile Mechanic &middot; North Port</div>
+  <div class="ta"><a class="tp" href="tel:9412679956">941-267-9956</a><a class="tv" href="https://www.presencescanner.ai/venice/fleet-force-mobile">Details</a></div>
+  <div class="td">Mobile mechanic in North Port covering Venice and Sarasota County. Repairs and maintenance at your house, your work or the roadside. Diagnostics to en</div>
+</div>
+<div class="tile">
+  <div class="tn">Root &amp; Bloom Co.</div>
+  <div class="tl">Native Plants &middot; Native Plants, North Port FL</div>
+  <div class="ta"><a class="tp" href="tel:8609488577">860-948-8577</a><a class="tv" href="https://www.presencescanner.ai/venice/root-and-bloom">Details</a></div>
+  <div class="td">A new North Port grower focused on Florida native plants and pollinator gardens. Garden advice now, with plant sales once state nursery registration i</div>
+</div>
+<div class="tile">
+  <div class="tn">MelloD Designs</div>
+  <div class="tl">North Fort Myers</div>
+  <div class="ta"><a class="tp" href="tel:2394717136">239-471-7136</a><a class="tv" href="https://www.presencescanner.ai/venice/mellod-designs">Details</a></div>
+  <div class="td">Video and podcast production for Southwest Florida businesses and nonprofits. A North Fort Myers studio with an LED video wall, plus websites, SEO and</div>
+</div>
+<div class="tile">
+  <div class="tn">Rainbow Financial Consulting</div>
+  <div class="tl">North Port FL</div>
+  <div class="ta"><a class="tp" href="tel:3527291835">352-729-1835</a><a class="tv" href="https://www.presencescanner.ai/venice/rainbow-financial-consulting">Details</a></div>
+  <div class="td">Cash flow and receivables consulting for small businesses in Sarasota and Charlotte County. Accounting, financial reports, chargebacks and debt collec</div>
+</div>
+<div class="tile">
+  <div class="tn">USA Concrete Services</div>
+  <div class="tl">North Port FL</div>
+  <div class="ta"><a class="tp" href="tel:9419791580">941-979-1580</a><a class="tv" href="https://www.presencescanner.ai/venice/usa-concrete-services">Details</a></div>
+  <div class="td">Concrete and masonry across Charlotte, Sarasota, DeSoto and Manatee Counties, FL. Driveways, patios, pool decks, slabs, block and stucco. 21 years.</div>
+</div>
+<div class="tile">
+  <div class="tn">Red Star Mobile Notary</div>
+  <div class="tl">Notary Services &middot; Sarasota &amp; Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:9296002961">929-600-2961</a><a class="tv" href="https://www.presencescanner.ai/venice/red-star-notary">Details</a></div>
+  <div class="td">Mobile notary serving Sarasota and Charlotte County. Closing signings, apostille, translations, immigration documents, wedding officiant. After hours </div>
+</div>
+<div class="tile">
+  <div class="tn">GOGO Painting</div>
+  <div class="tl">Painting &middot; North Port &amp; Venice FL</div>
+  <div class="ta"><a class="tp" href="tel:9413227745">941-322-7745</a><a class="tv" href="https://www.presencescanner.ai/venice/gogo-painting">Details</a></div>
+  <div class="td">Interior, exterior and cabinet painting plus pressure washing in North Port, Venice, Port Charlotte and Punta Gorda. 30 years. No money down until you</div>
+</div>
+<div class="tile">
+  <div class="tn">Legacy Paintworks</div>
+  <div class="tl">Painting &middot; Painter, Charlotte County</div>
+  <div class="ta"><a class="tp" href="tel:9415854404">941-585-4404</a><a class="tv" href="https://www.presencescanner.ai/venice/legacy-paintworks">Details</a></div>
+  <div class="td">Interior and exterior painting across Charlotte County, FL. Cabinets, drywall, trim, pressure washing and custom finishes. Free estimates, 10+ years.</div>
+</div>
+<div class="tile">
+  <div class="tn">Pristine Painting Company</div>
+  <div class="tl">Painting &middot; North Port Painter</div>
+  <div class="ta"><a class="tp" href="tel:9414268890">941-426-8890</a><a class="tv" href="https://www.presencescanner.ai/venice/pristine-painting">Details</a></div>
+  <div class="td">Interior and exterior painting in North Port, Port Charlotte, Venice and Englewood. 25 years in the trade. Power washing, doors, trim and tray ceiling</div>
+</div>
+<div class="tile">
+  <div class="tn">Izzy’s Dirty Dogs</div>
+  <div class="tl">Pet Services &middot; Dog Grooming North Port FL</div>
+  <div class="ta"><a class="tp" href="tel:9414418805">941-441-8805</a><a class="tv" href="https://www.presencescanner.ai/venice/izzys-dirty-dogs">Details</a></div>
+  <div class="td">Mobile dog grooming in North Port, Port Charlotte, Venice and Nokomis. Baths, haircuts, nail trims and breed standard cuts at your home. Eleven years </div>
+</div>
+<div class="tile">
+  <div class="tn">Jenny&#x27;s Paw House</div>
+  <div class="tl">Pet Sitting &middot; Pet Sitting Port Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:5165470746">516-547-0746</a><a class="tv" href="https://www.presencescanner.ai/venice/jennys-paw-house">Details</a></div>
+  <div class="td">Overnight house sitting in Port Charlotte and Punta Gorda, and she looks after the house too. 10 years. Elderly and anxious dogs, medication, photo up</div>
+</div>
+<div class="tile">
+  <div class="tn">LeBel Plumbing and Gas LLC</div>
+  <div class="tl">Plumbing &middot; Punta Gorda FL</div>
+  <div class="ta"><a class="tp" href="tel:9416772069">941-677-2069</a><a class="tv" href="https://www.presencescanner.ai/venice/lebel-plumbing">Details</a></div>
+  <div class="td">Plumbing and gas across Punta Gorda, Port Charlotte, Venice, Englewood, Fort Myers and Cape Coral. Repairs, water heaters, gas lines, new construction</div>
+</div>
+<div class="tile">
+  <div class="tn">Osorio Plumbing LLC</div>
+  <div class="tl">Plumbing &middot; Plumber in Sarasota FL</div>
+  <div class="ta"><a class="tp" href="tel:9413679012">941-367-9012</a><a class="tv" href="https://www.presencescanner.ai/venice/osorio-plumbing">Details</a></div>
+  <div class="td">Residential and commercial plumbing across Sarasota, Charlotte and Manatee Counties. Repairs, re-piping, drain cleaning, hydro-jetting, water heaters,</div>
+</div>
+<div class="tile">
+  <div class="tn">Blue Line Pool Patrol</div>
+  <div class="tl">Pool Service &middot; Punta Gorda</div>
+  <div class="ta"><a class="tp" href="tel:9416556667">941-655-6667</a><a class="tv" href="https://www.presencescanner.ai/venice/blue-line-pool-patrol">Details</a></div>
+  <div class="td">Retired law enforcement, family run pool service in Punta Gorda, Port Charlotte and North Port. Weekly cleaning, chemical balancing, green to blue rec</div>
+</div>
+<div class="tile">
+  <div class="tn">Ultramarine Pools</div>
+  <div class="tl">Pool Service &middot; Pool Service, Punta Gorda</div>
+  <div class="ta"><a class="tp" href="tel:9412020155">941-202-0155</a><a class="tv" href="https://www.presencescanner.ai/venice/ultramarine-pools">Details</a></div>
+  <div class="td">Pool service, cleaning and equipment repair across Punta Gorda, Port Charlotte, North Port, Venice and Sarasota, FL. 18 years in business, State Certi</div>
+</div>
+<div class="tile">
+  <div class="tn">Maverick&#x27;s Pressure Washing Pros</div>
+  <div class="tl">Pressure Washing &middot; Venice FL</div>
+  <div class="ta"><a class="tp" href="tel:9416626909">941-662-6909</a><a class="tv" href="https://www.presencescanner.ai/venice/mavericks-pressure-washing">Details</a></div>
+  <div class="td">Pressure washing, paver sealing, roof cleaning, gutters and windows from Venice to Palm Island. 10 years in the trade. Windows done inside and out.</div>
+</div>
+<div class="tile">
+  <div class="tn">Quality Pressure Washing</div>
+  <div class="tl">Pressure Washing &middot; Port Charlotte FL</div>
+  <div class="ta"><a class="tp" href="tel:2392724757">239-272-4757</a><a class="tv" href="https://www.presencescanner.ai/venice/quality-pressure-washing">Details</a></div>
+  <div class="td">Pressure washing in Port Charlotte, North Port, Englewood, Venice and across Southwest Florida. Siding, pool cages, lanais, driveways, paver sealing. </div>
+</div>
+<div class="tile">
+  <div class="tn">Stwan&#x27;s Pressure Washing</div>
+  <div class="tl">Pressure Washing &middot; North Port</div>
+  <div class="ta"><a class="tp" href="tel:9412768629">941-276-8629</a><a class="tv" href="https://www.presencescanner.ai/venice/stwans-pressure-washing">Details</a></div>
+  <div class="td">Exterior house washing, roof cleaning, driveways, fences, gutters, pool cages and decks. North Port, Venice, Port Charlotte and Southwest Florida.</div>
+</div>
+<div class="tile">
+  <div class="tn">Window Cleaning &amp; Pressure Washing By Rick</div>
+  <div class="tl">Pressure Washing</div>
+  <div class="ta"><a class="tp" href="tel:7329004723">732-900-4723</a><a class="tv" href="https://www.presencescanner.ai/venice/window-cleaning-by-rick">Details</a></div>
+  <div class="td">Pressure washing, window cleaning inside and out, and paver sealing. Port Charlotte, North Port, Venice and Southwest Florida. 14 years in the trade.</div>
+</div>
+<div class="tile">
+  <div class="tn">WKM Solutions Pressure Washing</div>
+  <div class="tl">Pressure Washing &middot; Port Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:9413001223">941-300-1223</a><a class="tv" href="https://www.presencescanner.ai/venice/wkm-solutions">Details</a></div>
+  <div class="td">Pressure washing, soft washing, paver sealing, lanai and pool cage cleaning and gutter work. Port Charlotte, Venice, North Port and Southwest Florida.</div>
+</div>
+<div class="tile">
+  <div class="tn">Kustomized Kurbing</div>
+  <div class="tl">Punta Gorda &amp; Venice</div>
+  <div class="ta"><a class="tp" href="tel:9416236192">941-623-6192</a><a class="tv" href="https://www.presencescanner.ai/venice/kustomized-kurbing">Details</a></div>
+  <div class="td">Decorative concrete curbing, stone, paver walkways, patios, retaining walls, palms and sod. Punta Gorda to South Sarasota. 20 years, one-year warranty</div>
+</div>
+<div class="tile">
+  <div class="tn">Putnam Realty Group</div>
+  <div class="tl">Real Estate &middot; Venice &amp; Nokomis FL</div>
+  <div class="ta"><a class="tp" href="tel:9416629941">941-662-9941</a><a class="tv" href="https://www.presencescanner.ai/venice/putnam-realty-group">Details</a></div>
+  <div class="td">Home selling in Venice, Nokomis, North Port and Sarasota County, FL. Full-service and flat-fee MLS options. 28 years in real estate, Florida licensed </div>
+</div>
+<div class="tile">
+  <div class="tn">Bay Dream Services LLC</div>
+  <div class="tl">Rescreening and Pressure Washing &middot; Sarasota</div>
+  <div class="ta"><a class="tp" href="tel:9414002708">941-400-2708</a><a class="tv" href="https://www.presencescanner.ai/venice/bay-dream-services">Details</a></div>
+  <div class="td">Rescreening, pool cage repairs, lanai and front entry enclosure builds, pressure washing, soft wash and gutters. Sarasota, Venice, North Port and Char</div>
+</div>
+<div class="tile">
+  <div class="tn">A&#x27;s Star Roofing</div>
+  <div class="tl">Roofing Contractor &middot; Venice &amp; Sarasota FL</div>
+  <div class="ta"><a class="tp" href="tel:9412348398">941-234-8398</a><a class="tv" href="https://www.presencescanner.ai/venice/as-star-roofing">Details</a></div>
+  <div class="td">A&#x27;s Star Roofing handles shingle, tile, metal and flat roofs across Venice, Nokomis, Englewood and Sarasota, FL. Repairs to full replacement, plus eme</div>
+</div>
+<div class="tile">
+  <div class="tn">Fixit Pros Windows &amp; Doors</div>
+  <div class="tl">Sarasota FL</div>
+  <div class="ta"><a class="tp" href="tel:9418822399">941-882-2399</a><a class="tv" href="https://www.presencescanner.ai/venice/fixit-pros">Details</a></div>
+  <div class="td">Window and door repair in Sarasota. Sliding doors, pocket doors, window balances, glass replacement, handles and locks. Same-day repair, free estimate</div>
+</div>
+<div class="tile">
+  <div class="tn">Honey Do Painting &amp; Handyman</div>
+  <div class="tl">Sarasota FL</div>
+  <div class="ta"><a class="tp" href="tel:9418754445">941-875-4445</a><a class="tv" href="https://www.presencescanner.ai/venice/honey-do-painting">Details</a></div>
+  <div class="td">Painting, drywall, pressure washing, masonry and handyman work across Sarasota and Charlotte County. Owner-operated by Dillon Cameron. Free estimates.</div>
+</div>
+<div class="tile">
+  <div class="tn">Breakwater Environmental</div>
+  <div class="tl">Septic Service &middot; Septic in North Port</div>
+  <div class="ta"><a class="tp" href="tel:9414165479">941-416-5479</a><a class="tv" href="https://www.presencescanner.ai/venice/breakwater-environmental">Details</a></div>
+  <div class="td">Septic pumpouts, tank and drainfield replacement, new construction installation and liftstation work. North Port, Venice, Port Charlotte and Southwest</div>
+</div>
+<div class="tile">
+  <div class="tn">Simple Books Bookkeeping</div>
+  <div class="tl">Simple Books Bookkeeping &middot; Sarasota FL</div>
+  <div class="ta"><span class="tp nop">no phone on file</span><a class="tv" href="https://www.presencescanner.ai/venice/simple-books-bookkeeping">Details</a></div>
+  <div class="td">QuickBooks-certified bookkeeping, payroll support and setup for small businesses in Sarasota, Venice, North Port and Tampa, FL. Handled remotely.</div>
+</div>
+<div class="tile">
+  <div class="tn">Cindy&#x27;s Travel Escapes</div>
+  <div class="tl">Travel Agent &middot; North Port FL</div>
+  <div class="ta"><a class="tp" href="tel:5083793320">508-379-3320</a><a class="tv" href="https://www.presencescanner.ai/venice/cindys-travel-escapes">Details</a></div>
+  <div class="td">Travel agent in North Port, Florida. Honeymoons, all-inclusives, cruises, Hawaii, Europe and Disney. Disney Authorized Vacation and Cruise Planner.</div>
+</div>
+<div class="tile">
+  <div class="tn">Aces Tree Service</div>
+  <div class="tl">Tree Service &middot; Tree Removal Port Charlotte</div>
+  <div class="ta"><a class="tp" href="tel:9412761351">941-276-1351</a><a class="tv" href="https://www.presencescanner.ai/venice/aces-tree-service">Details</a></div>
+  <div class="td">Tree trimming, removals, stump grinding and planting in North Port, Port Charlotte and Punta Gorda. Over 30 years. Free estimates, all debris hauled a</div>
+</div>
+<div class="tile">
+  <div class="tn">Experienced Tree Service</div>
+  <div class="tl">Tree Service &middot; Tree Removal Venice</div>
+  <div class="ta"><a class="tp" href="tel:9413200151">941-320-0151</a><a class="tv" href="https://www.presencescanner.ai/venice/experienced-tree-service">Details</a></div>
+  <div class="td">Crane-assisted tree removals, trimming, large stump grinding and emergency tree work from Venice to Punta Gorda and up into Pinellas and Hillsborough.</div>
+</div>
+<div class="tile">
+  <div class="tn">Mean Green Carpet Clean &amp; Tile</div>
+  <div class="tl">Venice FL</div>
+  <div class="ta"><a class="tp" href="tel:9418005168">941-800-5168</a><a class="tv" href="https://www.presencescanner.ai/venice/mean-green-carpet-clean">Details</a></div>
+  <div class="td">Non-toxic carpet, tile and grout, upholstery and area rug cleaning across Venice, Nokomis, Englewood and North Port. Green Seal certified, soap-free, </div>
+</div>
+<div class="tile">
+  <div class="tn">Plantation Shutters</div>
+  <div class="tl">Window Treatments &middot; Venice &amp; Sarasota FL</div>
+  <div class="ta"><a class="tp" href="tel:9412667563">941-266-7563</a><a class="tv" href="https://www.presencescanner.ai/venice/plantation-shutters">Details</a></div>
+  <div class="td">Plantation shutters, wood blinds and roller shades for Venice, Sarasota and Bradenton, FL. Owner Hector Aguilar, 36 years in window treatments. Free e</div>
+</div>
+<div class="tile">
+  <div class="tn">Window Team USA</div>
+  <div class="tl">Windows and Doors &middot; Impact Windows &amp; Doors</div>
+  <div class="ta"><a class="tp" href="tel:9413399554">941-339-9554</a><a class="tv" href="https://www.presencescanner.ai/venice/window-team-usa">Details</a></div>
+  <div class="td">Family-owned impact and non-impact windows and doors in Punta Gorda, Port Charlotte, North Port and Cape Coral, FL. Shutters, lanai enclosures and car</div>
+</div>
+</div>
+
+<hr class="div">
+
+<h2>Put it on your home screen</h2>
+<div class="inst" id="inst-ios">
+  <h3>On an iPhone or iPad</h3>
+  <p style="margin-bottom:0">Safari doesn't ask, so you have to tell it. Two taps:</p>
+  <ol>
+    <li>Tap the <b>Share</b> button, the square with the arrow pointing up<svg class="shareico" viewBox="0 0 24 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14"/><path d="M7 7l5-5 5 5"/><path d="M5 12H3v16h18V12h-2"/></svg>, at the bottom of the screen in Safari or the top right in some versions.</li>
+    <li>Scroll the list and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+  </ol>
+  <p class="note">It has to be Safari. Chrome on an iPhone can't add to the home screen.</p>
+</div>
+
+<div class="inst" id="inst-android">
+  <h3>On an Android phone</h3>
+  <p style="margin-bottom:0">Chrome may offer it by itself. If it doesn't:</p>
+  <ol>
+    <li>Tap the <b>three dots</b> at the top right.</li>
+    <li>Tap <b>Add to Home screen</b> or <b>Install app</b>, then confirm.</li>
+  </ol>
+</div>
+
+<div class="inst" id="inst-desktop">
+  <h3>On a computer</h3>
+  <p style="margin-bottom:0">Bookmark it, or in Chrome or Edge click the <b>install icon</b> in the address bar. The page is built for a phone, which is where you'll actually use it.</p>
+</div>
+
+<p>Once it's on your home screen it opens straight to the search with no browser bar in the way. It's a web page, not an app, so there's nothing to update and nothing collecting anything about you.</p>
+
+<h2>While you're here, two pages worth a bookmark</h2>
+<p><b>The one I built for exactly this situation.</b> <a href="https://www.presencescanner.ai/post-inspection-repairs">Post-inspection repair list</a> walks an inspection report section by section and names who handles each line. It also covers the licensing rules that decide who is allowed to do what, including a $5,000 exemption in Florida Statutes 489.103(17) written specifically for real estate licensees acting as the owner's agent, and the one year owner-builder sale presumption in 489.103(7) that can put a question mark on a closing.</p>
+
+<p><b>And the trade pages, if you want to sound like you know the subject.</b> <a href="https://www.presencescanner.ai/plumbers">Plumbers</a> covers pinhole leaks and why Florida bars any government from requiring a septic inspection at the point of sale. <a href="https://www.presencescanner.ai/water-heaters">Water heaters</a> has the hardness limit that voids a tankless warranty. <a href="https://www.presencescanner.ai/pool-cage-rescreening">Pool cage rescreening</a> has the screen grades and the Charlotte County permit position. <a href="https://www.presencescanner.ai/pool-service">Pool service</a> has Chapter 515 and the pool barrier rules. <a href="https://www.presencescanner.ai/house-painters">House painters</a> has the pre-1978 lead rule.</p>
+
+<h2>Pass it on</h2>
+<p>If it's useful, the whole thing is one line and a link. No referral code, nothing tracked back to you, and I'd rather it spread agent to agent than get advertised at anybody.</p>
+
+<p style="background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:1.05rem">69 local trades from Venice to Punta Gorda, searchable, free, built by a local agent. Put it on your home screen: presencescanner.ai/agents</p>
+
+<h2>What this is not</h2>
+<p>A listing here isn't an endorsement and it isn't a guarantee of anyone's credentials, insurance or work. Business details come from the owner, and no license number is looked up and no credential is verified by PresenceScanner. That's deliberate, and it means checking is yours to do. Florida licenses can be checked free at <a href="https://www.myfloridalicense.com" target="_blank" rel="noopener">myfloridalicense.com</a>, and it takes about a minute. On a transaction file, check it and keep the printout. Nothing on this page is legal, insurance or contract advice.</p>
+
+<footer>
+    PresenceScanner is a free beta tool by Putnam Enterprises LLC. Built by Michael Putnam.<br>
+    <a href="https://www.presencescanner.ai/get-found">Get Found in AI</a> &nbsp;&middot;&nbsp; <a href="https://www.presencescanner.ai/directory">Directory</a> &nbsp;&middot;&nbsp; <a href="https://www.presencescanner.ai/post-inspection-repairs">Post-Inspection Repairs</a>
+    <div class="brokerline">
+      Michael Putnam, Florida real estate sales associate, license SL3220671.<br>
+      <!-- BROKERAGE LINE STILL TO ADD. Michael has not supplied the brokerage's
+           registered name as it appears with the Commission, and the only brokerage
+           name anywhere on this site sits inside a customer's review, which is not a
+           source for it. Rule 61J2-10.025 wants the licensed name of the brokerage
+           firm adjacent to or immediately above or below the point of contact
+           information, which is this block, with the associate's name no larger than
+           the brokerage name. Add it as one line here, same size as the line above. -->
+      <a href="tel:9416629941">941-662-9941</a>
+    </div>
+    <br>
+    <b>Towns covered:</b> <a href="https://www.presencescanner.ai/venice-fl">Venice</a> &nbsp;&middot;&nbsp; <a href="https://www.presencescanner.ai/nokomis">Nokomis</a> &nbsp;&middot;&nbsp; <a href="https://www.presencescanner.ai/osprey">Osprey</a> &nbsp;&middot;&nbsp; <a href="https://www.presencescanner.ai/sarasota">Sarasota</a> &nbsp;&middot;&nbsp; <a href="https://www.presencescanner.ai/north-port">North Port</a> &nbsp;&middot;&nbsp; <a href="https://www.presencescanner.ai/englewood-home-services">Englewood</a> &nbsp;&middot;&nbsp; <a href="https://www.presencescanner.ai/port-charlotte-home-services">Port Charlotte</a>
+  </footer>
+</div>
+
+<script>
+/* Show only the instructions for the device in hand. Everything stays in the HTML
+   so a reader with no JavaScript, or a bot, still sees all three sets. */
+(function(){
+  var ua=navigator.userAgent||'';
+  var iOS=/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var android=/Android/.test(ua);
+  function hide(id){var el=document.getElementById(id); if(el) el.style.display='none';}
+  if(iOS){ hide('inst-android'); hide('inst-desktop'); }
+  else if(android){ hide('inst-ios'); hide('inst-desktop'); }
+  else { hide('inst-ios'); hide('inst-android'); }
+})();
+</script>
+
+<script>
+/* Search. The synonym map, the stopword list and the narrow-then-wide two pass
+   are taken verbatim from directory.html, where the audit tests them against 31
+   words a customer would really type. Do not rewrite this here. Fix it there and
+   copy it over, so the two searches never drift apart. */
+(function(){
+  var tiles=[].slice.call(document.querySelectorAll('.tile'));
+  var box=document.getElementById('fsearch');
+  var none=document.getElementById('nohits');
+  var cnt=document.getElementById('cnt');
+
+  var SYN={
+      plumber:'plumbing', plumbers:'plumbing', drain:'plumbing',
+      drains:'plumbing', leak:'plumbing', leaks:'plumbing', leaking:'plumbing',
+      toilet:'plumbing', toilets:'plumbing', clog:'plumbing', clogged:'plumbing',
+      faucet:'plumbing', repipe:'plumbing', sewer:'plumbing',
+      drainfield:'septic', leachfield:'septic', pumpout:'septic',
+      cesspool:'septic',
+      painter:'painting', painters:'painting', repaint:'painting',
+      cleaner:'cleaning', cleaners:'cleaning', maid:'cleaning', maids:'cleaning',
+      housekeeper:'cleaning', housekeeping:'cleaning', cleans:'cleaning', clean:'cleaning',
+      roofer:'roofing', roofers:'roofing', roof:'roofing',
+      electrical:'electrician', electricians:'electrician', wiring:'electrician',
+      breaker:'electrician', panel:'electrician', outlet:'electrician',
+      landscaper:'landscaping', landscapers:'landscaping',
+      mow:'lawn', mowing:'lawn', mower:'lawn', grass:'lawn', yard:'lawn',
+      ac:'hvac', conditioning:'hvac', conditioner:'hvac', aircon:'hvac', cooling:'hvac',
+      pools:'pool', trees:'tree', trimming:'tree', stump:'tree',
+      gutter:'gutters', fence:'fencing', fences:'fencing',
+      window:'windows', door:'doors',
+      inspector:'inspections', inspection:'inspections', inspect:'inspections',
+      mortgage:'mortgages', loan:'mortgages', lender:'mortgages', refinance:'mortgages',
+      groomer:'grooming', groom:'grooming',
+      driveway:'concrete', sidewalk:'concrete', slab:'concrete', patio:'concrete',
+      computer:'computers', laptop:'computers',
+      bookkeeper:'bookkeeping', accountant:'accounting', cpa:'accounting',
+      realtor:'real estate', closet:'closets', gift:'gifts'
+    };
+  var STOP={a:1,an:1,the:1,my:1,me:1,i:1,need:1,needed:1,looking:1,for:1,to:1,
+      in:1,near:1,around:1,any:1,anyone:1,someone:1,somebody:1,guy:1,guys:1,
+      person:1,people:1,good:1,best:1,cheap:1,local:1,and:1,or:1,of:1,who:1,
+      does:1,do:1,can:1,help:1,service:1,services:1,company:1,fix:1,fixed:1};
+
+
+  /* Added 20 December 2026 after testing this page on an iPhone viewport with the
+     words an agent types off an inspection report. "a/c" split into "a" and "c",
+     "a" is a stopword and "c" is a substring of almost every description, so the
+     search returned all 70. These map the short forms onto text that is really
+     on a tile. */
+  SYN.ac='hvac'; SYN.ad='hvac'; SYN.air='hvac'; SYN.aircon='hvac';
+  SYN.conditioner='hvac'; SYN.conditioning='hvac'; SYN.furnace='hvac';
+  SYN.roofer='roofing'; SYN.roofers='roofing'; SYN.shingle='roofing';
+  SYN.shingles='roofing'; SYN.reroof='roofing';
+  SYN.notary='notary'; SYN.inspector='inspection'; SYN.inspectors='inspection';
+  STOP.c=1; STOP.a=1;
+  SYN.sitter='sitting'; SYN.sitters='sitting'; SYN.petsitter='sitting';
+  SYN.boarder='boarding'; SYN.kennel='boarding'; SYN.walker='walking';
+
+  function hasWord(text,w){
+    /* For a word of 1 or 2 letters the synonym is tried FIRST. A raw substring
+       match on "ac" hits "Facility" and "Automotive" before it ever reaches the
+       HVAC tile, which is what testing on a phone turned up. */
+    var alt=SYN[w];
+    if(w.length<3 && alt) return text.indexOf(alt)>-1;
+    if(text.indexOf(w)>-1) return true;
+    return !!(alt && text.indexOf(alt)>-1);
+  }
+  /* Tokens an agent types that punctuation would otherwise destroy. "a/c" splits
+     into two one-letter words and matched nothing, so the page silently showed
+     all 70 as though the box were empty. Rewrite them before the split. */
+  var PHRASE=[[/\ba\s*[\/\-.]\s*c\b/g,'hvac'],[/\bh\s*\/\s*v\s*\/?\s*a\s*\/?\s*c\b/g,'hvac'],
+              [/\bair\s*cond\w*/g,'hvac'],[/\bhot\s*water\s*heater/g,'water heater'],
+              [/\bre[\s-]?screen\w*/g,'rescreening'],[/\bpressure[\s-]?wash\w*/g,'pressure washing']];
+  function queryWords(q){
+    PHRASE.forEach(function(p){ q=q.replace(p[0],p[1]); });
+    return q.split(/[^a-z0-9&]+/).filter(function(w){return w && !STOP[w];});
+  }
+  function headline(t){
+    var n=t.querySelector('.tn'), l=t.querySelector('.tl');
+    return ((n?n.textContent:'')+' '+(l?l.textContent:'')).toLowerCase();
+  }
+  function apply(){
+    var q=(box.value||'').trim().toLowerCase();
+    var words=queryWords(q);
+    var loose=false;
+    function pass(){
+      var strong=[], weak=[];
+      tiles.forEach(function(t){
+        if(!words.length){ strong.push(t); return; }
+        var head=headline(t), all=t.textContent.toLowerCase();
+        /* A word of 1 or 2 letters is only ever matched against the name and the
+           trade label. Matching "ac" against a description returned 28 businesses
+           including an auto shop. */
+        var headOnly=words.every(function(w){return w.length<3;});
+        var inHead = loose
+          ? hasWord(head, words[words.length-1])
+          : words.every(function(w){return hasWord(head,w);});
+        if(inHead){ strong.push(t); return; }
+        if(headOnly) return;
+        /* A description match must be LITERAL, with no synonym expansion.
+           directory.html learned the underlying lesson the hard way: reading
+           descriptions made "pest control" return lawn companies, because
+           "control" really is in "weed control" while "pest" only resolved
+           through the synonym map. There is no pest controller on this
+           directory, so nothing is the right answer to that search. Requiring
+           every word to appear literally keeps "water heater" and "lanai"
+           working, since those words are genuinely in the descriptions, and
+           drops anything that exists only as a synonym. */
+        /* The loose fallback matches the LAST word only, and it reads the
+           headline ONLY, never the description. directory.html says the same
+           thing in its own words. Letting one trailing word reach a description
+           is what returned a lawn company for "pest control": the narrow pass
+           found nothing, loose fired, and "control" matched "weed control". */
+        if(loose) return;
+        if(words.every(function(w){return all.indexOf(w)>-1;})) weak.push(t);
+      });
+      return strong.concat(weak);
+    }
+    var hits=pass();
+    if(!hits.length && words.length>1){ loose=true; hits=pass(); }
+    var on=new Set(hits);
+    tiles.forEach(function(t){ t.style.display = on.has(t) ? '' : 'none'; });
+    var list=document.getElementById('list');
+    hits.forEach(function(t){ list.appendChild(t); });
+    none.style.display = hits.length ? 'none' : 'block';
+    cnt.textContent = words.length
+      ? (hits.length===1 ? '1 match' : hits.length+' matches')
+      : tiles.length+' businesses, newest trades included';
+  }
+  box.addEventListener('input',apply);
+  apply();
+})();
+</script>
+</body>
+</html>
