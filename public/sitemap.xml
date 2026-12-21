@@ -478,6 +478,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://www.presencescanner.ai/water-heaters</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 <url>
     <loc>https://www.presencescanner.ai/pool-service</loc>
     <lastmod>2026-11-27</lastmod>
