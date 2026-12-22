@@ -81,6 +81,7 @@ footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);text-al
 footer a{color:var(--cyan);text-decoration:none}
 .refresh{margin-top:10px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:100px;border:1.5px solid var(--line);background:transparent;color:var(--med);cursor:pointer}
 .refresh:active{border-color:var(--cyan);color:var(--cyan)}
+.stamp{font-size:.76rem;color:var(--faint);margin-top:4px;min-height:14px}
 </style>
 </head>
 <body>
@@ -99,6 +100,7 @@ footer a{color:var(--cyan);text-decoration:none}
   <div class="searchbar">
     <input id="q" type="search" placeholder="Trade, town, or owner's name" aria-label="Search by trade, town, business name or owner's name" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off">
     <div class="countrow"><p class="count" id="count"></p><button type="button" id="clear" hidden>Show all</button></div>
+    <p class="stamp" id="stamp"></p>
   </div>
 
   <div class="list" id="list"></div>
@@ -433,19 +435,51 @@ paint();
 // no-store plus the timestamp because one of them alone has been known to be
 // ignored, and the whole point is that nothing in the chain is allowed to hand
 // back something it kept.
-(function(){
-  fetch('/recommend-data.json?t='+Date.now(),{cache:'no-store'})
+//
+// ★★★ 21 Dec 2026, AND THIS IS THE PART THAT WAS WRONG THE FIRST TIME.
+// Running this once on load is not enough and that is why Michael's phone
+// still showed the old list after all of the above. An iPhone FREEZES a home
+// screen app when you leave it and RESUMES it when you come back. A resume is
+// not a page load. Nothing on load runs again, so this never fired.
+//
+// So it also runs on pageshow, which covers a resume from the back/forward
+// cache, and on visibilitychange when the app becomes visible again, which
+// covers leaving it and returning. Every way back into the app now ends in a
+// fetch.
+//
+// The 20 second floor is only there so flicking in and out does not fire a
+// run of requests. It is short enough that coming back to the app a minute
+// later still gets a fresh list.
+var lastPull = 0;
+function pullList(){
+  var now = Date.now();
+  if(now - lastPull < 20000) return;
+  lastPull = now;
+  fetch('/recommend-data.json?t='+now,{cache:'no-store'})
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(d){
+      // Accepts both shapes. It used to be a bare array and a phone may still
+      // be holding one of those, so that keeps working rather than blanking.
+      var rows = d && (Array.isArray(d) ? d : d.members);
       // A truncated or half-written file must not wipe the list that is
       // already on screen and working. 10 is a floor, not a comparison with
       // the current count, because a member leaving is a legitimate drop.
-      if(!d||!Array.isArray(d)||d.length<10) return;
-      MEMBERS=d;
+      if(!rows || !Array.isArray(rows) || rows.length < 10) return;
+      MEMBERS = rows;
       paint();
+      // FHV's idea, 21 Dec: show which copy you are looking at rather than
+      // making somebody count members to work it out. If this line never
+      // appears, the fetch never ran, and that is the fault.
+      var st = document.getElementById('stamp');
+      if(st && d && d.updated){ st.textContent = 'List updated ' + d.updated; }
     })
     .catch(function(){});
-})();
+}
+pullList();
+window.addEventListener('pageshow', pullList);
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible') pullList();
+});
 
 // 21 Dec 2026. An installed home screen app has no address bar and no pull to
 // refresh, so there is no way to make it go and get a newer copy. The query
