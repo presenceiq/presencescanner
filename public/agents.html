@@ -159,7 +159,7 @@
 <h1>69 local trades, in your pocket</h1>
 
 <p class="sub">Search it, tap the number, call them. No account, no app store, nothing to sign up for. Put it on your home screen and it opens like an app.</p>
-    <button type="button" class="refresh" id="refreshBtn">Check for new trades</button>
+    <button type="button" class="refresh" id="refreshBtn">Reload the list</button>
 
 <div class="searchwrap">
   <label for="fsearch" style="position:absolute;left:-9999px">Search 69 local trades</label>
@@ -806,7 +806,7 @@ Pages here are written with AI from what each owner sent us. AI can make mistake
   var b=document.getElementById('refreshBtn');
   if(!b) return;
   b.addEventListener('click',function(){
-    b.textContent='Checking...';
+    b.textContent='Reloading...';
     location.replace(location.pathname+'?r='+Date.now());
   });
 })();

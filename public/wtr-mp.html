@@ -87,13 +87,14 @@ button.copy + button.copy{margin-top:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .refresh{margin-top:10px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:100px;border:1.5px solid var(--line);background:transparent;color:var(--med);cursor:pointer}
 .refresh:active{border-color:var(--cyan);color:var(--cyan)}
+.stamp{font-size:.76rem;color:#718096;margin-top:4px;min-height:14px}
 </style>
 
 <div class="wrap">
   <div class="head">
     <h1>Who To Recommend</h1>
     <p>Someone in a group asks for a trade. Find it, tap Copy, paste the comment.</p>
-    <button type="button" class="refresh" id="refreshBtn">Check for new members</button>
+    <button type="button" class="refresh" id="refreshBtn">Reload the list</button>
   </div>
 
   <div class="searchbar">
@@ -102,6 +103,7 @@ button.copy + button.copy{margin-top:8px}
       <p class="count" id="count"></p>
       <button type="button" id="clear" hidden>Show all</button>
     </div>
+  <p class="stamp" id="stamp"></p>
   </div>
 
   <div class="list" id="list"></div>
@@ -121,7 +123,7 @@ button.copy + button.copy{margin-top:8px}
 </div>
 
 <script>
-const MEMBERS = [
+var MEMBERS = [
     {t:"House cleaning, all related members",note:"Every member in this trade in one comment, so the person who asked does the choosing. CMPCleaning is in the list and flagged as yours.",n:"4 members, one comment",a:"Venice to Punta Gorda",offer:true,u:"https://www.presencescanner.ai/directory",k:"clean cleaner cleaners cleaning house cleaning housecleaning maid maids housekeeper housekeeping deep clean move out move in moveout movein airbnb vrbo turnover turnovers vacation rental rental construction builders post construction weekly biweekly monthly",c:"4 cleaners around here, so rather than pick one for you, here they all are.\n\nLemon & Lavender Cleaning. Family run. Deep cleans, Airbnb turnovers, move ins and move outs. Venice, Englewood, Nokomis and North Port.\n\nTop Priority Cleaning Service. Family owned since 2007, and she walks the house with you before she quotes. Routine cleans, move ins and outs, Airbnb changeovers and after the builders. Port Charlotte, North Port, Englewood, Rotonda, Venice and Punta Gorda.\n\nPurple Daisy Cleaning LLC. Maintenance cleaning, vacation rental turnovers, move in and move out, houses and apartments. Eco-friendly products. North Port, Venice, Englewood, Port Charlotte, Punta Gorda, Rotonda and Wellen Park.\n\nCMPCleaning Venice. That one is mine, so weigh it how you like. House cleaning and vacation rental turnovers. Venice, Nokomis and Osprey."},
  {t:"Home inspections, all related members",note:"Every member in this trade in one comment, so the person who asked does the choosing.",n:"3 members, one comment",a:"Venice to Punta Gorda",offer:true,u:"https://www.presencescanner.ai/directory",k:"home inspection inspections inspector inspectors house inspection buyer inspection pre purchase prepurchase 4 point four point wind mitigation windmit mold mould roof inspection thermal infrared radon new construction phase pre drywall 11 month builder warranty pool inspection wdo termite wood destroying organism",c:"3 home inspectors, so take your pick.\n\nBuyers Choice Inspections. Full inspections, 4-point, wind mitigation and mold testing, report out the same day, and he works seven days. Venice through to Punta Gorda.\n\nParadise Inspections LLC. Every inspection done by the owner himself. New construction at pre-pour, pre-drywall and final walkthrough, the 11-month builder warranty one most people forget, plus 4-point, wind mitigation and pool. License HI16998. Venice through to Punta Gorda.\n\nLundstrom Home Inspections. Fifteen years in the trades before he started inspecting. 4-point, wind mitigation, thermal imaging, mold, water and radon. North Port, Venice, Sarasota and Port Charlotte."},
  {t:"Windows, doors and shutters, all related members",note:"Every member in this trade in one comment, so the person who asked does the choosing.",n:"4 members, one comment",a:"Venice to Punta Gorda",offer:true,u:"https://www.presencescanner.ai/directory",k:"window windows door doors slider sliding glass impact hurricane window replacement new windows window repair door repair pocket door balance handle lock stuck shutter shutters plantation blinds shades window treatment accordion roll down storm panel lanai carport acrylic mobile home",c:"Depends what you mean by windows, so here is the whole lot. 4 of them.\n\nWindow Team USA. New windows and doors. Family owned. Impact and non impact, Bahama, accordion and roll down shutters, storm panels, lanai enclosures and carports. Punta Gorda, Port Charlotte, North Port and Cape Coral.\n\nFixit Pros Windows & Doors. Repairing what you already have. Sliding doors, pocket doors, window balances, glass, handles and locks. They repair rather than replace, often same day, and estimates are free. Sarasota and around.\n\nPlantation Shutters. Shutters and blinds on the inside. Interior plantation shutters, wood blinds and roller shades, and the owner measures and fits them himself. Thirty six years at it. Venice, Sarasota and Bradenton.\n\nMobile Home Contractors. Mobile and manufactured homes only. Acrylic windows, lanai builds and remodels, aluminum roofovers, carports and subfloor repair. Port Charlotte, Punta Gorda, Arcadia and Fort Myers."},
@@ -233,7 +235,20 @@ const countEl = document.getElementById('count');
 // numerals, not words, and numWord() was quietly breaking it in every post card.
 // {R} and {RW} are the review count. That one is a constant, because this page has
 // no way to see the reviews page. Change REVIEWOWNERS and every card follows.
-const MEMBERCOUNT = MEMBERS.filter(function(m){ return !m.offer; }).length;
+// 21 Dec 2026. Was a const counting CARDS, which read 70 against 69 real
+// businesses because CMPCleaning Venice carries two, one under house cleaning
+// and one under pressure washing, on purpose. Counts distinct member pages
+// now, same as the members' app. And it is a function because the list is
+// fetched after load and this has to be worked out again when it lands.
+function countMembers(){
+  var seen = {}, n = 0;
+  MEMBERS.forEach(function(m){
+    if(m.offer || !m.u) return;
+    if(!seen[m.u]){ seen[m.u] = 1; n++; }
+  });
+  return n;
+}
+var MEMBERCOUNT = countMembers();
 const REVIEWOWNERS = 10;
 function numWord(n){
   var ones = ['zero','one','two','three','four','five','six','seven','eight','nine','ten',
@@ -469,10 +484,18 @@ function filter(){
 }
 
 const clearBtn = document.getElementById('clear');
-const memberCount = MEMBERCOUNT;
-const allLabel = memberCount + ' members, plus your own offers and posts';
+// 21 Dec 2026. These two were consts worked out once at load, which is part of
+// why this app could not be corrected after it opened. Everything that depends
+// on the list now runs through paint().
+var allLabel = '';
 
-clearBtn.textContent = 'Show all ' + memberCount;
+function paint(){
+  MEMBERCOUNT = countMembers();
+  allLabel = MEMBERCOUNT + ' members, plus your own offers and posts';
+  clearBtn.textContent = 'Show all ' + MEMBERCOUNT;
+  filter();
+}
+
 clearBtn.addEventListener('click', function(){
   q.value = '';
   q.blur();
@@ -481,8 +504,43 @@ clearBtn.addEventListener('click', function(){
 });
 
 q.addEventListener('input', filter);
-render(MEMBERS);
-countEl.textContent = allLabel;
+paint();
+
+// ★★★ 21 Dec 2026. Same fix as the members' app, and the reason it is here is
+// that this is the one Michael actually uses. It was skipped this morning on
+// the grounds that it was one user on one phone, and that one user spent the
+// day looking at a list that said 63 while the site said 69.
+//
+// An iPhone FREEZES a home screen app when you leave it and RESUMES it when
+// you come back, and a resume is not a page load, so anything that only runs
+// on load never runs again. Hence pageshow and visibilitychange as well.
+// Every way back into the app ends in a fetch.
+//
+// The 20 second floor only stops flicking in and out firing a burst.
+var lastPull = 0;
+function pullList(){
+  var now = Date.now();
+  if(now - lastPull < 20000) return;
+  lastPull = now;
+  fetch('/wtr-data.json?t='+now,{cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      var rows = d && (Array.isArray(d) ? d : d.members);
+      // A truncated or half written file must not wipe a list that is already
+      // on screen and working.
+      if(!rows || !Array.isArray(rows) || rows.length < 10) return;
+      MEMBERS = rows;
+      paint();
+      var st = document.getElementById('stamp');
+      if(st && d && d.updated){ st.textContent = 'List updated ' + d.updated; }
+    })
+    .catch(function(){});
+}
+pullList();
+window.addEventListener('pageshow', pullList);
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible') pullList();
+});
 
 // 21 Dec 2026. An installed home screen app has no address bar and no pull to
 // refresh, so there is no way to make it go and get a newer copy. The query
@@ -492,7 +550,7 @@ countEl.textContent = allLabel;
   var b=document.getElementById('refreshBtn');
   if(!b) return;
   b.addEventListener('click',function(){
-    b.textContent='Checking...';
+    b.textContent='Reloading...';
     location.replace(location.pathname+'?r='+Date.now());
   });
 })();

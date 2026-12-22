@@ -89,7 +89,7 @@ footer a{color:var(--cyan);text-decoration:none}
   <div class="head">
     <h1>Who to recommend</h1>
     <p>Someone in a local group asks for a trade. Find it, tap Copy, paste the comment.</p>
-    <button type="button" class="refresh" id="refreshBtn">Check for new members</button>
+    <button type="button" class="refresh" id="refreshBtn">Reload the list</button>
   </div>
 
   <div class="tip">
@@ -489,7 +489,7 @@ document.addEventListener('visibilitychange', function(){
   var b=document.getElementById('refreshBtn');
   if(!b) return;
   b.addEventListener('click',function(){
-    b.textContent='Checking...';
+    b.textContent='Reloading...';
     location.replace(location.pathname+'?r='+Date.now());
   });
 })();
