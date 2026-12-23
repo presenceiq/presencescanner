@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WD4QS0XK2C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WD4QS0XK2C');
+  // Records a click on either Google Form, so a Facebook post or a page can
+  // finally be traced to somebody who actually went for it. The prefilled intake
+  // link carries the visitor's own business name and phone, so the address is
+  // deliberately NOT sent to Analytics. Added 9 November 2026.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('1FAIpQLSf1Yjv7mu') !== -1) gtag('event', 'website_form_click');
+    else if (h.indexOf('forms.gle/9yzjCMDn3gUoxBNf7') !== -1) gtag('event', 'intake_form_click', { prefilled: false });
+    else if (h.indexOf('1FAIpQLScDrXqdaAHVU5') !== -1) gtag('event', 'intake_form_click', { prefilled: true });
+  }, true);
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Who Owns Your Website If You Pay Monthly? | PresenceScanner</title>
+<meta name="description" content="Monthly website plans cost $300 a year and cross over a one-time build around month 13. The bigger question is whose name sits on your web address.">
+<link rel="canonical" href="https://www.presencescanner.ai/who-owns-your-website">
+<meta property="og:title" content="Who Owns Your Website If You Pay Monthly? | PresenceScanner">
+<meta property="og:description" content="Monthly website plans cost $300 a year and cross over a one-time build around month 13. The bigger question is whose name sits on your web address.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://www.presencescanner.ai/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://www.presencescanner.ai/who-owns-your-website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.presencescanner.ai/og-default.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f8fa;--surface:#fff;--line:#e2e6ec;--cyan:#2b8eb0;--purple:#6d28d9;--ink:#1a202c;--med:#4a5568;--light:#718096;--grad:linear-gradient(135deg,#2b8eb0,#6d28d9);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  .topbar{height:6px;background:var(--grad)}
+  .crumb{font-size:.95rem;color:var(--light);margin:26px 0 0}
+  .crumb a{color:var(--cyan);text-decoration:none}
+  h1{font-family:'Manrope',sans-serif;font-weight:800;font-size:2.15rem;line-height:1.16;color:var(--ink);margin:26px 0 12px;letter-spacing:-.01em;}
+  .standfirst{font-size:1.2rem;color:var(--med);margin-bottom:10px;}
+  .byline{font-size:.95rem;color:var(--light);margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+  h2{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.35rem;color:var(--ink);margin:38px 0 12px;}
+  h3{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.08rem;color:var(--ink);margin:26px 0 6px;}
+  p{font-size:1.09rem;color:var(--ink);margin-bottom:17px}
+  ul{margin:0 0 18px 22px}
+  li{font-size:1.09rem;margin-bottom:9px}
+  .keypoint{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;padding:22px 24px;margin:26px 0;}
+  .keypoint p{margin-bottom:0;font-size:1.12rem;font-weight:500;}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:30px 0;}
+  .card p:last-child{margin-bottom:0}
+  .faq-q{font-weight:600;color:var(--ink);margin-bottom:4px}
+  .ps-strip{background:linear-gradient(90deg,rgba(43,142,176,.06),rgba(109,40,217,.04));border:1px solid var(--line);border-radius:16px;padding:26px;margin:34px 0 10px;text-align:center;}
+  .ps-strip .h{font-family:'Manrope',sans-serif;font-weight:700;font-size:1.15rem;color:var(--ink);margin-bottom:6px;}
+  .ps-strip .s{font-size:1rem;color:var(--med);margin-bottom:16px;}
+  .ps-strip a.ps-btn{display:inline-block;background:var(--grad);color:#fff;font-family:'Manrope',sans-serif;font-weight:700;font-size:1.02rem;text-decoration:none;padding:13px 26px;border-radius:60px;}
+  .sources{font-size:.95rem;color:var(--light);}
+  .sources li{font-size:.95rem;margin-bottom:6px}
+  footer{margin-top:26px;padding:24px 0 40px;border-top:1px solid var(--line);text-align:center;font-size:.9rem;color:var(--light);}
+  footer a{color:var(--cyan);text-decoration:none}
+  @media (max-width:640px){h1{font-size:1.72rem}.card{padding:22px 20px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Who owns your website if you pay monthly for it?",
+  "description": "Monthly website plans cost $300 a year and cross over a one-time build around month 13. The bigger question is whose name sits on your web address.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.presencescanner.ai/who-owns-your-website"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Michael Putnam"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "PresenceScanner",
+    "url": "https://www.presencescanner.ai",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.presencescanner.ai/logo-presencescanner.png"
+    }
+  },
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Domain name ownership"
+    },
+    {
+      "@type": "Thing",
+      "name": "Small business website cost"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I find out who registered my domain if the lookup is redacted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call the registrar the lookup names and ask them to confirm who's on the account. If you can log into that registrar yourself and see the domain sitting there, that's a good sign. If nobody will tell you and you've got no login, assume it isn't in your name until somebody proves otherwise."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I move my website if I already pay monthly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually, but what moves isn't always what you'd expect. The design might belong to the company, and it might be built on a platform you can't export from. The web address can move if you're the registrant. Check your contract and run the lookup before you assume either way."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is $25 a month a bad deal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It's a deal with a different shape. Costs less at the start, more over time, and it trades ownership for convenience. Whether that's right depends on how long you plan to be in business and how much you want to think about it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a web address cost on its own?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A typical dot com runs ten to fifteen dollars a year, paid to a registrar. That's separate from building the site and separate from hosting it. It's also the piece worth keeping in your own name whatever else you decide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I even need a website if I've got a Facebook page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They do different jobs. Facebook's good for people who already follow you. A website is what a search engine, and now an AI assistant, can read and quote when somebody asks who does your kind of work in your town. There's more on that on the websites page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should a one-page website take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mine take a few days, because the writing is the slow part and it gets done one business at a time. Volume shops advertise 24 hours, which is doable when the pages come off a template."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Directory",
+      "item": "https://www.presencescanner.ai/directory"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Websites",
+      "item": "https://www.presencescanner.ai/websites"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Who owns your website",
+      "item": "https://www.presencescanner.ai/who-owns-your-website"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="wrap">
+  <a href="https://www.presencescanner.ai" aria-label="PresenceScanner home" style="display:inline-block;margin:20px 0 0;line-height:0"><img src="https://www.presencescanner.ai/logo-presencescanner.png" alt="PresenceScanner" width="228" height="41" style="display:block;width:228px;max-width:62%;height:auto"></a>
+    <p class="crumb"><a href="https://www.presencescanner.ai/directory">Directory</a> &rsaquo; <a href="https://www.presencescanner.ai/websites">Websites</a> &rsaquo; Who owns your website</p>
+
+  <h1>Who owns your website if you pay monthly for it?</h1>
+  <p class="standfirst">Monthly website deals are everywhere right now. Nothing down, twenty-five dollars a month, hosting and support thrown in. Twenty-five a month is $300 a year, and two questions decide whether you're buying something or renting it.</p>
+  <p class="byline">Written by Michael Putnam, who runs local businesses in Southwest Florida.</p>
+
+  <div class="keypoint">
+    <p>Twenty-five a month is $300 a year. Around month 13 you've paid more in rent than buying outright would have cost. That's the smaller half of it. The bigger half is whose name sits on your web address, because whoever's listed there controls it, and most owners have never looked. You can check yours for free in about two minutes, with a lookup tool ICANN runs.</p>
+  </div>
+
+  <h2>Two ways to pay for a website</h2>
+  <p>There are only two, whatever the ad says.</p>
+  <p><strong>Pay once and own it.</strong> Somebody builds the site, you pay them, and the web address and the hosting account are in your name. Fall out with the builder and you keep the website. They go under, you keep the website. Changes later cost money, because somebody's working.</p>
+  <p><strong>Pay monthly and rent it.</strong> Little or nothing up front. The monthly fee covers the build, the hosting, and usually updates and support. While you're paying, somebody else minds the whole thing for you. Stop paying and the site comes down.</p>
+  <p>Both are real offers. Both have customers who are right to take them. You just want to know which one you signed.</p>
+
+  <h2>The math</h2>
+  <p>Say $25 a month against a one-time build at $299, plus about $11 a year to keep the web address registered.</p>
+<figure style="margin:26px 0;padding:0">
+<svg viewBox="0 0 720 360" width="100%" height="auto" role="img" xmlns="http://www.w3.org/2000/svg"
+     aria-label="Line chart comparing total cost over five years. Renting at twenty-five dollars a month climbs in a straight line from zero to fifteen hundred dollars. Buying once starts at two hundred and ninety-nine dollars and stays almost flat, reaching three hundred and fifty-four dollars after five years. The two lines cross at about month thirteen.">
+  <rect x="0" y="0" width="720" height="360" fill="none"></rect>
+  <g stroke="#cbd3dc" stroke-width="1">
+    <line x1="70" y1="300" x2="665" y2="300"></line>
+    <line x1="70" y1="219" x2="665" y2="219" stroke-dasharray="3 4"></line>
+    <line x1="70" y1="138" x2="665" y2="138" stroke-dasharray="3 4"></line>
+    <line x1="70" y1="56"  x2="665" y2="56"  stroke-dasharray="3 4"></line>
+  </g>
+  <g font-family="'DM Sans',system-ui,sans-serif" font-size="13" fill="#718096" text-anchor="end">
+    <text x="60" y="305">$0</text>
+    <text x="60" y="224">$500</text>
+    <text x="60" y="143">$1,000</text>
+    <text x="60" y="61">$1,500</text>
+  </g>
+  <g font-family="'DM Sans',system-ui,sans-serif" font-size="13" fill="#718096" text-anchor="middle">
+    <text x="70"  y="324">start</text>
+    <text x="188" y="324">1 yr</text>
+    <text x="306" y="324">2 yrs</text>
+    <text x="424" y="324">3 yrs</text>
+    <text x="542" y="324">4 yrs</text>
+    <text x="660" y="324">5 yrs</text>
+  </g>
+  <polyline points="70,300 188,251 306,203 424,154 542,105 660,56"
+            fill="none" stroke="#6d28d9" stroke-width="3"></polyline>
+  <polyline points="70,251 188,250 306,248 424,246 542,244 660,243"
+            fill="none" stroke="#2b8eb0" stroke-width="3"></polyline>
+  <g stroke="#1a202c" stroke-width="1.5">
+    <line x1="192" y1="250" x2="192" y2="140"></line>
+  </g>
+  <circle cx="192" cy="250" r="5" fill="#1a202c"></circle>
+  <g font-family="'Manrope',sans-serif" font-size="13" font-weight="700" fill="#1a202c">
+    <text x="200" y="131">They cost the same here,</text>
+    <text x="200" y="148">about month 13</text>
+  </g>
+  <g font-family="'Manrope',sans-serif" font-size="15" font-weight="700">
+    <text x="540" y="46" fill="#6d28d9" text-anchor="middle">Renting at $25 a month</text>
+    <text x="540" y="66" fill="#6d28d9" text-anchor="middle" font-size="13" font-weight="600">$1,500</text>
+    <text x="540" y="275" fill="#2b8eb0" text-anchor="middle">Buying once</text>
+    <text x="540" y="294" fill="#2b8eb0" text-anchor="middle" font-size="13" font-weight="600">$354</text>
+  </g>
+</svg>
+<figcaption style="font-size:.9rem;color:#657389;margin-top:6px">Buying once is $299 plus about $11 a year to keep the web address. Renting is $25 every month, forever.</figcaption>
+</figure>
+
+  <table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:1rem">
+    <tr style="text-align:left;border-bottom:2px solid rgba(0,0,0,.18)">
+      <th style="padding:8px 10px">&nbsp;</th><th style="padding:8px 10px">Renting at $25/mo</th><th style="padding:8px 10px">Buying once</th></tr>
+    <tr style="border-bottom:1px solid rgba(0,0,0,.1)"><td style="padding:8px 10px">After 1 year</td><td style="padding:8px 10px">$300</td><td style="padding:8px 10px">$310</td></tr>
+    <tr style="border-bottom:1px solid rgba(0,0,0,.1)"><td style="padding:8px 10px">After 2 years</td><td style="padding:8px 10px">$600</td><td style="padding:8px 10px">$321</td></tr>
+    <tr style="border-bottom:1px solid rgba(0,0,0,.1)"><td style="padding:8px 10px">After 3 years</td><td style="padding:8px 10px">$900</td><td style="padding:8px 10px">$332</td></tr>
+    <tr><td style="padding:8px 10px"><strong>After 5 years</strong></td><td style="padding:8px 10px"><strong>$1,500</strong></td><td style="padding:8px 10px"><strong>$354</strong></td></tr>
+  </table>
+  <p>Year one's about even. The crossover lands around month 13. After that, every month you pay is money the one-time build already covered.</p>
+  <p>That's not an argument against renting. Renting a van costs more than owning one, and people still rent vans for good reasons. It's an argument for doing the sum first, because $25 is built to feel small and five years of it doesn't.</p>
+
+  <h2>What a free build actually means</h2>
+  <p>Nobody builds a website for nothing. If the build's free, it's financed, and the website is the collateral.</p>
+  <p>That's the deal working the way it's meant to. They carry the build cost because they keep the asset, and the monthly fee pays them back over time. What catches people out is what the asset includes. Often it isn't just the pages. It can be the web address too.</p>
+
+  <h2>Two questions to ask anybody, me included</h2>
+  <p>Ask these before you sign anything. Any honest builder answers them in a sentence.</p>
+  <p><strong>Whose name is on the web address?</strong> The registrant is the owner of record. ICANN, which oversees domain names worldwide, treats the registered name holder as the one with the right to move that name between companies. If somebody else is listed, they've got that right and you haven't.</p>
+  <p><strong>Who's got the hosting login?</strong> Hosting is the space your site sits in. No login means you can't move the site, back it up, or hand it to anyone else without going through whoever can.</p>
+  <p>If either answer isn't you, you're renting. Which is fine, as long as you meant to.</p>
+
+  <h2>How to check your own, free, in about two minutes</h2>
+  <p>Don't take my word for any of this. ICANN runs a public lookup and it costs nothing.</p>
+  <p>Go to <a href="https://lookup.icann.org/">https://lookup.icann.org/</a> and type your web address in, without the www. ICANN says the tool shows "current publicly available registration data" in a readable format.</p>
+  <p>You're after two things. <strong>The registrar</strong>, which is the company the name is registered through, like GoDaddy or Namecheap. And <strong>the registrant</strong>, which is the owner of record.</p>
+  <p>Privacy rules changed a few years back, so most personal details come back redacted. The registrant line often reads private instead of showing a name. That's normal and it doesn't mean anything's wrong. It does mean the lookup on its own can't always tell you whether the name is yours.</p>
+  <p>When it comes back redacted, call the registrar it names. ICANN's own advice for changing registrant details is to "contact the registrar with which the domain is registered." Tell them you believe you're the registrant and ask them to confirm what's on the account. If nobody will confirm it and you can't get into the account yourself, you've got your answer.</p>
+
+  <h2>What the rules give you if you're the registrant</h2>
+  <p>If you're the registered name holder, you can transfer your domain between registrars. ICANN's guidance for name holders says the registrar has to hand you the authorization code within <strong>five calendar days</strong> of you asking for it.</p>
+  <p>There are limits, and knowing them stops a delay from frightening you. A registrar can refuse a transfer in specific situations. A payment dispute. A domain under a lock status. Or inside a 60 day window after a registration, a previous transfer, or a change of registrant. Since December 2016, changing the registrant details triggers that 60 day lock, though registrars can let you opt out beforehand.</p>
+  <p>And a lapsed name isn't automatically gone. An expired domain can still be transferred unless an earlier registration period is unpaid, and a name sitting in what's called the redemption grace period has to be restored by the current registrar first, which usually costs a fee.</p>
+  <p>None of that's a reason to leave it to chance. It's a reason to know whose name is on it before you need to move it in a hurry.</p>
+
+  <h2>What happens if you stop paying</h2>
+  <p>Depends entirely on the contract, and there's no single answer.</p>
+  <p>Best case, the site comes down and you keep the web address, because it went in your name from the start. You find a new builder, point the address at a new site, and you've lost the pages but kept your spot on the internet.</p>
+  <p>Worst case, the company registered the address, so the site goes and the address goes with it. Anyone searching your business name finds nothing. Your van lettering, your cards and your signs all point somewhere dead.</p>
+  <p>That's why the registrant question beats the monthly fee. The fee is money. The address is your name on the internet, and after a few years of customers typing it, it's worth more than the website hanging off it.</p>
+
+  <h2>When renting is the right call</h2>
+  <p>Plenty of the time, and anybody who tells you otherwise is selling.</p>
+  <p>If you'd rather never think about your website again, monthly buys you that. If your site needs changing constantly, unlimited updates beat paying somebody by the hour every time. If you're not sure the business will still be here in two years, renting caps what you lose.</p>
+  <p>The sum only becomes a problem when nobody runs it. A plan you picked with your eyes open is a reasonable business decision. A plan you're still paying in year five because canceling costs you your web address is something else.</p>
+
+  <h2>Where I stand</h2>
+  <p>I build one-page sites for small local businesses. $299, one payment, no monthly fee to me ever. The web address goes in your name, on your card, while I'm on the phone with you. The hosting account's yours too. You invite me in to build it and you can take me back out whenever you want. That's the model I like, and it's why the math up there favors it.</p>
+  <p>The free directory pages on this site aren't yours either. They sit on my web address, and if PresenceScanner shut down tomorrow those pages go with it.</p>
+  <p>They're two different things. The directory page is free, it's there so people looking for your trade can find you, and it costs nothing to be on it or to leave. The $299 build is a website that's yours and stays yours. If the free page is all you ever use, use it knowing that.</p>
+
+  <h2>Common questions</h2>
+  <p class="faq-q">How do I find out who registered my domain if the lookup is redacted?</p>
+  <p>Call the registrar the lookup names and ask them to confirm who's on the account. If you can log into that registrar yourself and see the domain sitting there, that's a good sign. If nobody will tell you and you've got no login, assume it isn't in your name until somebody proves otherwise.</p>
+  <p class="faq-q">Can I move my website if I already pay monthly?</p>
+  <p>Usually, but what moves isn't always what you'd expect. The design might belong to the company, and it might be built on a platform you can't export from. The web address can move if you're the registrant. Check your contract and run the lookup before you assume either way.</p>
+  <p class="faq-q">Is $25 a month a bad deal?</p>
+  <p>No. It's a deal with a different shape. Costs less at the start, more over time, and it trades ownership for convenience. Whether that's right depends on how long you plan to be in business and how much you want to think about it.</p>
+  <p class="faq-q">What does a web address cost on its own?</p>
+  <p>A typical dot com runs ten to fifteen dollars a year, paid to a registrar. That's separate from building the site and separate from hosting it. It's also the piece worth keeping in your own name whatever else you decide.</p>
+  <p class="faq-q">Do I even need a website if I've got a Facebook page?</p>
+  <p>They do different jobs. Facebook's good for people who already follow you. A website is what a search engine, and now an AI assistant, can read and quote when somebody asks who does your kind of work in your town. There's more on that on the <a href="https://www.presencescanner.ai/websites">websites page</a>.</p>
+  <p class="faq-q">How long should a one-page website take?</p>
+  <p>Mine take a few days, because the writing is the slow part and it gets done one business at a time. Volume shops advertise 24 hours, which is doable when the pages come off a template.</p>
+
+
+  <h2>About paying</h2>
+  <p>You don't pay anything up front. The site gets built, you see the whole thing, and you pay when you're happy with it.</p>
+  <p>If $299 in one go is awkward even then, it can be split. Half when it goes live and half thirty days later.</p>
+  <p>Once you've approved the site and paid, the payment is final. Everything here is written by hand for one business, and those hours don't come back.</p>
+  <p>Your web address is separate from all of that. You buy it yourself, on your own card, so it's yours whatever happens between us and there's nothing for me to refund.</p>
+
+    <div class="card">
+    <h2 style="margin-top:0">Where this comes from</h2>
+    <ul class="sources">
+      <li>ICANN, FAQs for Registrants on transferring a domain name, on the registered name holder's right to transfer, the five calendar day deadline for an authorization code, and the situations in which a registrar may deny a transfer. <a href="https://www.icann.org/resources/pages/name-holder-faqs-2017-10-10-en">icann.org</a></li>
+      <li>ICANN on domain name ownership, on contacting the registrar to change registrant details, and on the 60 day transfer lock applied after a registrant change since 1 December 2016. <a href="https://icann.org/resources/pages/ownership-2013-05-03-en">icann.org</a></li>
+      <li>ICANN's public lookup tool for domain registration data, which the organization describes as displaying current publicly available registration data. <a href="https://lookup.icann.org/">lookup.icann.org</a></li>
+      <li>The $25 a month figure is taken from a website offer advertised locally in December 2026. The $299 one-time price is PresenceScanner's own and is published on the <a href="https://www.presencescanner.ai/websites">websites page</a>.</li>
+    </ul>
+    <p style="margin-bottom:0">If any of this changes, this page gets updated rather than quietly left wrong.</p>
+  </div>
+
+  <div class="ps-strip">
+    <div class="h">Where does your business actually stand?</div>
+    <div class="s">Run a free check on how you show up in Google and AI search. Takes about 30 seconds. The results come up on screen, and you can have a copy emailed to you.</div>
+    <a class="ps-btn" href="https://www.presencescanner.ai">Run your free check &rarr;</a>
+  </div>
+
+  <footer>
+    <nav style="margin:0 auto 14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-family:'Manrope',sans-serif;font-weight:600;font-size:.92rem;">
+    <a href="https://www.presencescanner.ai/directory" style="color:var(--cyan);text-decoration:none;">Directory</a>
+    <a href="https://www.presencescanner.ai/how-it-works" style="color:var(--cyan);text-decoration:none;">How It Works</a>
+    <a href="https://www.presencescanner.ai/reviews" style="color:var(--cyan);text-decoration:none;">Reviews</a>
+    <a href="https://www.presencescanner.ai/about" style="color:var(--cyan);text-decoration:none;">Our Story</a>
+    <a href="https://www.presencescanner.ai/get-found" style="color:var(--cyan);text-decoration:none;">Get Found in AI</a>
+    <a href="https://www.presencescanner.ai/blog" style="color:var(--cyan);text-decoration:none;">Blog</a>
+    <a href="https://www.presencescanner.ai/updates" style="color:var(--cyan);text-decoration:none;">Updates</a>
+    <a href="https://www.presencescanner.ai" style="color:var(--cyan);text-decoration:none;">Scanner</a>
+  </nav>
+      <div style="margin:0 auto 6px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;opacity:.55;">Towns We Cover</div>
+      <nav style="margin:0 auto 14px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-family:'Manrope',sans-serif;font-weight:600;font-size:.92rem;">
+      <a href="https://www.presencescanner.ai/venice-fl" style="color:var(--cyan);text-decoration:none;">Venice</a>
+      <a href="https://www.presencescanner.ai/nokomis" style="color:var(--cyan);text-decoration:none;">Nokomis</a>
+      <a href="https://www.presencescanner.ai/osprey" style="color:var(--cyan);text-decoration:none;">Osprey</a>
+      <a href="https://www.presencescanner.ai/sarasota" style="color:var(--cyan);text-decoration:none;">Sarasota</a>
+      <a href="https://www.presencescanner.ai/north-port" style="color:var(--cyan);text-decoration:none;">North Port</a>
+      <a href="https://www.presencescanner.ai/englewood-home-services" style="color:var(--cyan);text-decoration:none;">Englewood</a>
+      <a href="https://www.presencescanner.ai/port-charlotte-home-services" style="color:var(--cyan);text-decoration:none;">Port Charlotte</a>
+  </nav>
+    A free local business directory by <a href="https://www.presencescanner.ai">PresenceScanner</a>.<br>
+    Written by Michael Putnam, who runs local businesses in Southwest Florida.
+  <br>
+Pages here are written with AI from what each owner sent us. AI can make mistakes, so check anything important with the business itself. We correct errors on request, and we may change or remove any page at any time. <a href="https://www.presencescanner.ai/terms">Terms</a>
+</footer>
+</div>
+</body>
+</html>
