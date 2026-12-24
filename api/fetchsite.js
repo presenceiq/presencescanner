@@ -238,6 +238,40 @@ export default async function handler(req, res) {
     const bodyWords = bodyMatch ? bodyMatch[1].replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).length : wordCount;
     const jsBuilt = bodyWords < 40 && h1Count === 0 && (scriptCount >= 3 || appShell || !!generator);
 
+    // READ BUT EMPTY (23 Dec 2026). A real scan of Karen Mariani Dream Vacations
+    // came back 200 with a document carrying no title, no headings and no text.
+    // The same URL in a browser is a full travel site: 996 words, a title, a meta
+    // description, one H1, four H2s and schema markup. Her own page source proved
+    // it. So the server handed this scanner something other than the real page —
+    // a bot challenge, a consent gate or a CDN interstitial — and the old code
+    // scored that as confirmed zeros and told her the website had no title, no
+    // headings and no content, then put a $299 offer under it.
+    //
+    // A 200 that carries nothing is a FAILED READ, not an empty website. It gets
+    // the same honest "could not verify" the connection-error and bad-status
+    // paths above already return. Kept deliberately narrow: a real site, however
+    // thin, has a title. All three conditions must hold.
+    const unreadable = !title && h1Count === 0 && bodyWords < 50;
+    if (unreadable) {
+      console.error('FETCHSITE empty document (status ' + pageRes.status + '): ' + website);
+      return res.status(200).json({
+        fetched: false,
+        scanReason: 'empty document (status ' + pageRes.status + ')',
+        reason: 'Could not read the website automatically',
+        reasonForUser: 'Our automated scanner reached this website but the page it received had no readable content. This is commonly caused by bot protection, a cookie consent gate, or a page that builds itself in the visitor\'s browser, and it does NOT mean the website is empty or broken for visitors. Website analysis was skipped for this scan.',
+        likelyAccessibleToHumans: true,
+        // Nothing readable came back, so every website signal is unknown —
+        // not false, not zero. The report must treat these as "could not
+        // verify," never as confirmed deficiencies.
+        schemaStatus: 'unknown',
+        viewportStatus: 'unknown',
+        faqStatus: 'unknown',
+        facebookStatus: 'unknown',
+        instagramStatus: 'unknown',
+        builder: generator.replace(/[;(].*$/, '').replace(/\s+[-|:]\s+.*$/, '').replace(/\s+v?\d[\d.]*.*$/i, '').slice(0, 60),
+      });
+    }
+
     return res.status(200).json({
       fetched: true,
       url: website,
