@@ -1720,6 +1720,15 @@ function AffCards({results,bizName,hasDirPage}){
   return(
     <div className="aff-wrap" id="jump-tools">
       <div className="section-label">Recommended Next Steps</div>
+      {(!results.hasWebsite || (typeof results.overallScore === "number" && results.overallScore < 55)) && (
+      <div style={{background:"linear-gradient(135deg,rgba(43,142,176,0.08),rgba(109,40,217,0.08))",border:"1px solid rgba(109,40,217,0.22)",borderRadius:"14px",padding:"20px 22px",marginBottom:"16px"}}>
+        <div style={{fontFamily:"var(--fh)",fontWeight:700,fontSize:"1.12rem",color:"var(--t1)",marginBottom:"7px"}}>{results.hasWebsite ? "A website that turns up when people search, $299" : "Get a website of your own, $299"}</div>
+        <div style={{fontSize:"0.97rem",color:"var(--t2)",lineHeight:1.6,marginBottom:"14px"}}>{results.hasWebsite ? "A page that says what you do in the words your customers type, written for your business. The address goes in your name, so you own it from the first day. One payment, no monthly fee, and nothing up front." : "Every business needs a web address of its own. Written for your business, with the address registered in your name so you own it from the first day. One payment, no monthly fee, and nothing up front."}</div>
+        <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
+          <a href="https://www.presencescanner.ai/websites" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"12px 24px",background:"linear-gradient(135deg,var(--cyan),var(--purple))",color:"#fff",fontFamily:"var(--fh)",fontWeight:700,fontSize:"0.98rem",textDecoration:"none",borderRadius:"8px"}}>See what&rsquo;s included &rarr;</a>
+        </div>
+      </div>
+      )}
       {hasDirPage==="yes" ? (
       <div style={{background:"linear-gradient(135deg,rgba(43,142,176,0.08),rgba(109,40,217,0.08))",border:"1px solid rgba(109,40,217,0.22)",borderRadius:"14px",padding:"20px 22px",marginBottom:"16px"}}>
         <div style={{fontFamily:"var(--fh)",fontWeight:700,fontSize:"1.12rem",color:"var(--t1)",marginBottom:"7px"}}>You're already on the PresenceScanner directory ✓</div>
@@ -1735,15 +1744,6 @@ function AffCards({results,bizName,hasDirPage}){
         <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
           <a href={intakeUrl(results,bizName)} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"12px 24px",background:"linear-gradient(135deg,var(--cyan),var(--purple))",color:"#fff",fontFamily:"var(--fh)",fontWeight:700,fontSize:"0.98rem",textDecoration:"none",borderRadius:"8px"}}>Get your free listing &rarr;</a>
           <a href="https://www.presencescanner.ai/directory" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"12px 24px",background:"transparent",color:"var(--cyan)",fontFamily:"var(--fh)",fontWeight:700,fontSize:"0.98rem",textDecoration:"none",borderRadius:"8px",border:"2px solid var(--cyan)"}}>See the directory</a>
-        </div>
-      </div>
-      )}
-      {!results.hasWebsite && (
-      <div style={{background:"linear-gradient(135deg,rgba(43,142,176,0.08),rgba(109,40,217,0.08))",border:"1px solid rgba(109,40,217,0.22)",borderRadius:"14px",padding:"20px 22px",marginBottom:"16px"}}>
-        <div style={{fontFamily:"var(--fh)",fontWeight:700,fontSize:"1.12rem",color:"var(--t1)",marginBottom:"7px"}}>Get a website of your own, $299</div>
-        <div style={{fontSize:"0.97rem",color:"var(--t2)",lineHeight:1.6,marginBottom:"14px"}}>Every business needs a web address of its own. One-page sites built by hand, with the address registered in your name so you own it from the first day. One payment, no monthly fee.</div>
-        <div style={{display:"flex",gap:"10px",flexWrap:"wrap"}}>
-          <a href="https://www.presencescanner.ai/websites" target="_blank" rel="noopener noreferrer" style={{display:"inline-block",padding:"12px 24px",background:"linear-gradient(135deg,var(--cyan),var(--purple))",color:"#fff",fontFamily:"var(--fh)",fontWeight:700,fontSize:"0.98rem",textDecoration:"none",borderRadius:"8px"}}>See what&rsquo;s included &rarr;</a>
         </div>
       </div>
       )}
@@ -3372,7 +3372,7 @@ function App(){
               colored CTA box — the report's credibility stays the product.
               Results page only (never the picker, loading screen, or email). */}
           <p style={{fontSize:"0.9rem",lineHeight:1.7,color:"var(--t2)",textAlign:"center",maxWidth:600,margin:"28px auto 0",padding:"18px 16px 0",borderTop:"1px solid rgba(0,0,0,0.08)"}}>
-            This scanner is free. If you want a <a href="https://www.presencescanner.ai/websites" style={{color:"var(--cyan)",textDecoration:"underline",fontWeight:500}}>one-page website built by hand</a>, I build those for $299. One payment, no monthly fee, and your web address is bought in your own name, on your own card.
+            This scanner is free. If you want a <a href="https://www.presencescanner.ai/websites" style={{color:"var(--cyan)",textDecoration:"underline",fontWeight:500}}>website written for your business</a>, I build those for $299. One payment, no monthly fee, and your web address is bought in your own name, on your own card.
           </p>
           <SentimentStrip onTextFeedback={requestFeedback} voted={moodVoted} setVoted={setMoodVoted}/>
           <button className="rescan" onClick={reset}>← Scan Another Business</button>
