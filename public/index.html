@@ -1107,6 +1107,28 @@ REAL WEBSITE DATA: A website is known to exist (${knownWebsite}) but our automat
           }
         });
       }
+      // SELF-REPORTED REVIEWS ARE NOT SCORED (23 Dec 2026). Review Authority is
+      // built straight from the rating and the review count, and when the owner
+      // typed those in it was still scoring them. Four test scans the same day:
+      // numbers typed in by hand, 5.0 from 129 reviews, collected 100%, while a
+      // real Google-verified 5.0 from 4 reviews scored 50% and a real 3.4 from 5
+      // scored 27%. Whoever guesses highest wins, and the honest "supplied by the
+      // business owner" line underneath did not undo the percentage above it.
+      // Google Business Profile is already neutralized a few lines up for exactly
+      // this reason. This section was missed.
+      if (gbp && gbp.userProvided && Array.isArray(parsed.categories)) {
+        const ownerRating = gbp.rating !== null && gbp.rating !== undefined;
+        const ownerCount = gbp.reviewCount !== null && gbp.reviewCount !== undefined;
+        if (ownerRating || ownerCount) {
+          parsed.categories.forEach(function(c){
+            if (c && c.name === "Review Authority") {
+              c.score = 50;
+              c.neutral = true;
+              c.scoreReason = "These numbers came from you, not from our lookup, so we didn't score them this time. Nothing here counts for or against you.";
+            }
+          });
+        }
+      }
       if (siteUnreadable && Array.isArray(parsed.categories)) {
         const affected = ["Website Health","AI Readability","GEO Score"];
         let explained = false;
