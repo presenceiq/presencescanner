@@ -1126,7 +1126,7 @@ REAL WEBSITE DATA: A website is known to exist (${knownWebsite}) but our automat
             explained = true;
             c.findings = [{
               title: "We couldn't get into your website",
-              detail: "We tried to read " + (knownWebsite || "your website") + ", but our scanner couldn't get in. Lots of websites keep automated tools out, a bit like a No Solicitors sign on the front door. Your customers can usually still get in, but our scanner couldn't, so we didn't score this section. Your Google listing and the live checks at the top were still fully checked. Want a person to look at it? Email PresenceScanner@gmail.com and Michael will open your website himself and tell you, in plain words, whether it works well on a phone, shows your phone number, hours and services clearly, and is set up so Google and AI tools can read it.",
+              detail: "We tried to read " + (knownWebsite || "your website") + ", but our scanner couldn't get in. Lots of websites keep automated tools out, a bit like a No Solicitors sign on the front door. Your customers can usually still get in, but our scanner couldn't, so we didn't score this section. " + (aiCheck ? "Your Google listing and the live checks at the top were still fully checked. " : "Everything else in this report was checked as usual. ") + "Want a person to look at it? Email PresenceScanner@gmail.com and Michael will open your website himself and tell you, in plain words, whether it works well on a phone, shows your phone number, hours and services clearly, and is set up so Google and AI tools can read it.",
               status: "warn"
             }];
           }
