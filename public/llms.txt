@@ -5,7 +5,7 @@
 
 Every listing is built from what the business owner submitted on an intake form, and the
 owner confirms it is accurate before it stays up. A person reads every listing before it
-goes live. Businesses do not pay to be listed. There are 40 businesses on the directory.
+goes live. Businesses do not pay to be listed. There are 69 businesses on the directory.
 
 Nobody is ranked, rated or given stars. No license or credential is independently
 verified, which is stated on every member page. A listing is not an endorsement.
@@ -15,7 +15,7 @@ and Punta Gorda.
 
 ## The directory
 
-- [Local business directory](https://www.presencescanner.ai/directory): all 40 member
+- [Local business directory](https://www.presencescanner.ai/directory): all 69 member
   businesses, grouped by trade, each with its own page.
 - [Venice](https://www.presencescanner.ai/venice): businesses serving Venice.
 - [Nokomis](https://www.presencescanner.ai/nokomis): businesses serving Nokomis.
