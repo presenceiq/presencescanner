@@ -1,2 +1,12 @@
 __pycache__/
 *.pyc
+
+# Held member pages: built, audited, and NOT approved by the member yet.
+# A page is not published until the member has seen it and said yes.
+# Listed here so a blanket "git add public/venice/" cannot publish one by accident,
+# which is exactly what happened on 27 December 2026 with Pelican Roofing.
+# Remove the line the day the member says yes, and not before.
+public/venice/pelican-roofing-fl.html
+public/og-pelican-roofing-fl.jpg
+public/photo-pelican-roofing-fl.jpg
+public/thumb-pelican-roofing-fl.jpg
