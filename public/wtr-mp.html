@@ -88,6 +88,15 @@ button.copy + button.copy{margin-top:8px}
 .refresh{margin-top:10px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:100px;border:1.5px solid var(--line);background:transparent;color:var(--med);cursor:pointer}
 .refresh:active{border-color:var(--cyan);color:var(--cyan)}
 .stamp{font-size:.76rem;color:#718096;margin-top:4px;min-height:14px}
+.applink{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 0;padding:8px 11px;
+  background:#eef7fa;border:1px solid #bcdfea;border-radius:9px}
+.applink .applabel{font-family:var(--font-display);font-weight:700;font-size:.78rem;
+  letter-spacing:.04em;text-transform:uppercase;color:#14616f}
+.applink code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:.86rem;color:var(--ink)}
+.applink button{background:var(--cyan);color:#fff;border:0;border-radius:7px;padding:6px 13px;
+  font-family:var(--font-display);font-weight:700;font-size:.82rem;cursor:pointer}
+.applink button.ok{background:#1a7f44}
+
 </style>
 
 <div class="wrap">
@@ -104,6 +113,11 @@ button.copy + button.copy{margin-top:8px}
       <button type="button" id="clear" hidden>Show all</button>
     </div>
   <p class="stamp" id="stamp"></p>
+  <div class="applink">
+    <span class="applabel">Send a member the app</span>
+    <code id="memberapp">https://www.presencescanner.ai/recommend</code>
+    <button type="button" id="copyapp">Copy</button>
+  </div>
   </div>
 
   <div class="list" id="list"></div>
@@ -124,6 +138,7 @@ button.copy + button.copy{margin-top:8px}
 
 <script>
 var MEMBERS = [
+    {t:"Referral, $50 to a member",note:"For a member who asks how they can help, or anyone who knows a business with no website. Open to anybody, not just members.",n:"$50 a referral, no cap",a:"Anywhere I build",offer:true,u:"https://www.presencescanner.ai/refer",k:"refer referral referrals commission finders fee bonus 50 fifty earn money side extra income help spread word tell friend know somebody introduce introduction kickback reward",c:"If you know a business that needs a website, send them my way and I'll pay you $50 once the job is finished and paid for. No cap on how many.\n\nThey get something too. Their site comes with a fourth page free, which runs $99 for everybody else.\n\nEasiest way is to text me their name at 941-662-9941 so I know it came from you. The whole thing is written out here.\n\nhttps://www.presencescanner.ai/refer"},
     {t:"House cleaning, all related members",note:"Every member in this trade in one comment, so the person who asked does the choosing. CMPCleaning is in the list and flagged as yours.",n:"4 members, one comment",a:"Venice to Punta Gorda",offer:true,u:"https://www.presencescanner.ai/directory",k:"clean cleaner cleaners cleaning house cleaning housecleaning maid maids housekeeper housekeeping deep clean move out move in moveout movein airbnb vrbo turnover turnovers vacation rental rental construction builders post construction weekly biweekly monthly",c:"4 cleaners around here, so rather than pick one for you, here they all are.\n\nLemon & Lavender Cleaning. Family run. Deep cleans, Airbnb turnovers, move ins and move outs. Venice, Englewood, Nokomis and North Port.\n\nTop Priority Cleaning Service. Family owned since 2007, and she walks the house with you before she quotes. Routine cleans, move ins and outs, Airbnb changeovers and after the builders. Port Charlotte, North Port, Englewood, Rotonda, Venice and Punta Gorda.\n\nPurple Daisy Cleaning LLC. Maintenance cleaning, vacation rental turnovers, move in and move out, houses and apartments. Eco-friendly products. North Port, Venice, Englewood, Port Charlotte, Punta Gorda, Rotonda and Wellen Park.\n\nCMPCleaning Venice. That one is mine, so weigh it how you like. House cleaning and vacation rental turnovers. Venice, Nokomis and Osprey."},
  {t:"Home inspections, all related members",note:"Every member in this trade in one comment, so the person who asked does the choosing.",n:"3 members, one comment",a:"Venice to Punta Gorda",offer:true,u:"https://www.presencescanner.ai/directory",k:"home inspection inspections inspector inspectors house inspection buyer inspection pre purchase prepurchase 4 point four point wind mitigation windmit mold mould roof inspection thermal infrared radon new construction phase pre drywall 11 month builder warranty pool inspection wdo termite wood destroying organism",c:"3 home inspectors, so take your pick.\n\nBuyers Choice Inspections. Full inspections, 4-point, wind mitigation and mold testing, report out the same day, and he works seven days. Venice through to Punta Gorda.\n\nParadise Inspections LLC. Every inspection done by the owner himself. New construction at pre-pour, pre-drywall and final walkthrough, the 11-month builder warranty one most people forget, plus 4-point, wind mitigation and pool. License HI16998. Venice through to Punta Gorda.\n\nLundstrom Home Inspections. Fifteen years in the trades before he started inspecting. 4-point, wind mitigation, thermal imaging, mold, water and radon. North Port, Venice, Sarasota and Port Charlotte."},
  {t:"Windows, doors and shutters, all related members",note:"Every member in this trade in one comment, so the person who asked does the choosing.",n:"4 members, one comment",a:"Venice to Punta Gorda",offer:true,u:"https://www.presencescanner.ai/directory",k:"window windows door doors slider sliding glass impact hurricane window replacement new windows window repair door repair pocket door balance handle lock stuck shutter shutters plantation blinds shades window treatment accordion roll down storm panel lanai carport acrylic mobile home",c:"Depends what you mean by windows, so here is the whole lot. 4 of them.\n\nWindow Team USA. New windows and doors. Family owned. Impact and non impact, Bahama, accordion and roll down shutters, storm panels, lanai enclosures and carports. Punta Gorda, Port Charlotte, North Port and Cape Coral.\n\nFixit Pros Windows & Doors. Repairing what you already have. Sliding doors, pocket doors, window balances, glass, handles and locks. They repair rather than replace, often same day, and estimates are free. Sarasota and around.\n\nPlantation Shutters. Shutters and blinds on the inside. Interior plantation shutters, wood blinds and roller shades, and the owner measures and fits them himself. Thirty six years at it. Venice, Sarasota and Bradenton.\n\nMobile Home Contractors. Mobile and manufactured homes only. Acrylic windows, lanai builds and remodels, aluminum roofovers, carports and subfloor repair. Port Charlotte, Punta Gorda, Arcadia and Fort Myers."},
@@ -554,6 +569,23 @@ document.addEventListener('visibilitychange', function(){
     location.replace(location.pathname+'?r='+Date.now());
   });
 })();
+// The member-facing app link, always on screen so Michael never hunts for it.
+// His instruction, 28 December 2026.
+(function(){
+  var b=document.getElementById('copyapp'), c=document.getElementById('memberapp');
+  if(!b||!c) return;
+  b.addEventListener('click', function(){
+    navigator.clipboard.writeText(c.textContent.trim()).then(function(){
+      b.textContent='Copied'; b.classList.add('ok');
+      setTimeout(function(){ b.textContent='Copy'; b.classList.remove('ok'); }, 2200);
+    }, function(){
+      var r=document.createRange(); r.selectNodeContents(c);
+      var sl=window.getSelection(); sl.removeAllRanges(); sl.addRange(r);
+      b.textContent='Press copy';
+    });
+  });
+})();
+
 </script>
 
 
