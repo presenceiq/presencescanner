@@ -1643,7 +1643,14 @@ function letterGrade(score){
   if (s >= 70) return "C-";
   if (s >= 67) return "D+";
   if (s >= 63) return "D";
-  if (s >= 60) return "D-";
+  // D- IS DELIBERATELY WIDE AND F IS DELIBERATELY RARE. Michael's call,
+  // 30 December 2026. On the standard school scale F starts at 59, which
+  // would hand an F to every business with no website and a bare Google
+  // listing, scoring in the 30s, on a free scan from somebody who has never
+  // met him. Those are exactly the people he wants as customers, and an F
+  // makes somebody defensive instead of curious. So the bottom still means
+  // something, it just takes almost nothing to earn it.
+  if (s >= 40) return "D-";
   return "F";
 }
 
