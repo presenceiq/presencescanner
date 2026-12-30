@@ -943,6 +943,14 @@ async function runScan(bizName, website, city, phone, gbp) {
   const hoursLine = (gbp && gbp.hasHours===null)
     ? (userProvided ? 'Not provided — could not verify' : 'No')
     : (gbp && gbp.hasHours ? 'Yes' : 'No');
+  // HOLIDAY HOURS. Only the hidden-address lookup asks Google for these, so
+  // null means we never looked and the line is left out of the prompt entirely
+  // rather than reported as a gap. No points either way: scoring it would hand
+  // two members with identical profiles different scores depending on which
+  // Google lookup found them. 30 Dec 2026.
+  const holidayLine = (!gbp || gbp.hasHolidayHours === null || gbp.hasHolidayHours === undefined)
+    ? null
+    : (gbp.hasHolidayHours ? 'Yes' : 'No');
   const photoLine = (gbp && (gbp.photoCount===null||gbp.photoCount===undefined))
     ? (userProvided ? 'Not provided — could not verify' : '0')
     : (gbp ? (gbp.photoCount >= 10 ? '10 or more. Google only shares up to 10 photos with us, so the real number may be much higher. Do NOT call the photo count low and do NOT suggest adding photos because of the count.' : gbp.photoCount) : '0');
@@ -976,7 +984,8 @@ ${userProvided ? `UNCONFIRMED BUSINESS DETAILS — TYPED IN BY THE USER. NO GOOG
 - Address: ${gbp.serviceArea ? (gbp.address ? gbp.address + ' (service-area business: the street address is hidden on purpose)' : 'Hidden on purpose. This is a service-area business, which Google allows to hide its street address. Do NOT write a finding about a missing address and do NOT suggest adding one. Do not claim anything about its service area settings either; we did not read them.') : (gbp.address || 'Not listed')}
 - Phone: ${gbp.phone || 'Not listed'}
 - Website on GBP: ${gbp.website || (userProvided ? 'Not provided — could not verify' : 'NOT SET')}
-- Has Business Hours Set: ${hoursLine}
+- Has Business Hours Set: ${hoursLine}${holidayLine === null ? '' : `
+- Has Holiday Hours Set For The Coming Week: ${holidayLine}`}
 - Photo Count: ${photoLine}
 - Business Status: ${gbp.businessStatus || 'Unknown'}${userProvided ? `
 

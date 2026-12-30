@@ -80,6 +80,14 @@ const SAB_FIELDS = [
   'places.internationalPhoneNumber', 'places.websiteUri', 'places.rating', 'places.userRatingCount',
   'places.regularOpeningHours', 'places.photos', 'places.businessStatus', 'places.types',
   'places.pureServiceAreaBusiness',
+  // 30 Dec 2026: HOLIDAY HOURS. `regularOpeningHours` above is the normal week
+  // and says nothing about a holiday. `currentOpeningHours.specialDays` is the
+  // dates in the next week where the hours differ, which is what an assistant
+  // reads when somebody asks who is open over a holiday. Added after a customer
+  // called Venice FL Handyman having been handed his name by an AI assistant
+  // that quoted his Dec 31 and Jan 1 hours off Google Maps unprompted. Same
+  // billing tier as regularOpeningHours, so this costs nothing extra.
+  'places.currentOpeningHours',
   // 19 Dec 2026: the PRIMARY Google category, the single one the owner picked
   // in their Google Business Profile, in Google's own words ("Pet Groomer").
   // `types` above is the whole unordered list and does not say which one is
@@ -127,6 +135,13 @@ function shapeSab(p) {
     hasHours: !!p.regularOpeningHours,
     isOpen: null,
     hours: hours,
+    // TRUE or FALSE only on this path, because only this path asks Google for
+    // it. FALSE means Google holds no special hours for the coming week, which
+    // over a holiday is a real gap worth telling the owner about. See the null
+    // on the legacy path in shape() below before reading this anywhere.
+    hasHolidayHours: !!(p.currentOpeningHours
+      && Array.isArray(p.currentOpeningHours.specialDays)
+      && p.currentOpeningHours.specialDays.length > 0),
     photoCount: Array.isArray(p.photos) ? p.photos.length : 0,
     businessStatus: p.businessStatus || null,
     types: Array.isArray(p.types) ? p.types : [],
@@ -174,6 +189,12 @@ function shape(placeId, d) {
     hasHours: !!(d.opening_hours),
     isOpen: d.opening_hours?.open_now ?? null,
     hours: Array.isArray(d.opening_hours?.weekday_text) ? d.opening_hours.weekday_text.slice(0, 7) : [],
+    // Always null on this path, on purpose, exactly like `category` below. The
+    // legacy Place Details call has no special-hours field, so null here means
+    // "we did not ask Google for it", NOT "this business has no holiday hours".
+    // NEVER report a null as a missing holiday setting: that would tell a
+    // member they are missing something we never looked for. 30 Dec 2026.
+    hasHolidayHours: null,
     photoCount: d.photos?.length || 0,
     businessStatus: d.business_status || null,
     types: d.types || [],
