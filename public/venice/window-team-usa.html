@@ -476,6 +476,21 @@ function copyShare(){
     else if (h.indexOf('presencescanner.ai') === -1 && h.indexOf('http') === 0) send('website', h);
   }, true);
 })();
+
+/* Post-link click counter. Added 1 January 2027.
+   A link used in a Facebook post carries ?p=<posts table id>. This reports it
+   once to /api/hit, which writes two rows into the counters table of ps-ops so
+   Michael can be told which post is working without opening Google Analytics.
+   It counts a CLICK, never a call. Fails silent and never blocks the page. */
+(function(){
+  try {
+    var p = new URLSearchParams(location.search).get('p');
+    if (!p || !/^[0-9]{1,9}$/.test(p)) return;
+    if (sessionStorage.getItem('ps_hit_' + p)) return;   // one per visit, not per reload
+    sessionStorage.setItem('ps_hit_' + p, '1');
+    fetch('/api/hit?p=' + encodeURIComponent(p), { method: 'GET', keepalive: true }).catch(function(){});
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
