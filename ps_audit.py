@@ -218,6 +218,12 @@ PS_GA, FHV_GA = "G-WD4QS0XK2C", "G-6XW1DFSRC2"
 
 EXCLUDE = {"index.html", "widgettest.html"}
 
+# A plain US phone number as the member pages write it. Used only by the
+# member description check. Deliberately narrow: no parentheses form, because
+# every member page writes it as 941-555-1234 and a looser pattern starts
+# matching licence numbers and dates.
+MEMBER_PHONE = re.compile(r"\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b")
+
 # ---------------------------------------------------------------------------
 # PRIVATE TOOLS
 #
@@ -383,6 +389,10 @@ PRICE_EXTRA = "$99"
 RETIRED_PRICES = ["$149", "$199", "$249", "$349", "$399", "$499"]
 PRICE_OK = {
     "$299", "$97", "$99",
+    # $50, added 31 Dec 2026. The referral fee, live since 27 December and
+    # printed on 97 pages. It was never added here, so every run since has
+    # reported 97 money-figure problems for one missing entry.
+    "$50",
     "$11", "$10", "$20",
     "$500", "$15,000", "$25,000",
     "$2,000",
@@ -395,6 +405,28 @@ VOID = {"br", "hr", "img", "input", "link", "meta", "source", "path", "circle",
         "area", "col", "stop", "track", "wbr", "embed", "param"}
 
 OTHER_VENTURES = ["Florida Home Value AI", "floridahomevalueai", "FloridaHomeValueAI"]
+
+# THE ONE APPROVED RIVERS EXCEPTION, granted 20 December 2026 and recorded in
+# claude/RULES_NOW.md: the "Search available homes" link on Michael's own
+# Putnam Realty Group member page. His words: "it's not a river, it's my
+# business." The rivers rule exists to stop the two SITES touching each
+# other's pages. It was never meant to stop him linking to his own real
+# estate business from his own member page.
+#
+# WRITTEN 31 DECEMBER 2026, AND THE REASON MATTERS. RULES_NOW.md and
+# PS_START_HERE.md both state this allowance was added on 20 December and
+# "tested four ways". IT WAS NEVER COMMITTED. git log -S over ps_audit.py
+# shows no commit between 19 and 22 December and no version has ever held
+# it, so every run since 20 December has reported a RIVERS BREACH on an
+# approved link. A known-false flag on every run is the exact failure this
+# script's own header warns about.
+#
+# Deliberately strict, so it still fails all three ways the record claims:
+# a second mention anywhere on that page, the same href on any other page,
+# and the rel attribute stripped off.
+RIVERS_OK_PAGE = "venice/putnam-realty-group.html"
+RIVERS_OK_HREF = ('<a href="https://floridahomevalueai.com/home-search?g=ps-prg" '
+                  'target="_blank" rel="noopener nofollow">')
 OWN_VENTURES = ["Venice FL Handyman", "CMP Cleaning", "CMPCleaning",
                 "Putnam Realty Group"]
 
@@ -504,6 +536,25 @@ def audit(name, src, known_pages=None, expect_url=None):
     elif len(desc) > 165:
         problems.append(f"description {len(desc)} chars")
 
+    # Added 31 Dec 2026. Michael's rule, and it is the one thing a member page
+    # does that produces a call without a click. His words: "some people don't
+    # click, many just call." He asks his own callers whether they have been on
+    # his site and nine out of ten say no. Google prints roughly the first 160
+    # characters of the description, so a number sitting past that is a number
+    # nobody sees. 68 of 69 member pages already did this correctly. Simple
+    # Books Bookkeeping had the phone on the page AND in the schema and nowhere
+    # in the description, and nothing caught it for weeks, because every check
+    # here read the description for length and spelling and never for content.
+    # Member pages only. A town page or a trade page has no single phone to
+    # carry, and flagging those is how an audit gets ignored.
+    if desc and not private and "/venice/" in "/" + name.replace("\\", "/"):
+        pm = MEMBER_PHONE.search(html.unescape(desc))
+        if not pm:
+            problems.append("no phone number in the description")
+        elif pm.start() > 160:
+            problems.append("phone number at char %d of the description, "
+                            "past what Google prints" % pm.start())
+
     og_t = re.search(r'<meta property="og:title" content="(.*?)"', src, re.S)
     if og_t and title:
         if DASH.search(og_t.group(1)) and not DASH.search(title):
@@ -514,10 +565,14 @@ def audit(name, src, known_pages=None, expect_url=None):
             notes.append("no analytics tag, correct for a private tool")
         else:
             problems.append("wrong or missing analytics tag")
-    if FHV_GA in src:
+    rsrc = src
+    if (name.replace("\\", "/").endswith(RIVERS_OK_PAGE)
+            and RIVERS_OK_HREF in rsrc):
+        rsrc = rsrc.replace(RIVERS_OK_HREF, "", 1)
+    if FHV_GA in rsrc:
         problems.append("RIVERS BREACH: Florida Home Value analytics tag")
     for v in OTHER_VENTURES:
-        if v.lower() in src.lower():
+        if v.lower() in rsrc.lower():
             problems.append(f"RIVERS BREACH: {v} referenced")
             break
 
